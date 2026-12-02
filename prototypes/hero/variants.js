@@ -1,5 +1,6 @@
 const ROOT = document.body.dataset.root || '';
 let localHeroHTML = '';
+let windowHeroHTML = '';
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const headerHeight = () => document.querySelector('.header')?.offsetHeight || 0;
 
@@ -338,25 +339,7 @@ const variants = [
     </div>
   </section>` },
 
-  { html: () => `
-  <section class="win">
-    <div class="win__sticky">
-      <figure class="win__photo">
-        <img src="${ROOT}img/team/request-background.webp" width="1600" height="1068" alt="Эксперты proДАВАТЬ" fetchpriority="high">
-      </figure>
-      <h1 class="win__title">
-        <span class="win__line win__line--top">Продажи, которыми</span>
-        <span class="win__line win__line--bottom">можно <em>управлять</em></span>
-      </h1>
-      <div class="container win__end">
-        <p class="eyebrow">Стратегия. Продажи. Развитие.</p>
-        <p class="win__end-title" aria-hidden="true">Продажи, которыми можно <em>управлять</em></p>
-        <p class="win__lead">Системные продажи для производственных компаний. Находим ограничения роста и сопровождаем изменения в процессах и команде.</p>
-        <div class="hv-actions">${actions(' hv-link--light')}</div>
-      </div>
-      <p class="win__hint" aria-hidden="true">Листайте вниз</p>
-    </div>
-  </section>`, init: initWindow },
+  { html: () => windowHeroHTML, init: stage => window.initWindowHero?.(stage.querySelector('.hero-window')) },
 
   { html: () => `
   <section class="spot">
@@ -462,15 +445,19 @@ async function startVariants() {
   const ready = document.querySelector('.proto-picker')
     ? Promise.resolve()
     : new Promise(resolve => document.addEventListener('sections:loaded', resolve, {once:true}));
-  const template = fetch(`${ROOT}sections/hero/hero.html`).then(response => {
+  const template = fetch(`${ROOT}sections/hero/hero-atelier.html`, {cache:"no-store"}).then(response => {
     if (!response.ok) throw new Error('Не удалось загрузить локальный вариант hero');
     return response.text();
   });
   const [, html] = await Promise.all([ready, template]);
   localHeroHTML = html.replaceAll('{{root}}', ROOT);
+  windowHeroHTML = (await (await fetch(`${ROOT}sections/hero/hero.html`,{cache:'no-store'})).text()).replaceAll('{{root}}',ROOT);
 const stage = document.getElementById('stage');
 const picker = document.querySelector('.proto-picker');
 const highlight = picker.querySelector('.proto-picker-highlight');
+const orderButton = [...picker.querySelectorAll('.proto-picker-item')].find(x=>x.textContent.trim()==='Порядок');
+orderButton?.remove();
+const selectable = variants.map((variant,index)=>({variant,index})).filter(x=>x.index!==8);
 const items = [...picker.querySelectorAll('.proto-picker-item:not(.proto-picker-replay)')];
 const replay = picker.querySelector('.proto-picker-replay');
 let current = 0;
@@ -483,22 +470,26 @@ function moveHighlight() {
   highlight.style.transform = `translateX(${el.offsetLeft}px)`;
 }
 
-function mount(i) {
+function mount(i, scrollToHero = true) {
   const token = ++mountToken;
   cleanup?.();
   cleanup = null;
-  stage.innerHTML = '';
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  // Keep the stage's height while replacing its contents: a reload must not
+  // collapse the document and clamp the browser's restored scroll position.
+  stage.style.minHeight = `${stage.offsetHeight}px`;
+  if (scrollToHero) window.scrollTo({ top: 0, behavior: 'instant' });
   requestAnimationFrame(() => {
     if (token !== mountToken) return;
     syncHeader();
-    stage.innerHTML = variants[i].html();
-    cleanup = variants[i].init?.(stage) || null;
+    stage.innerHTML = selectable[i].variant.html();
+    stage.style.minHeight = '';
+    cleanup = selectable[i].variant.init?.(stage) || null;
+    document.dispatchEvent(new CustomEvent('hero:mounted'));
   });
 }
 
-function setActive(i) {
-  if (i < 0 || i >= variants.length) return;
+function setActive(i, scrollToHero = true) {
+  if (i < 0 || i >= selectable.length) return;
   current = i;
   items.forEach((el, j) => {
     el.toggleAttribute('data-active', j === i);
@@ -511,7 +502,7 @@ function setActive(i) {
   const url = new URL(location);
   url.searchParams.set('v', i + 1);
   history.replaceState(null, '', url);
-  mount(i);
+  mount(i, scrollToHero);
 }
 
 items.forEach((el, i) => el.addEventListener('click', () => setActive(i)));
@@ -523,17 +514,19 @@ document.addEventListener('keydown', (e) => {
   if (e.target !== document.body && !picker.contains(e.target)) return;
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const num = e.key === '0' ? 10 : parseInt(e.key, 10);
-  if (num >= 1 && num <= variants.length) setActive(num - 1);
-  else if (e.key === 'ArrowRight') setActive((current + 1) % variants.length);
-  else if (e.key === 'ArrowLeft') setActive((current - 1 + variants.length) % variants.length);
+  if (num >= 1 && num <= selectable.length) setActive(num - 1);
+  else if (e.key === 'ArrowRight') setActive((current + 1) % selectable.length);
+  else if (e.key === 'ArrowLeft') setActive((current - 1 + variants.length) % selectable.length);
   else if (e.key === 'r' || e.key === 'R') mount(current);
 });
 
-const requested = parseInt(new URLSearchParams(location.search).get('v'), 10) || 1;
-setActive(Math.max(0, Math.min(variants.length - 1, requested - 1)));
+const requested = document.body.dataset.page === 'home' ? 7 : (parseInt(new URLSearchParams(location.search).get('v'), 10) || 7);
+setActive(Math.max(0, Math.min(selectable.length - 1, requested - 1)), false);
 requestAnimationFrame(() => requestAnimationFrame(() => picker.setAttribute('data-ready', '')));
 
 }
 if (document.querySelector('[data-page-hero]')) {
   startPageHero();
-} else startVariants().catch(error => console.error(error));
+} else if (document.querySelector('#stage')) {
+  startVariants().catch(error => console.error(error));
+}

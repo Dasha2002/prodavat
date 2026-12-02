@@ -75,9 +75,19 @@ document.addEventListener('sections:loaded', () => {
       if (previous) previous.disabled = index <= 0;
       if (next) next.disabled = index >= pages.length - 1;
     };
+    let scrollFrame = 0, settleTimer = 0, settling = false;
+    const cancelScroll = () => { cancelAnimationFrame(scrollFrame); clearTimeout(settleTimer); settling = false; };
     const goTo = index => {
+      cancelScroll();
       const page = Math.max(0, Math.min(pages.length - 1, index));
-      grid.scrollTo({left:page * stepWidth, behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+      const target = Math.min(grid.scrollWidth-grid.clientWidth,page*stepWidth);
+      const from = grid.scrollLeft;
+      if (Math.abs(target-from)<1) return;
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {grid.scrollLeft=target;return;}
+      settling=true;const start=performance.now();
+      const tick=now=>{const p=Math.min(1,(now-start)/650);const eased=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;grid.scrollLeft=from+(target-from)*eased;
+        if(p<1)scrollFrame=requestAnimationFrame(tick);else{settling=false;paintPagination();}};
+      scrollFrame=requestAnimationFrame(tick);
     };
     syncCarouselHeight = () => {
       const height = Math.max(...cards.map(slot => slot.classList.contains('is-expanded') ? slot.querySelector('.review-card').scrollHeight + 2 : slot.clientHeight));
@@ -106,7 +116,11 @@ document.addEventListener('sections:loaded', () => {
     previous?.addEventListener('click', () => goTo(currentPage() - 1));
     next?.addEventListener('click', () => goTo(currentPage() + 1));
     resize.observe(grid);
-    grid.addEventListener('scroll', paintPagination, {passive:true});
+    grid.addEventListener('scroll', () => {
+      paintPagination(); clearTimeout(settleTimer);
+      if (!settling && !drag) settleTimer=setTimeout(()=>goTo(currentPage()),180);
+    }, {passive:true});
+    grid.addEventListener('wheel',cancelScroll,{passive:true});
     grid.addEventListener('keydown', event => {
       if (event.target !== grid || !['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
       event.preventDefault();
@@ -115,6 +129,7 @@ document.addEventListener('sections:loaded', () => {
     });
     let drag;
     grid.addEventListener('pointerdown', event => {
+      cancelScroll();
       if (event.pointerType !== 'mouse' || event.button !== 0 || event.target.closest('button,a')) return;
       drag = {x:event.clientX, left:grid.scrollLeft, id:event.pointerId, moved:false};
     });

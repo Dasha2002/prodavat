@@ -29,13 +29,14 @@
   display: block;
   margin-left: auto;
   font-size: 16px;
-  border-bottom: 1px solid var(--ink);
-  padding-bottom: 5px;
+  padding: 15px 25px;
   white-space: nowrap;
+  background-color: #fff;
+  color: #6c0c1a;
 }
 .header__cta:hover {
-  color: var(--accent);
-  border-color: var(--accent);
+  color: #fff;
+  background-color: #1B1717;
 }
 .header__toggle {
   display: none;

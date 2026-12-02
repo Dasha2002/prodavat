@@ -130,6 +130,11 @@ p {
   font-weight: 500;
 }
 
+.button-header {
+  background: #1b1717;
+  padding: ;
+}
+
 .button-request {
   background: #6c0c1a;
 }

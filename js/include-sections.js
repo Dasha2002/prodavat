@@ -2,7 +2,7 @@
 (async () => {
   const root = document.body.dataset.root || '';
   const results = await Promise.allSettled([...document.querySelectorAll('[data-include]')].map(async node => {
-    const response = await fetch(node.dataset.include);
+    const response = await fetch(node.dataset.include, {cache:"no-store"});
     if (!response.ok) throw new Error(`Не удалось загрузить ${node.dataset.include}`);
     const template = document.createElement('template');
     template.innerHTML = (await response.text()).replaceAll('{{root}}', root);

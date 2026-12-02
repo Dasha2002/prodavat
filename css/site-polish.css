@@ -86,7 +86,8 @@
 .experts .experts__photo img { display:block; height:100%; max-height:none; width:100%; aspect-ratio:auto; object-fit:cover; object-position:50% 30%; }
 .experts .experts__photo.is-portrait-parallax img { transform:translateY(var(--portrait-shift,0px)) scale(1.07); }
 .experts .experts__name { font-size:clamp(34px,3.2vw,48px); margin-bottom:14px; }
-.experts .experts__role { font-size:16px; line-height:1.6; max-width:30ch; }
+.experts .experts__role { font-size:16px; line-height:1.6; /*max-width:30ch;*/ }
+.experts__role-right {text-align: right !important;}
 .experts .experts__bio { font-size:17px; line-height:1.85; }
 .experts .experts__facts li { padding:12px 0; border-top:1px solid var(--line); }
 .experts .experts__facts li::before { content:none; }

@@ -210,7 +210,7 @@ document.addEventListener('sections:loaded', () => {
   const update = () => {
     frame = 0;
     const hero = document.querySelector('#stage, main > section');
-    const visible = hero ? hero.getBoundingClientRect().bottom <= (document.querySelector('.header')?.offsetHeight || 0) : scrollY > innerHeight;
+    const visible = scrollY > 20 && (hero ? hero.getBoundingClientRect().bottom <= (document.querySelector('.header')?.offsetHeight || 0) : scrollY > innerHeight);
     button.classList.toggle('is-visible', visible);
     button.inert = !visible;
   };

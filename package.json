@@ -5,6 +5,10 @@
   "description": "Статическая вёрстка proДАВАТЬ под интеграцию с CMS",
   "scripts": {
     "dev": "node scripts/serve.mjs",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "version-assets": "node scripts/version-assets.mjs",
+    "predev": "node scripts/version-assets.mjs",
+    "precheck": "node scripts/version-assets.mjs",
+    "build": "node scripts/version-assets.mjs && node scripts/check.mjs"
   }
 }

@@ -1,12 +1,12 @@
 document.addEventListener('sections:loaded', () => {
-  if (!['home','about','formats','practice'].includes(document.body.dataset.page)) return;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (reducedMotion.matches || !('IntersectionObserver' in window)) return;
   const selector = [
     '.section-heading', '.tasks__rows article', '.outcomes h2', '.outcomes__list article',
     '.experts__card', '.cases__visual', '.cases__chapters li',
     '.inner-story>div>h2', '.inner-aside__photo', '.inner-choice__collage',
-    '.inner-duet__photo', '.inner-principles article', '.inner-lines article', '.inner-next>div'
+    '.inner-duet__photo', '.inner-principles article', '.inner-lines article', '.inner-next>div',
+    '.knowledge-topics__photo', '.inner-inset-photo', '.team-experience__grid article', '.inner-facts article'
   ].join(',');
   const excluded = '.hero,.inner-hero,.reviews,.faq,.request,dialog,[data-sticky-copy],.inner-scenario,.inner-engagement';
   const anchor = document.getElementById(decodeURIComponent(location.hash.slice(1)));
@@ -17,6 +17,7 @@ document.addEventListener('sections:loaded', () => {
       if (!entry.isIntersecting) return;
       const element = entry.target;
       observer.unobserve(element);
+      if (element.closest('.experts--story,.presentation-panel')) return;
       if (reducedMotion.matches) return;
       const photo = element.matches('figure,.cases__visual,.inner-choice__collage');
       const portraitCard = element.matches('.experts__card');
