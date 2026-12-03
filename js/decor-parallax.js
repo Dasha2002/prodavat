@@ -18,6 +18,7 @@ document.addEventListener('sections:loaded',()=>{
   }
  };
  document.querySelectorAll('main section').forEach(element=>{
+  if(element.matches('.request'))return;
   if(!getComputedStyle(element).backgroundImage.includes('/img/team/')&&!element.matches('.outcomes,.process,.request,.inner-photo-section'))return;
   const layer=document.createElement('div');layer.className='section-photo-motion';layer.setAttribute('aria-hidden','true');
   const record={element,layer,original:element.style.backgroundImage};
@@ -38,7 +39,7 @@ document.addEventListener('sections:loaded',()=>{
  const update=()=>{
   frame=0;
   if(document.hidden)return;
-  const amplitude=innerWidth<=600?.18:.4;
+  const amplitude=innerWidth<=600?.09:.2;
   const positions=[...visible].map(record=>{
    const p=Math.max(0,Math.min(1,(scrollY+innerHeight-record.top)/(innerHeight+record.height)));
    return [record,reduced.matches?1:1+amplitude*(1-p)];

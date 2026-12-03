@@ -3,6 +3,7 @@
 .decor-parallax.decor-is-logo::after { translate:var(--decor-morph-x,0px) var(--decor-morph-y,0px); scale:.3; opacity:0; }
 .decor-wordmark { position:absolute; z-index:-1; pointer-events:none; right:clamp(20px,4vw,64px); bottom:clamp(24px,4vw,54px); width:clamp(400px,35vw,620px); height:auto; opacity:0; translate:0 12px; transition:opacity 1.4s .25s ease,translate 1.5s .15s cubic-bezier(.22,1,.36,1); }
 .decor-is-logo .decor-wordmark { opacity:calc(.14 * var(--decor-presence,1)); translate:0 0; }
+.experts--about > .decor-wordmark { display:none; }
 .decor-parallax-visible::after { will-change:translate; }
 @media(prefers-reduced-motion:reduce) {
   .decor-parallax::after { translate:none; will-change:auto; }

@@ -1,14 +1,50 @@
 document.addEventListener('sections:loaded',()=>{
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const order=document.querySelector('.order-section');
- if(order && !reduced.matches){
-  let played=false,frame=0;const items=[...order.querySelectorAll('li')];
-  const play=()=>{frame=0;if(played)return;const rect=order.getBoundingClientRect();const header=document.querySelector('.header')?.offsetHeight||0;
-   if(rect.top>header+48 || rect.bottom<innerHeight*.65)return;
-   played=true;order.dataset.motion='played';removeEventListener('scroll',schedule);removeEventListener('resize',schedule);
-   items.forEach((el,i)=>el.animate([{opacity:.25,transform:`translate(${(i%3-1)*80}px,${i%2?40:-40}px) rotate(${i%2?8:-8}deg)`},{opacity:1,transform:'none'}],{duration:1200,delay:i*55,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'}));
+ if(order){
+  const track=document.createElement('div');track.className='order-scroll';order.before(track);track.append(order);
+  const items=[...order.querySelectorAll('li')];let frame=0,progress=null;
+  const positions=[[.13,.25,-16],[.69,.1,11],[.37,.72,-8],[.83,.56,17],[.47,.3,-13],[.19,.88,10],[.59,.65,16],[.28,.48,-11],[.77,.88,-15],[.88,.28,9],[.1,.6,13],[.51,.48,-17]];
+  let scatter=[];
+  const clamp=value=>Math.max(0,Math.min(1,value));
+  const update=()=>{
+   frame=0;
+   const top=parseFloat(track.style.getPropertyValue('--order-top'))||0;
+   const run=parseFloat(track.style.getPropertyValue('--order-run'))||600;
+   const target=reduced.matches?1:clamp((top-track.getBoundingClientRect().top-64)/run);
+   progress=progress===null||reduced.matches?target:Math.abs(target-progress)<.001?target:progress+(target-progress)*.16;
+   const p=progress;order.dataset.motionProgress=p.toFixed(3);
+   items.forEach((el,i)=>{
+    const t=clamp((p-i*.012)/(1-i*.012)),q=t*t*(3-2*t),remaining=1-q;
+    const {x=0,y=0,angle=0}=scatter[i]||{};
+    el.style.transform=`translate(${x*remaining}px,${y*remaining}px) rotate(${angle*remaining}deg) scale(${1+remaining*.12})`;
+    el.style.opacity=String(.85+.15*q);
+   });
+   const copy=clamp((p-.25)/.5);
+   order.querySelector('.section-heading').style.opacity=String(copy);
+   order.querySelector('.order-section__lead').style.opacity=String(copy);
+   if(Math.abs(target-progress)>.001)schedule();
   };
-  const schedule=()=>{if(!frame)frame=requestAnimationFrame(play);};addEventListener('scroll',schedule,{passive:true});addEventListener('resize',schedule);schedule();
+  const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};
+  const measure=()=>{
+   const header=document.querySelector('.header')?.offsetHeight||82;
+   track.style.setProperty('--order-top',`${header}px`);
+   track.style.setProperty('--order-viewport',`${Math.max(260,innerHeight-header)}px`);
+   track.style.setProperty('--order-run',`${Math.max(520,innerHeight*.9)}px`);
+   track.classList.toggle('order-scroll--active',!reduced.matches);
+   order.classList.toggle('order-section--pinned',!reduced.matches);
+   const transforms=items.map(el=>el.style.transform);
+   items.forEach(el=>el.style.transform='none');
+   const box=order.getBoundingClientRect(),margin=innerWidth<=600?24:40;
+   scatter=items.map((el,i)=>{
+    const rect=el.getBoundingClientRect(),[px,py,angle]=positions[i];
+    return {x:margin+(box.width-margin*2-rect.width)*px-(rect.left-box.left),y:24+(box.height-48-rect.height)*py-(rect.top-box.top),angle};
+   });
+   items.forEach((el,i)=>el.style.transform=transforms[i]);schedule();
+  };
+  addEventListener('scroll',schedule,{passive:true});addEventListener('resize',measure);
+  const size=new ResizeObserver(measure);size.observe(order);
+  document.fonts.ready.then(measure);reduced.addEventListener('change',measure);measure();
  }
  const photos=[...document.querySelectorAll('.cases__main-photo img,.inner-hero__photo img,.outcomes__photo img')];
  const visible=new Set();let frame=0;
@@ -128,8 +164,9 @@ document.addEventListener('sections:loaded',()=>{
   const rect=track.getBoundingClientRect();
   const p=reduced.matches||innerWidth<=800?1:Math.max(0,Math.min(1,1.15*(top-rect.top)/Math.max(1,rect.height-stage.offsetHeight)));
   rows.forEach((row,i)=>{
-   row.style.setProperty('--column-one',smooth((p-i*.035)/.3).toFixed(4));
-   row.style.setProperty('--column-two',smooth((p-.48-i*.035)/.3).toFixed(4));
+   row.style.setProperty('--column-question',smooth((p-i*.025)/.2).toFixed(4));
+   row.style.setProperty('--column-one',smooth((p-.27-i*.025)/.2).toFixed(4));
+   row.style.setProperty('--column-two',smooth((p-.54-i*.025)/.2).toFixed(4));
   });
  };
  const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};
@@ -137,7 +174,7 @@ document.addEventListener('sections:loaded',()=>{
   const header=document.querySelector('.header')?.offsetHeight||82;
   track.style.setProperty('--comparison-height',`${stage.offsetHeight}px`);
   track.style.setProperty('--comparison-top',`${Math.min(header,innerHeight-stage.offsetHeight-20)}px`);
-  content.querySelectorAll('tr').forEach(row=>[1,2].forEach(index=>{
+  content.querySelectorAll('tr').forEach(row=>[0,1,2].forEach(index=>{
    const cell=row.children[index];if(!cell)return;
    // Each cell starts outside the viewport, rather than at its column gutter.
    const left=cell.offsetLeft+(cell.offsetParent?.getBoundingClientRect().left||0);

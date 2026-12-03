@@ -19,7 +19,6 @@
     ['top-wipe', 'Кадр сверху'],
     ['side-wipe', 'Сдвиг кадра'],
     ['tilt', 'Поворот'],
-    ['scroll-blur', 'Блюр по скроллу']
   ];
   const textOptions = [
     ['cascade', 'Каскад'],
@@ -33,15 +32,7 @@
   const buttons = (kind, options) => options.map(([value, label]) =>
     `<button type="button" data-motion-choice="${kind}" data-value="${value}" aria-pressed="false">${label}</button>`
   ).join('');
-  lab.innerHTML = `
-    <summary>Анимации страницы «О нас»</summary>
-    <div class="motion-lab__content">
-      <fieldset class="motion-lab__group"><legend>Фото · 5 вариантов</legend><div class="motion-lab__options">${buttons('photo', photoOptions)}</div></fieldset>
-      <fieldset class="motion-lab__group"><legend>Текст · 3 варианта</legend><div class="motion-lab__options">${buttons('text', textOptions)}</div></fieldset>
-      <button class="motion-lab__replay" type="button">Повторить видимые</button>
-      <p class="motion-lab__hint">Блюр уходит сверху вниз по мере прокрутки. Варианты можно менять в любой точке страницы.</p>
-    </div>`;
-  document.body.append(lab);
+  
 
   photos.forEach(photo => { photo.dataset.motionPhoto = ''; });
   texts.forEach((element, index) => {
@@ -49,7 +40,7 @@
     element.style.setProperty('--motion-delay', `${(index % 3) * 75}ms`);
   });
 
-  const state = { photo: 'scroll-blur', text: 'cascade' };
+  const state = { photo: 'rise', text: 'cascade' };
   const syncButtons = () => lab.querySelectorAll('[data-motion-choice]').forEach(button => {
     button.setAttribute('aria-pressed', String(state[button.dataset.motionChoice] === button.dataset.value));
   });
@@ -61,34 +52,14 @@
       entry.target.classList.add('motion-in');
     }), { threshold: .08, rootMargin: '0px 0px -4% 0px' })
     : null;
-  let frame = 0;
-  const clamp = value => Math.max(0, Math.min(1, value));
-  const updateBlur = () => {
-    frame = 0;
-    if (state.photo !== 'scroll-blur' || reduced.matches || document.hidden) return;
-    const viewport = innerHeight;
-    photos.forEach((photo, index) => {
-      const rect = photo.getBoundingClientRect();
-      const progress = index === 0
-        ? clamp(scrollY / Math.max(1, rect.height * .85))
-        : clamp((viewport * .92 - rect.top) / (viewport * .8 + rect.height * .65));
-      photo.style.setProperty('--blur-reveal', `${(progress * 100).toFixed(2)}%`);
-    });
-  };
-  const scheduleBlur = () => {
-    if (!frame) frame = requestAnimationFrame(updateBlur);
-  };
-
   const restart = kind => {
     const elements = kind === 'photo' ? photos : texts;
     elements.forEach(element => {
       observer?.unobserve(element);
       element.classList.remove('motion-in', 'motion-pending');
-      if (kind === 'photo') element.style.removeProperty('--blur-reveal');
     });
-    if (reduced.matches || !observer || (kind === 'photo' && state.photo === 'scroll-blur')) {
+    if (reduced.matches || !observer) {
       elements.forEach(element => element.classList.add('motion-in'));
-      scheduleBlur();
       return;
     }
     elements.forEach(element => element.classList.add('motion-pending'));
@@ -113,16 +84,12 @@
     restart('text');
     lab.querySelector('.motion-lab__hint').textContent = reduced.matches
       ? 'В настройках системы отключены анимации. Изображения и текст остаются видимыми.'
-      : 'Блюр уходит сверху вниз по мере прокрутки. Варианты можно менять в любой точке страницы.';
+      : 'Варианты появления фотографий и текста можно менять в любой точке страницы.';
   });
-  addEventListener('scroll', scheduleBlur, { passive: true });
-  addEventListener('resize', scheduleBlur, { passive: true });
-  document.addEventListener('visibilitychange', scheduleBlur);
 
   document.body.dataset.photoEffect = state.photo;
   document.body.dataset.textEffect = state.text;
   syncButtons();
   restart('photo');
   restart('text');
-  updateBlur();
 })();

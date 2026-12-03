@@ -22,6 +22,33 @@
 .hero-window__ticker > div { width:max-content; animation:brand-ticker 30s linear infinite; }
 @keyframes brand-ticker { to { transform:translateX(-50%); } }
 .order-section { border-bottom:1px solid var(--line); background:var(--paper); overflow:hidden; }
+.order-scroll { position:relative; }
+.order-scroll--active { height:calc(var(--order-viewport) + var(--order-run) + 164px); }
+.order-scroll--active .order-section--pinned { position:sticky; top:var(--order-top); height:var(--order-viewport); min-height:0; padding-block:clamp(20px,4svh,48px); }
+.order-scroll--active .order-section--pinned > .container { padding-block:0; }
+.order-section--pinned .section-heading { gap:12px; margin-bottom:20px; }
+.order-section--pinned h2 { font-size:clamp(28px,4vw,56px); line-height:1.08; }
+.order-section--pinned .order-section__lead { font-size:15px; line-height:1.6; margin-bottom:20px; }
+.order-section--pinned .order-section__grid li { padding-block:clamp(12px,2svh,20px); }
+.order-section--pinned .order-section__grid { position:relative; }
+.order-section--pinned .order-section__grid li { position:relative; background:var(--paper); transform-origin:center; }
+@media(max-width:600px) {
+ .order-section--pinned .section-heading { gap:10px; margin-bottom:14px; }
+ .order-section--pinned .order-section__lead { font-size:13px; margin-bottom:14px; }
+ .order-section--pinned .order-section__grid li { padding-block:10px; font-size:17px; }
+ .order-section--pinned .order-section__grid span { margin-bottom:6px; font-size:10px; }
+}
+@media(max-height:650px) {
+ .order-scroll--active .order-section--pinned { padding-block:14px; }
+ .order-section--pinned .section-heading { margin-bottom:12px; gap:8px; }
+ .order-section--pinned h2 { font-size:26px; }
+ .order-section--pinned .order-section__lead { font-size:13px; margin-bottom:12px; }
+ .order-section--pinned .order-section__grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+ .order-section--pinned .order-section__grid li { padding-block:6px; font-size:15px; }
+ .order-section--pinned .order-section__grid span { margin-bottom:4px; font-size:10px; }
+}
+.lever--section h2 { font-size:clamp(38px,5vw,76px); line-height:1.06; margin:24px 0 0; max-width:18ch; }
+.lever--section h2 em { color:var(--accent); font-style:normal; }
 .order-section__lead { color:var(--muted); margin:0 0 42px; max-width:58ch; }
 .order-section__grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:0 22px; }
 .order-section__grid li { border-top:1px solid var(--line); padding:22px 0; font:500 21px/1.3 var(--display); transition: background-color .4s ease,box-shadow .4s ease; }
@@ -271,12 +298,13 @@ main img:not(.brand-icon):not(.footer__wordmark) { filter:none; }
 .comparison-scroll { position:relative; }
 .comparison-scroll__stage { position:relative; }
 @media(min-width:801px) {
- .has-scroll-scenes .comparison-scroll { height:calc(var(--comparison-height,800px) + 190svh); }
+ .has-scroll-scenes .comparison-scroll { height:calc(var(--comparison-height,800px) + 150svh); }
  .has-scroll-scenes .comparison-scroll__stage { position:sticky; top:var(--comparison-top,102px); overflow:clip; }
  .has-scroll-scenes .comparison-scroll .inner-comparison { overflow:visible; padding:0 0 2px; }
+ .has-scroll-scenes .comparison-scroll :is(th,td):first-child { translate:calc((1 - var(--column-question,0))*var(--cell-entry,110vw)) 0; opacity:var(--column-question,0); }
  .has-scroll-scenes .comparison-scroll :is(th,td):nth-child(2) { translate:calc((1 - var(--column-one,0))*var(--cell-entry,110vw)) 0; opacity:var(--column-one,0); }
  .has-scroll-scenes .comparison-scroll :is(th,td):nth-child(3) { translate:calc((1 - var(--column-two,0))*var(--cell-entry,110vw)) 0; opacity:var(--column-two,0); }
- .has-scroll-scenes .comparison-scroll :is(th,td):not(:first-child) { transition:translate .32s cubic-bezier(.22,1,.36,1),opacity .32s ease; }
+ .has-scroll-scenes .comparison-scroll :is(th,td) { transition:translate .28s cubic-bezier(.22,1,.36,1),opacity .28s ease; }
  .comparison-scroll:focus-within :is(th,td) { translate:none!important; opacity:1!important; }
 }
 /* One restrained hover language across numbered content and experience cards. */
