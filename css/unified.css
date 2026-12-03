@@ -87,7 +87,7 @@ main img:not(.brand-icon):not(.footer__wordmark) { filter:none; }
 .inner-hero__copy h1 { position:relative; z-index:2; }
 .interior-page main .breadcrumbs { background:none; padding:0; }
 .inner-paper,.team-experience { background:#eeeef0; }
-.section { padding-block:clamp(64px,7vw,110px); }
+.section { padding-block:clamp(48px,5.8vw,88px); }
 @media(min-width:1000px) {
  .inner-hero__split { gap:40px; }
  .inner-hero__copy { position:relative; z-index:1; }
