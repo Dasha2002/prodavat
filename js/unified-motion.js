@@ -58,24 +58,29 @@ document.addEventListener('sections:loaded', () => {
    track.style.setProperty('--team-viewport', `${document.documentElement.clientWidth}px`);
    // Reserve a visible quiet area below the profiles before pinning/fading.
    // A timing delay alone leaves the last line stuck at the viewport bottom.
-   const bottomSpace=Math.max(120,Math.min(200,innerHeight*.22));
+   const bottomSpace=Math.max(48,Math.min(88,innerHeight*.1));
    const height = Math.max(grid.offsetHeight+bottomSpace, innerHeight-header-20);
    track.style.setProperty('--story-height', `${height}px`);
    track.style.setProperty('--story-top', `${Math.min(header,innerHeight-height)}px`);
-   const delay=Math.max(200,Math.min(320,innerHeight*.34));
+   const delay=Math.max(90,Math.min(160,innerHeight*.16));
    track.style.setProperty('--story-delay', `${delay}px`);
-   track.style.setProperty('--story-run', `${Math.max(650,innerHeight*1.25)+delay}px`);
+   track.style.setProperty('--story-run', `${Math.max(800,innerHeight*1.45)+delay}px`);
   });
   decks.forEach(panel => panel.style.setProperty('--slide-top', `${Math.min(header,innerHeight-panel.offsetHeight)}px`));
   schedule();
  };
  const update = () => {
   frame=0;
+  let settling=false;
   const positions = stories.map(story => {
    const rect = story.track.getBoundingClientRect();
    const top = parseFloat(getComputedStyle(story.track).getPropertyValue('--story-top')) || 0;
    const delay=parseFloat(getComputedStyle(story.track).getPropertyValue('--story-delay'))||0;
-   return [story, reduced.matches ? 0 : clamp(1.25*(top-rect.top-delay)/Math.max(1,rect.height-story.stage.offsetHeight-delay))];
+   const target=reduced.matches?0:clamp((top-rect.top-delay)/Math.max(1,rect.height-story.stage.offsetHeight-delay));
+   const previous=story.progress??target;
+   const progress=Math.abs(target-previous)<.0008?target:previous+(target-previous)*.16;
+   story.progress=progress;if(Math.abs(target-progress)>.0008)settling=true;
+   return [story,progress];
   });
   positions.forEach(([{section,track,grid,unity},p]) => {
    const smooth=value=>{const x=clamp(value);return x*x*(3-2*x);};
@@ -87,6 +92,7 @@ document.addEventListener('sections:loaded', () => {
    grid.inert = !reduced.matches && p > .65;
    unity.inert = !reduced.matches && p < .25;
   });
+  if(settling)schedule();
  };
  const schedule = () => {if (!frame) frame=requestAnimationFrame(update);};
  const toggle = () => {document.documentElement.classList.toggle('has-scroll-scenes', !reduced.matches); measure();};
@@ -177,7 +183,9 @@ document.addEventListener('sections:loaded',()=>{
    if(!desktop.matches){grid.style.removeProperty('height');return;}
    grid.style.setProperty('--nastya-copy-height',`${copies[0].offsetHeight}px`);
    grid.style.setProperty('--nastya-photo-height',`${photos[0].offsetHeight}px`);
-   grid.style.height=`${Math.max(photos[0].offsetHeight+copies[1].offsetHeight,copies[0].offsetHeight+photos[1].offsetHeight)}px`;
+   const followSpace=Math.max(28,Math.min(44,innerWidth*.03));
+   grid.style.setProperty('--expert-follow-space',`${followSpace}px`);
+   grid.style.height=`${Math.max(photos[0].offsetHeight+copies[1].offsetHeight,copies[0].offsetHeight+photos[1].offsetHeight)+followSpace}px`;
   };
   const observer=new ResizeObserver(measure);[...photos,...copies].forEach(el=>observer.observe(el));
   desktop.addEventListener('change',measure);addEventListener('resize',measure);

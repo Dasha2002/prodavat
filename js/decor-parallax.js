@@ -38,7 +38,7 @@ document.addEventListener('sections:loaded',()=>{
  const update=()=>{
   frame=0;
   if(document.hidden)return;
-  const amplitude=innerWidth<=600?.12:.26;
+  const amplitude=innerWidth<=600?.18:.4;
   const positions=[...visible].map(record=>{
    const p=Math.max(0,Math.min(1,(scrollY+innerHeight-record.top)/(innerHeight+record.height)));
    return [record,reduced.matches?1:1+amplitude*(1-p)];
