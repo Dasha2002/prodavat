@@ -1,4 +1,5 @@
 document.addEventListener('sections:loaded', () => {
+  if (document.body.dataset.page === 'about') return;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (reducedMotion.matches || !('IntersectionObserver' in window)) return;
   const selector = [
