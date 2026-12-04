@@ -287,6 +287,9 @@ main img:not(.brand-icon):not(.footer__wordmark) { filter:none; }
 .knowledge-topics__photo { margin:30px 0 0; overflow:hidden; }
 .knowledge-topics__photo img { width:100%; height:auto; aspect-ratio:4/5; object-fit:cover; object-position:50% 22%; }
 @media(max-width:600px) {
+   .inner-comparison :is(th,td) {
+      padding: 14px 16px !important;
+   }
 }
 /* A quiet comparison surface; the two answer columns arrive in sequence. */
 .inner-comparison table { border-collapse:separate; border-spacing:0;  }

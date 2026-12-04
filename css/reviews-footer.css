@@ -15,7 +15,24 @@
 .footer__decoration { top:0; right:0; bottom:auto; width:auto; height:100%; max-width:100%; object-fit:contain; object-position:right center; opacity:.28; }
 .footer__bottom { position:relative; }
 .footer { padding-bottom:0; }
-.footer__wordmark { position: absolute; top: 40%; display:block; width:100%; height:auto; margin-top:44px; opacity:0.2; pointer-events:none; }
+.footer > .container { position:relative; z-index:1; }
+.footer__marquee { position:absolute; inset:auto 0 0; overflow:hidden; opacity:0.04; pointer-events:none; z-index:0; }
+.footer__marquee-track { display:flex; width:max-content; animation:footer-logo-run 42s linear infinite; }
+.footer__marquee-group { display:flex; flex-shrink:0; padding-right:48px; }
+.footer__ticker-logo { display:block; width:max(720px,100vw); max-width:none; height:auto; }
+@keyframes footer-logo-run { to { transform:translateX(-50%); } }
+.footer :is(nav,.footer__contacts,.footer__bottom) a { position:relative; width:fit-content; transition:color .3s ease,transform .35s cubic-bezier(.22,1,.36,1); }
+.footer :is(nav,.footer__contacts,.footer__bottom) a::after { content:""; position:absolute; bottom:-5px; inset-inline:0; height:1px; background:#6c0c1a; transform:scaleX(0); transform-origin:left; transition:transform .35s cubic-bezier(.22,1,.36,1); }
+.footer :is(nav,.footer__contacts,.footer__bottom) a:is(:hover,:focus-visible) { color:#fff; transform:translateX(4px); }
+.footer :is(nav,.footer__contacts,.footer__bottom) a:is(:hover,:focus-visible)::after { transform:scaleX(1); }
+.footer__brand > a { transition:opacity .3s ease; }
+.footer__brand > a:hover { opacity:.75; }
+.review-card.is-expandable { cursor:pointer; }
+.review-card.is-expandable:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+@media(prefers-reduced-motion:reduce) {
+ .footer__marquee-track { animation:none; }
+ .footer :is(nav,.footer__contacts,.footer__bottom) a { transition:none; transform:none !important; }
+}
 
 /* Icon, title and separator share a single hover colour. */
 .outcomes .outcomes-icon { filter:none; background-color:#fff; mask:var(--outcomes-icon) center/contain no-repeat; -webkit-mask:var(--outcomes-icon) center/contain no-repeat; transition:background-color .3s ease; }

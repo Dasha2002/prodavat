@@ -2,6 +2,7 @@ document.addEventListener('sections:loaded', () => {
   const cards = [...document.querySelectorAll('.review-card-slot')];
   let syncCarouselHeight = () => {};
   const animations = new WeakMap();
+  let suppressCardClickUntil = 0;
   const setExpanded = (slot, expanded) => {
     if (slot.classList.contains('is-expanded') === expanded) return;
     const card = slot.querySelector('.review-card');
@@ -38,15 +39,32 @@ document.addEventListener('sections:loaded', () => {
   const measureCards = () => cards.forEach(slot => {
     if (slot.classList.contains('is-expanded')) return;
     const text = slot.querySelector('.review-card__text');
-    slot.querySelector('.review-card__toggle').hidden = text.scrollHeight <= text.clientHeight + 1;
+    const expandable = text.scrollHeight > text.clientHeight + 1;
+    slot.querySelector('.review-card__toggle').hidden = !expandable;
+    const card=slot.querySelector('.review-card');
+    card.classList.toggle('is-expandable',expandable);
+    card.tabIndex=expandable?0:-1;
+    if(expandable)card.setAttribute('aria-keyshortcuts','Enter Space');else card.removeAttribute('aria-keyshortcuts');
   });
   cards.forEach(slot => {
-    slot.querySelector('.review-card__toggle').addEventListener('click', () => {
+    const card=slot.querySelector('.review-card');
+    const toggle=slot.querySelector('.review-card__toggle');
+    const toggleCard=()=>{
+      if(toggle.hidden)return;
       const expanded = slot.classList.contains('is-expanded');
       cards.forEach(collapseCard);
       if (!expanded) {
         setExpanded(slot, true);
       }
+    };
+    toggle.addEventListener('click',event=>{event.stopPropagation();toggleCard();});
+    card.addEventListener('click',event=>{
+      if(performance.now()<suppressCardClickUntil||event.target.closest('a,button,input,textarea,select')||window.getSelection()?.toString())return;
+      toggleCard();
+    });
+    card.addEventListener('keydown',event=>{
+      if(event.target!==card||!['Enter',' '].includes(event.key))return;
+      event.preventDefault();toggleCard();
     });
   });
   document.addEventListener('click', event => cards.forEach(slot => {
@@ -149,7 +167,7 @@ document.addEventListener('sections:loaded', () => {
       if (grid.hasPointerCapture(drag.id)) grid.releasePointerCapture(drag.id);
       drag = null;
       grid.classList.remove('is-dragging');
-      if (moved) goTo(currentPage());
+      if (moved) { suppressCardClickUntil=performance.now()+350; goTo(currentPage()); }
     };
     grid.addEventListener('pointerup', finishDrag);
     grid.addEventListener('pointercancel', finishDrag);

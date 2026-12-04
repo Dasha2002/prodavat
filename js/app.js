@@ -209,7 +209,7 @@ document.addEventListener('sections:loaded', () => {
   let frame = 0;
   const update = () => {
     frame = 0;
-    const hero = document.querySelector('#stage, main > section');
+    const hero = document.querySelector('#stage, .article__header, [data-scroll-top-trigger]') || document.querySelector('main > section:not(.request)');
     const visible = scrollY > 20 && (hero ? hero.getBoundingClientRect().bottom <= (document.querySelector('.header')?.offsetHeight || 0) : scrollY > innerHeight);
     button.classList.toggle('is-visible', visible);
     button.inert = !visible;
@@ -217,7 +217,7 @@ document.addEventListener('sections:loaded', () => {
   const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
   addEventListener('scroll', schedule, {passive:true});
   addEventListener('resize', schedule);
-  const observedHero = document.querySelector('#stage, main > section');
+  const observedHero = document.querySelector('#stage, .article__header, [data-scroll-top-trigger]') || document.querySelector('main > section:not(.request)');
   if (observedHero) new ResizeObserver(schedule).observe(observedHero);
   button.addEventListener('click', () => window.scrollTo({top:0, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'}));
   update();
