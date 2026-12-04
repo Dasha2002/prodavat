@@ -1,0 +1,46 @@
+/* Three shared CTA skins. Layout (width and placement) belongs to each section. */
+:is(.button,.header__cta)[data-button-variant] {
+ --button-bg:#8d1223;
+ --button-ink:#fff;
+ --button-hover:#1b1717;
+ position:relative;
+ min-height:56px;
+ padding:15px 28px;
+ border:1px solid transparent;
+ border-radius:0;
+ background-color:var(--button-bg) !important;
+ background-image:none !important;
+ color:var(--button-ink) !important;
+ box-shadow:inset 0 0 0 0 var(--button-hover);
+ font:500 15px/1.5 var(--body);
+ text-align:center;
+ text-decoration:none;
+ cursor:pointer;
+ transition:box-shadow .45s cubic-bezier(.22,1,.36,1),background-color .3s ease,color .3s ease,transform .3s ease,border-color .3s ease;
+}
+.button[data-button-variant] { display:inline-flex; align-items:center; justify-content:center; }
+:is(.button,.header__cta)[data-button-variant="dark"] {
+ --button-bg:#f5f5f7;
+ --button-ink:#6c0c1a;
+ --button-hover:#6c0c1a;
+ border-color:#ffffff60;
+}
+:is(.button,.header__cta)[data-button-variant="form"] {
+ --button-bg:#6c0c1a;
+ --button-hover:#540914;
+}
+@media(hover:hover) {
+ :is(.button,.header__cta)[data-button-variant="light"]:hover { box-shadow:inset 0 -90px 0 0 var(--button-hover); color:#fff !important; }
+ :is(.button,.header__cta)[data-button-variant="dark"]:hover { box-shadow:inset 600px 0 0 0 var(--button-hover); color:#fff !important; border-color:#6c0c1a; }
+ :is(.button,.header__cta)[data-button-variant="form"]:hover { background-color:var(--button-hover) !important; transform:translateY(-2px); box-shadow:0 7px 18px #00000020; }
+}
+:is(.button,.header__cta)[data-button-variant]:focus-visible { outline:2px solid #8d1223; outline-offset:4px; }
+:is(.button,.header__cta)[data-button-variant="dark"]:focus-visible { outline-color:#fff; }
+:is(.button,.header__cta)[data-button-variant]:active { transform:translateY(1px); box-shadow:none; }
+:is(.button,.header__cta)[data-button-variant]:disabled { opacity:.5; cursor:not-allowed; transform:none; box-shadow:none; }
+@media(max-width:600px) {
+ :is(.button,.header__cta)[data-button-variant] { min-height:52px; padding:14px 22px; font-size:14px; }
+}
+@media(prefers-reduced-motion:reduce) {
+ :is(.button,.header__cta)[data-button-variant] { transition:none; transform:none !important; }
+}

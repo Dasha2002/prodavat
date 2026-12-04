@@ -60,9 +60,8 @@
 .review-platform { display:flex; align-items:center; gap:18px; padding:24px; border:1px solid var(--line); transition:border-color .25s,background-color .25s; }
 .review-platform:hover { background:#ededf0; border-color:#76787c; }
 .review-platform__logo { display:grid; place-items:center; width:46px; height:46px; flex-shrink:0; border-radius:10px; }
-.review-platform__logo--yandex { background:#f14436; color:#fff; font:500 30px/1 var(--display); }
-.review-platform__logo--vk { background:#0077ff; }
-.review-platform__logo--vk img { width:28px; height:28px; filter:brightness(0) invert(1); }
+.review-platform__logo--yandex,.review-platform__logo--vk { background:transparent; }
+.review-platform__logo img { display:block; width:46px; height:46px; object-fit:contain; filter:none; }
 .review-platform h3 { font:500 17px/1.4 var(--body); letter-spacing:0; }
 .reviews .review-platform p { font-size:13px; color:var(--muted); margin:4px 0 0; }
 .review-platform__placeholder { margin-left:auto; text-align:right; }
