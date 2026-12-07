@@ -1,1 +1,11 @@
 .contact-details{border-top:1px solid var(--line)}.contact-details__grid{display:grid;grid-template-columns:1fr 1fr;gap:80px}.contact-details h2{margin:24px 0 30px}.contact-details .draft-note{max-width:350px}.contact-details dl{margin:0}.contact-details dl>div{display:grid;grid-template-columns:1fr 1.3fr;gap:25px;border-bottom:1px solid var(--line);padding:20px 0;font-size:15px}.contact-details dt{color:var(--muted)}.contact-details dd{margin:0;overflow-wrap:anywhere}@media(max-width:800px){.contact-details__grid{gap:35px}}@media(max-width:560px){.contact-details__grid{grid-template-columns:1fr;gap:24px}.contact-details dl>div{font-size:13px;gap:16px}}
+
+.contact-details dd a { position:relative; display:inline-block; max-width:100%; color:var(--ink); transition:color .3s ease,transform .35s cubic-bezier(.22,1,.36,1); }
+.contact-details dd a::after { content:""; position:absolute; bottom:-5px; inset-inline:0; height:1px; background:#6c0c1a; transform:scaleX(0); transform-origin:left; transition:transform .35s cubic-bezier(.22,1,.36,1); }
+.contact-details dd a:is(:hover,:focus-visible) { color:#6c0c1a; transform:translateX(4px); }
+.contact-details dd a:is(:hover,:focus-visible)::after { transform:scaleX(1); }
+.contact-details dd a:focus-visible { outline:2px solid #6c0c1a; outline-offset:8px; }
+@media(prefers-reduced-motion:reduce) {
+ .contact-details dd a { transition:none; transform:none; }
+ .contact-details dd a::after { transition:none; }
+}

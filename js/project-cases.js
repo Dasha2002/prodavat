@@ -8,14 +8,27 @@ function initProjectCases() {
  const count=section.querySelector('.practice-catalog__count');
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const plural=n=>n%10===1&&n%100!==11?'проект':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'проекта':'проектов';
+ const tablet=matchMedia("(max-width:1100px)");
+ const arrangeCards=()=>{
+  let index=0;
+  cards.forEach(card=>{
+   const period=tablet.matches?3:4;
+   card.classList.toggle('case-tile--wide',!card.hidden&&index%period===0);
+   card.classList.toggle('case-tile--reverse',!card.hidden&&index%period===0&&Math.floor(index/period)%2===1);
+   if(!card.hidden)index++;
+  });
+ };
  filters.forEach(button=>button.addEventListener('click',()=>{
   const filter=button.dataset.caseFilter;
   filters.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
   let visible=0;
   cards.forEach(card=>{card.hidden=filter!=='all'&&card.dataset.caseDirection!==filter;if(!card.hidden)visible++;});
   count.textContent=`${visible} ${plural(visible)}`;
+  arrangeCards();
  }));
+ arrangeCards();
  section.querySelector('.practice-catalog__tools').hidden=false;
+ tablet.addEventListener("change",arrangeCards);
  if(!reduced.matches){
   const entrance=new IntersectionObserver(entries=>{
    entries.forEach(entry=>{

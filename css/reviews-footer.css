@@ -1,6 +1,10 @@
 /* Three clear footer columns; the whole brand mark remains inside the footer. */
-.footer__top { grid-template-columns:1.15fr 1.1fr .65fr; gap:56px; padding-bottom:64px; }
-.footer__brand { min-width:0; }
+.footer__top { grid-template-columns:1.15fr 1.1fr .65fr; gap:56px; padding-bottom:32px; }
+.footer__brand { min-width:0; display:flex; flex-direction:column; align-items:flex-start; align-self:stretch; }
+.footer__requisites { margin: auto 0 0; padding-top:28px; color:#d1cbd1; font-size:12px; line-height:1.7; font-variant-numeric:tabular-nums; }
+.footer__requisites > div { display:flex; flex-wrap:wrap; gap:6px; }
+.footer__requisites > div + div { margin-top:4px; }
+.footer__requisites dd { margin:0; }
 .footer__brand>a { display:inline-block; max-width:100%; }
 .footer__brand p { margin-top:30px; font-size:28px; }
 .footer .footer__heading { font:500 15px/1.5 var(--body); color:#d1cbd1; letter-spacing:0; margin-bottom:10px; }
@@ -52,6 +56,7 @@
 .reviews p.reviews__demo { margin:0 0 32px; color:var(--muted); font-size:14px; }
 .reviews__cards { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
 .review-card { display:flex; flex-direction:column; padding:34px; background:var(--paper); border-top:2px solid var(--accent); min-width:0; }
+
 .review-card__top { display:flex; align-items:center; justify-content:space-between; gap:16px; }
 
 

@@ -185,7 +185,7 @@ html.has-menu {
 .header__desktop-nav a:hover,.header__desktop-nav a[aria-current]{color:var(--accent)}
 .header__desktop-nav a { position:relative; }
 .header__desktop-nav a::after { content:""; position:absolute; inset-inline:0; bottom:-5px; height:1px; background:#6c0c1a; transform:scaleX(0); transform-origin:left; transition:transform .35s cubic-bezier(.22,1,.36,1); }
-.header__desktop-nav a:is(:hover,:focus-visible)::after { transform:scaleX(1); }
+.header__desktop-nav a:is(:hover,:focus-visible,[aria-current="page"])::after { transform:scaleX(1); }
 @media(prefers-reduced-motion:reduce) { .header__desktop-nav a::after { transition:none; } }
 @media(min-width:1101px) and (max-width:1280px){
   .header__desktop-nav{gap:20px;font-size:14px}

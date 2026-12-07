@@ -1,0 +1,12 @@
+/* One quiet navigation row beneath the shared header, outside page intros. */
+.breadcrumb-bar { background:var(--paper); }
+.breadcrumb-bar .breadcrumbs.site-breadcrumbs { display:flex; flex-wrap:wrap; align-items:center; gap:8px; width:min(var(--container),calc(100% - 96px)); margin:0 auto; padding:22px 0 0; background:none; color:var(--muted); font:500 11px/1.6 var(--body); letter-spacing:.08em; text-transform:uppercase; }
+.breadcrumb-bar .site-breadcrumbs a { color:inherit; transition:color .25s ease; }
+.breadcrumb-bar .site-breadcrumbs a:is(:hover,:focus-visible) { color:var(--ink); text-decoration:underline; text-underline-offset:4px; }
+.breadcrumb-bar .site-breadcrumbs [aria-current="page"] { color:inherit; }
+@media(max-width:900px) {
+ .breadcrumb-bar .breadcrumbs.site-breadcrumbs { width:calc(100% - 48px); }
+}
+@media(max-width:560px) {
+ .breadcrumb-bar .breadcrumbs.site-breadcrumbs { width:calc(100% - 36px); padding:18px 0; font-size:10px; gap:6px; }
+}
