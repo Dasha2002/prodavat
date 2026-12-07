@@ -5,9 +5,10 @@
 .situation-lab .section-heading h2 { max-width:860px; font-size:clamp(34px,4.2vw,58px); line-height:1.08; }
 .situation-lab .section-heading .eyebrow { margin-bottom:18px; }
 .situation-panorama { display:flex; gap:10px; align-items:stretch; }
-.situation-fold { flex:1; min-width:0; background:#d7d7dc; transition:flex-grow .6s cubic-bezier(.22,1,.36,1),background-color .45s ease; }
+.situation-panorama:has(.is-active) { align-items:flex-start; }
+.situation-fold { display:flex; flex-direction:column; flex:1; min-width:0; background:#d7d7dc; transition:flex-grow .6s cubic-bezier(.22,1,.36,1),background-color .45s ease; }
 .situation-fold.is-active { flex:2; background:#dedee1; }
-.situation-fold-trigger { display:flex; flex-direction:column; align-items:flex-start; width:100%; min-height:340px; padding:28px; color:#1b1717; text-align:left; cursor:pointer; font-family:var(--body); transition:background-color .25s,min-height .6s cubic-bezier(.22,1,.36,1); }
+.situation-fold-trigger { display:flex; flex:1; flex-direction:column; align-items:flex-start; width:100%; min-height:340px; padding:28px; color:#1b1717; text-align:left; cursor:pointer; font-family:var(--body); transition:background-color .25s,min-height .6s cubic-bezier(.22,1,.36,1); }
 .is-active .situation-fold-trigger { min-height:190px; }
 .situation-fold-trigger:hover { background:#cacacf; }
 .situation-fold-trigger:active { transform:translateY(1px); }
@@ -15,7 +16,7 @@
 .situation-category { color:var(--situation-muted); font-size:12px; line-height:1.6; }
 .situation-problem-label { display:block; margin-top:32px; color:var(--situation-muted); font:500 13px/1.5 var(--body); }
 .situation-problem-title { display:block; margin:12px 0 18px; color:#1b1717; font:500 clamp(26px,2.4vw,36px)/1.16 var(--display); letter-spacing:-.03em; text-wrap:pretty; transition:font-size .6s cubic-bezier(.22,1,.36,1),color .4s; }
-.is-active .situation-problem-title { font-size:24px; color:var(--situation-muted); }
+.is-active .situation-problem-title { font-size:24px; }
 .situation-fold-action { display:flex; justify-content:space-between; align-items:center; gap:16px; width:100%; margin-top:auto; padding-top:28px; color:#6c0c1a; font:500 12px/1.5 var(--body); }
 .situation-fold-action > span { font-size:26px; font-weight:400; }
 .situation-content-reveal { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .6s cubic-bezier(.22,1,.36,1),opacity .2s ease; }
