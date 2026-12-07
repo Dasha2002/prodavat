@@ -9,3 +9,17 @@
  .contact-details dd a { transition:none; transform:none; }
  .contact-details dd a::after { transition:none; }
 }
+
+.contact-details__socials { display:flex; flex-wrap:wrap; align-items:center; gap:16px; }
+.contact-details dl > .contact-details__social-row { display:block; }
+.contact-details__social-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.contact-details dd .contact-details__social { display:grid; place-items:center; width:44px; height:44px; color:#1b1717; transition:color .3s ease; }
+.contact-details dd .contact-details__social::after { content:none; }
+.contact-details dd .contact-details__social:is(:hover,:focus-visible) { color:#6c0c1a; transform:none; }
+.contact-details__social span { display:block; width:32px; height:32px; background:currentColor; mask:var(--contact-social-icon) center/contain no-repeat; -webkit-mask:var(--contact-social-icon) center/contain no-repeat; }
+.contact-details__social--vk { --contact-social-icon:url('../../img/icons/vk.svg'); }
+.contact-details__social--telegram { --contact-social-icon:url('../../img/icons/telegram.svg'); }
+.contact-details__social--max { --contact-social-icon:url('../../img/icons/max.svg'); }
+.contact-details__social:is(:hover,:focus-visible) { color:#6c0c1a; }
+.contact-details__social:focus-visible { outline:2px solid #6c0c1a; outline-offset:4px; }
+@media(prefers-reduced-motion:reduce) { .contact-details__social { transition:none; } }
