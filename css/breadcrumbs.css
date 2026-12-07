@@ -4,6 +4,9 @@
 .breadcrumb-bar .site-breadcrumbs a { color:inherit; transition:color .25s ease; }
 .breadcrumb-bar .site-breadcrumbs a:is(:hover,:focus-visible) { color:var(--ink); text-decoration:underline; text-underline-offset:4px; }
 .breadcrumb-bar .site-breadcrumbs [aria-current="page"] { color:inherit; }
+@media(min-width:1101px) {
+ .breadcrumb-bar .breadcrumbs.site-breadcrumbs { padding-top:48px; }
+}
 @media(max-width:900px) {
  .breadcrumb-bar .breadcrumbs.site-breadcrumbs { width:calc(100% - 48px); }
 }
