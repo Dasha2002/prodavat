@@ -82,7 +82,8 @@
   reduced.addEventListener('change', () => {
     restart('photo');
     restart('text');
-    lab.querySelector('.motion-lab__hint').textContent = reduced.matches
+    const hint = lab.querySelector('.motion-lab__hint');
+    if (hint) hint.textContent = reduced.matches
       ? 'В настройках системы отключены анимации. Изображения и текст остаются видимыми.'
       : 'Варианты появления фотографий и текста можно менять в любой точке страницы.';
   });

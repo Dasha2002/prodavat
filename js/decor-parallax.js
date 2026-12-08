@@ -41,8 +41,9 @@ document.addEventListener('sections:loaded',()=>{
   if(document.hidden)return;
   const amplitude=innerWidth<=600?.09:.2;
   const positions=[...visible].map(record=>{
+   const sectionAmplitude=record.element.matches('.outcomes,.process')?(innerWidth<=600?.16:.4):amplitude;
    const p=Math.max(0,Math.min(1,(scrollY+innerHeight-record.top)/(innerHeight+record.height)));
-   return [record,reduced.matches?1:1+amplitude*(1-p)];
+   return [record,reduced.matches?1:1+sectionAmplitude*(1-p)];
   });
   positions.forEach(([{layer},scale])=>layer.style.setProperty('--photo-scale',scale.toFixed(4)));
  };

@@ -1,0 +1,25 @@
+/* Desktop layer order: photograph 0, scrim 1, wordmarks 2, people 3.
+   Both photographs are identical; only the foreground silhouette is masked. */
+.hero-window--full { --hero-ribbon-height:clamp(64px,7vw,108px); }
+.hero-window--full .hero-window__end { bottom:calc(var(--hero-ribbon-height) + 32px); }
+.hero-window--full .hero-window__frame { isolation:isolate; }
+.hero-window--full .hero-window__frame > picture { position:absolute; inset:0; z-index:0; }
+.hero-window--full .hero-window__frame::after { z-index:1; pointer-events:none; }
+.hero-window__marquee { position:absolute; z-index:2; left:0; right:0; bottom:8px; height:var(--hero-ribbon-height); overflow:hidden; pointer-events:none; opacity:0; transition:opacity .6s .8s; }
+.hero-window.is-open.is-layered .hero-window__marquee { opacity:.9; }
+.hero-window__marquee-track { display:flex; width:max-content; height:100%; }
+.hero-window__marquee-group { display:flex; align-items:center; flex-shrink:0; gap:clamp(28px,4vw,64px); padding-right:clamp(28px,4vw,64px); height:100%; }
+.hero-window--full .hero-window__marquee img { flex:none; height:100%; width:auto; max-width:none; object-fit:contain; }
+.hero-window__foreground { position:absolute; z-index:3; inset:0; pointer-events:none; mask-image:url('../../img/team/hero-window-desktop-mask.png'); mask-repeat:no-repeat; mask-size:cover; mask-position:50% 20%; -webkit-mask-image:url('../../img/team/hero-window-desktop-mask.png'); -webkit-mask-repeat:no-repeat; -webkit-mask-size:cover; -webkit-mask-position:50% 20%; }
+.hero-window__foreground::after { content:""; position:absolute; inset:0; background:linear-gradient(0deg,#111d 0%,#1118 24%,transparent 65%); opacity:0; transition:opacity .5s .2s; }
+.hero-window.is-open .hero-window__foreground::after { opacity:1; }
+@media(max-width:800px) {
+ .hero-window__marquee { z-index:4; }
+ .hero-window__foreground { mask-image:url('../../img/team/hero-window-mobile-mask.png'); -webkit-mask-image:url('../../img/team/hero-window-mobile-mask.png'); }
+}
+@supports not ((mask-image:url('')) or (-webkit-mask-image:url(''))) {
+ .hero-window__marquee,.hero-window__foreground { display:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+ .hero-window__marquee,.hero-window__foreground::after { transition:none; }
+}
