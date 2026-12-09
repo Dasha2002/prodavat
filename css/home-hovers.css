@@ -1,0 +1,33 @@
+/* Content feedback on the homepage follows the case catalogue. */
+body[data-page="home"] #process :is(h2,h3,p,span,em) { color:#fff; }
+body[data-page="home"] .outcomes .eyebrow::before { background:#fff; }
+body[data-page="home"] .process h2 em { font-style:normal; color:inherit; }
+body[data-page="home"] .home-hover-title {
+  font:inherit;
+  color:inherit;
+  padding-bottom:3px;
+  background:linear-gradient(currentColor,currentColor) left bottom / 0 1px no-repeat;
+  box-decoration-break:clone;
+  -webkit-box-decoration-break:clone;
+  transition:background-size .35s cubic-bezier(.22,1,.36,1);
+}
+body[data-page="home"] .services .services__item {
+  background:#eaeaec;
+  transform:none;
+  box-shadow:none;
+}
+body[data-page="home"] :is(.services__item,.tasks__rows article,.process__steps li)::before { display:none; }
+body[data-page="home"] :is(.tasks__rows article,.process__steps li):hover :is(h3,p,span) { transform:none; }
+body[data-page="home"] .experts .experts__facts li:hover {
+  translate:none;
+  background-color:transparent;
+  border-color:var(--line);
+}
+body[data-page="home"] :is(.tasks__rows article,.services__item,.outcomes__list article,.process__steps li,.experts__facts li,.faq__question):is(:hover,:focus-within) .home-hover-title { background-size:100% 1px; }
+body[data-page="home"] :is(.tasks__rows article,.services__item,.experts__facts li):is(:hover,:focus-within) :is(h3,.home-hover-title) { color:#6c0c1a; }
+body[data-page="home"] .outcomes__list article:hover::before { background:#ffffff80; }
+body[data-page="home"] .cases-carousel__all:hover { background:#6c0c1a; }
+body[data-page="home"] .cases-carousel__all:is(:hover,:focus-visible) strong { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:6px; }
+@media(prefers-reduced-motion:reduce) {
+ body[data-page="home"] :is(.home-hover-title,.home-case h3>span,.home-case__tags>span) { transition:none; }
+}

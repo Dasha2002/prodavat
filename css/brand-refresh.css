@@ -1,6 +1,6 @@
 /* Brand vectors exported from the supplied brand book. */
 .brand-icon { display:block; width:48px; height:48px; object-fit:contain; flex-shrink:0; }
-.outcomes .brand-icon { margin-bottom:22px; }
+:is(.outcomes,.process) .brand-icon { margin-bottom:22px; }
 :is(.outcomes,.process,.services__item) .brand-icon { filter:brightness(0) invert(1); }
 .process__step-top { display:flex; justify-content:space-between; align-items:center; gap:20px; }
 .process__step-top > span { font-size:30px; font-variant-numeric:tabular-nums; color:#fff; }
@@ -60,7 +60,7 @@
   .hero__content { padding-top:32px; }
   .hero__portrait img { object-position:50% 30%; }
   .brand-icon { width:42px; height:42px; }
-  .outcomes .brand-icon { margin-bottom:18px; }
+  :is(.outcomes,.process) .brand-icon { margin-bottom:18px; }
   .services__item > .button { width:100%; min-width:0; padding-inline:18px; }
   .footer { padding-top:52px; }
   .footer__top { grid-template-columns:1fr; gap:32px; padding-bottom:42px; }

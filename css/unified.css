@@ -223,7 +223,9 @@ main img:not(.brand-icon):not(.footer__wordmark) { filter:none; }
 /* The next section covers the previous one like a presentation slide. */
 .presentation-deck { position:relative; isolation:isolate; }
 .has-scroll-scenes .presentation-panel { position:sticky; top:var(--slide-top,102px); z-index:var(--slide-index,1);  }
-.presentation-panel:not(.outcomes) { background-color:var(--paper); }
+.presentation-panel:not(.outcomes):not(.cases--carousel) { background-color:var(--paper); }
+/* The case track pins inside its own section while covering the photo panel. */
+.has-scroll-scenes .cases--carousel.presentation-panel { position:relative; top:auto; }
 .presentation-panel.tasks { background-color:#eeeef0; }
 .audit-ticker { overflow:hidden; padding:34px 0 0; margin-top:28px; border-top:1px solid var(--line); }
 .format-next--marquee { overflow:clip; }

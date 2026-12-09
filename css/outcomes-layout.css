@@ -1,5 +1,5 @@
 /* Preserve the original left column and lower only the copy on the right. */
-.outcomes .outcomes__grid {
+:is(.outcomes,.process) .outcomes__grid {
   display: grid;
   grid-template-columns: 1fr 2fr;
   gap: 40px;
@@ -9,12 +9,12 @@
   min-width: 0;
   padding-top: clamp(180px, 18vw, 260px);
 }
-.outcomes .outcomes__list {
+:is(.outcomes,.process) .outcomes__list {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 17px;
   margin-top: 40px;
 }
-.outcomes .outcomes__list article:last-child {
+:is(.outcomes,.process) .outcomes__list article:last-child {
   grid-column: auto;
   max-width: none;
 }
@@ -44,14 +44,14 @@
   .outcomes__list article h3 { transition: none; }
 }
 @media (min-width: 1440px) {
-  .outcomes .outcomes__grid { grid-template-columns: 0.9fr 1.99fr; }
+  :is(.outcomes,.process) .outcomes__grid { grid-template-columns: 0.9fr 1.99fr; }
 }
 @media (max-width: 900px) {
-  .outcomes .outcomes__grid { grid-template-columns: 1fr; gap: 32px; }
+  :is(.outcomes,.process) .outcomes__grid { grid-template-columns: 1fr; gap: 32px; }
   .outcomes__content { padding-top: 0; }
 }
 @media (max-width: 600px) {
-  .outcomes .outcomes__list { grid-template-columns: 1fr; gap: 28px; }
+  :is(.outcomes,.process) .outcomes__list { grid-template-columns: 1fr; gap: 28px; }
   .outcomes__list article { padding: 18px 0 0; }
   .outcomes__list article::before {
     top: 0;

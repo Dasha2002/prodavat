@@ -39,7 +39,7 @@
 }
 
 /* Icon, title and separator share a single hover colour. */
-.outcomes .outcomes-icon { filter:none; background-color:#fff; mask:var(--outcomes-icon) center/contain no-repeat; -webkit-mask:var(--outcomes-icon) center/contain no-repeat; transition:background-color .3s ease; }
+:is(.outcomes,.process) .outcomes-icon { filter:none; background-color:#fff; mask:var(--outcomes-icon) center/contain no-repeat; -webkit-mask:var(--outcomes-icon) center/contain no-repeat; transition:background-color .3s ease; }
 .outcomes-icon--control { --outcomes-icon:url('../img/brand/icon-control.svg'); }
 .outcomes-icon--strategy { --outcomes-icon:url('../img/brand/icon-strategy.svg'); }
 .outcomes-icon--process { --outcomes-icon:url('../img/brand/clarity_cog-line.svg'); }
@@ -168,5 +168,5 @@ html.has-review { overflow:hidden; scrollbar-gutter:stable; }
   .review-platform__placeholder { width:100%; margin-left:60px; text-align:left; }
 }
 @media (prefers-reduced-motion:reduce) {
-  .outcomes .brand-icon,.review-rating__option span { transition:none; }
+  :is(.outcomes,.process) .brand-icon,.review-rating__option span { transition:none; }
 }

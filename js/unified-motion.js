@@ -34,6 +34,7 @@ document.addEventListener('sections:loaded', () => {
  };
  if (document.body.dataset.page === 'home') {
   makeDeck([...document.querySelectorAll('main > .tasks, main > .outcomes, main > .services')]);
+  makeDeck([...document.querySelectorAll('main > .process, main > .cases')]);
  } else if (['formats','about','practice'].includes(document.body.dataset.page)) {
   // Keep accordions, testimonials and forms in the normal flow.
   const main = document.querySelector('main');
