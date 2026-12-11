@@ -1,0 +1,412 @@
+body[data-page="about"] {
+  --about-header-height: 102px;
+}
+
+.about-hero {
+  --about-profile-label: var(--accent);
+  --about-profile-rule: #1b17172e;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - var(--about-header-height));
+  padding-top: clamp(14px, 3svh, 36px);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* Reserve space until the shared navigation is inserted above the hero. */
+.about-header-placeholder {
+  min-height: var(--about-header-height);
+}
+
+@media (max-width: 1100px) {
+  body[data-page="about"] {
+    --about-header-height: 82px;
+  }
+}
+
+body[data-page="about"] main .breadcrumb-bar .site-breadcrumbs {
+  width: min(var(--container), calc(100% - 96px));
+  margin-inline: auto;
+  padding-block: 18px;
+  color: var(--muted);
+  font: 500 11px/1.6 var(--body);
+}
+
+.about-hero__heading {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.about-hero__heading h1 {
+  font-size: clamp(36px, 4.65vw, 72px);
+  line-height: 1.06;
+}
+
+.about-hero__heading h1 span {
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.about-hero__heading p {
+  max-width: 720px;
+  margin: 12px auto 0;
+  color: var(--muted);
+  font-size: clamp(14px, 1.15vw, 17px);
+  line-height: 1.6;
+}
+
+.about-hero__stage {
+  --portrait-height: clamp(290px, calc(100dvh - var(--about-header-height) - 245px), 730px);
+  --wordmark-width: max(265px, 39vw);
+  --wordmark-height: calc(var(--wordmark-width) * .162);
+  position: relative;
+  display: flex;
+  flex: 1;
+  isolation: isolate;
+  overflow: clip;
+  margin-top: 16px;
+  background: linear-gradient(
+    to bottom,
+    transparent calc(var(--portrait-height) * .55),
+    #1b17172b calc(var(--portrait-height) * .71),
+    var(--ink) calc(var(--portrait-height) + 32px)
+  );
+}
+
+.about-hero__grid {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.45fr) minmax(0, 1fr);
+  grid-template-areas:
+    "anastasia portrait elena"
+    "action action action";
+  column-gap: clamp(12px, 2.6vw, 40px);
+}
+
+.about-hero__portrait {
+  grid-area: portrait;
+  position: relative;
+  display: grid;
+  place-items: end center;
+  height: var(--portrait-height);
+  mask-image: linear-gradient(to bottom, #000 69%, transparent 100%);
+}
+
+.about-hero__portrait-art {
+  position: relative;
+  width: min(100%, calc(var(--portrait-height) * 1025 / 1152));
+}
+
+.about-hero__portrait-art img {
+  width: 100%;
+  height: auto;
+}
+
+.about-hero__profile {
+  position: relative;
+  align-self: start;
+  min-width: 0;
+  margin-top: clamp(36px, calc((var(--portrait-height) - 280px) * .34), 96px);
+  padding-top: 14px;
+}
+
+.about-hero__profile--anastasia {
+  grid-area: anastasia;
+  text-align: right;
+}
+
+.about-hero__profile--elena {
+  grid-area: elena;
+  text-align: left;
+  margin-top: clamp(44px, calc((var(--portrait-height) - 248px) * .34), 106px);
+}
+
+.about-hero__profile h2 {
+  font-size: clamp(30px, 3.4vw, 51px);
+  line-height: 1.04;
+}
+
+.about-hero__profile p {
+  margin-top: 9px;
+  color: var(--about-profile-label);
+  font-size: clamp(13px, 1.14vw, 16px);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.about-hero__profile ul {
+  margin: 15px 0 0;
+  font-size: clamp(13px, 1.1vw, 16px);
+  line-height: 1.5;
+}
+
+.about-hero__profile li {
+  padding-block: 7px;
+}
+
+.about-hero__profile ul > li + li {
+  border-top: 1px solid var(--about-profile-rule);
+}
+
+.about-hero__subject,
+.about-hero__profile .about-hero__bio {
+  display: none;
+}
+
+.about-hero__ribbon {
+  position: absolute;
+  inset: calc(var(--portrait-height) - var(--wordmark-height) * .72) 0 auto;
+  overflow: hidden;
+  opacity: .31;
+  pointer-events: none;
+}
+
+.about-hero__ribbon-track {
+  display: flex;
+  width: max-content;
+}
+
+.about-hero__ribbon-track span {
+  flex: 0 0 auto;
+  width: calc(var(--wordmark-width) + clamp(24px, 4vw, 64px));
+  height: var(--wordmark-height);
+  background: url('../img/brand/wordmark-hero-light.svg') left center / var(--wordmark-width) auto no-repeat;
+}
+
+.about-hero__action {
+  grid-area: action;
+  justify-self: center;
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  min-height: 46px;
+  margin-top: 10px;
+  padding: calc(8px + var(--about-action-nudge, 0px)) 18px calc(8px - var(--about-action-nudge, 0px));
+  color: #b4aeb0;
+  font: 500 14px/1.4 var(--body);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.about-hero__action:is(:hover, :focus-visible) {
+  color: var(--paper);
+}
+
+.about-hero__action:focus-visible {
+  outline-color: var(--paper);
+}
+
+/* Keep the lower team scene and footer wordmarks still on this page. */
+body[data-page="about"] :is(.team-unity__track, .footer__marquee-track) {
+  animation: none;
+}
+
+@media (min-width: 861px) and (hover: hover) and (pointer: fine) {
+  .about-hero__subject {
+    position: absolute;
+    inset: 0;
+    display: block;
+    clip-path: polygon(var(--about-subject-shape));
+  }
+
+  .about-hero__subject::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url('../img/team/DSC_6594-cutout.webp') center / 100% 100% no-repeat;
+    filter: brightness(.42);
+    opacity: var(--about-subject-shade, 0);
+  }
+
+  /* The two regions follow the figures in the shared cutout. */
+  .about-hero__subject--anastasia {
+    --about-subject-shape: 7% 15%, 19% 2%, 35% 2%, 44% 7%, 48% 21%, 48% 33%, 49.5% 46%, 49% 62%, 47.5% 75%, 45.5% 88%, 47% 100%, 2% 100%, 6% 80%, 2% 61%, 4% 52%, 11% 46%, 10% 39%, 13% 29%;
+    --about-subject-shade: var(--about-anastasia-shade, 0);
+  }
+
+  .about-hero__subject--elena {
+    --about-subject-shape: 50% 20%, 55% 7%, 66% 1%, 78% 3%, 86% 12%, 89% 31%, 91% 42%, 98% 56%, 97% 78%, 100% 100%, 47% 100%, 45.5% 88%, 47.5% 75%, 49% 62%, 49.5% 46%, 48% 33%;
+    --about-subject-shade: var(--about-elena-shade, 0);
+  }
+
+  .about-hero__profile--anastasia {
+    opacity: var(--about-anastasia-opacity, 1);
+  }
+
+  .about-hero__profile--elena {
+    opacity: var(--about-elena-opacity, 1);
+  }
+
+  .about-hero__profile .about-hero__bio:not([hidden]) {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: block;
+    margin: 0;
+    padding: 10px 12px;
+    border-block-start: 1px solid var(--accent);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: clamp(12px, 1vw, 14px);
+    font-weight: 400;
+    line-height: 1.5;
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .about-hero__grid:has(.about-hero__subject--anastasia:hover, .about-hero__profile--anastasia:hover),
+  .about-hero__grid:not(:has(.about-hero__subject:hover, .about-hero__profile:hover)):has(.about-hero__subject--anastasia:focus-visible) {
+    --about-elena-shade: 1;
+    --about-elena-opacity: .55;
+
+    .about-hero__profile--anastasia .about-hero__bio:not([hidden]) {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+
+  .about-hero__grid:has(.about-hero__subject--elena:hover, .about-hero__profile--elena:hover),
+  .about-hero__grid:not(:has(.about-hero__subject:hover, .about-hero__profile:hover)):has(.about-hero__subject--elena:focus-visible) {
+    --about-anastasia-shade: 1;
+    --about-anastasia-opacity: .55;
+
+    .about-hero__profile--elena .about-hero__bio:not([hidden]) {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+
+  .about-hero__grid:has(.about-hero__subject--anastasia:focus-visible) .about-hero__profile--anastasia h2,
+  .about-hero__grid:has(.about-hero__subject--elena:focus-visible) .about-hero__profile--elena h2 {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+    text-underline-offset: .15em;
+  }
+}
+
+@media (min-width: 861px) and (max-height: 680px) and (hover: hover) and (pointer: fine) {
+  .about-hero__profile .about-hero__bio:not([hidden]) {
+    inset-block-start: auto;
+    inset-block-end: 0;
+  }
+}
+
+@media (min-width: 861px) and (max-height: 780px) {
+  .about-hero {
+    padding-top: 14px;
+  }
+
+  .about-hero__stage {
+    --portrait-height: clamp(280px, calc(100dvh - var(--about-header-height) - 208px), 478px);
+    margin-top: 12px;
+  }
+
+  .about-hero__grid {
+    --about-action-nudge: 8px;
+  }
+}
+
+@media (max-width: 860px) {
+  body[data-page="about"] main .breadcrumb-bar .site-breadcrumbs {
+    width: calc(100% - 48px);
+  }
+
+  .about-hero__stage {
+    --portrait-height: clamp(174px, min(72vw, calc(100dvh - 438px)), 430px);
+  }
+
+  .about-hero__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: "portrait portrait" "anastasia elena" "action action";
+    --about-action-nudge: 6px;
+  }
+
+  .about-hero__profile {
+    --about-profile-label: #f0adb9;
+    --about-profile-rule: #f5f5f748;
+    margin-top: 18px;
+    padding-top: 8px;
+    color: var(--paper);
+    text-align: left;
+  }
+
+  .about-hero__profile p,
+  .about-hero__profile ul {
+    font-size: clamp(11px, 2.9vw, 14px);
+  }
+
+  .about-hero__profile h2 {
+    font-size: clamp(22px, 5vw, 33px);
+  }
+
+  .about-hero__profile p {
+    margin-top: 6px;
+  }
+
+  .about-hero__profile ul {
+    margin-top: 8px;
+  }
+
+  .about-hero__profile li {
+    padding-block: 4px;
+  }
+
+  .about-hero__action {
+    margin-top: 10px;
+  }
+}
+
+@media (max-width: 560px) {
+  body[data-page="about"] main .breadcrumb-bar .site-breadcrumbs {
+    width: calc(100% - 36px);
+  }
+
+  .about-hero__heading h1 {
+    font-size: clamp(28px, 9.2vw, 36px);
+  }
+}
+
+@media (max-width: 860px) and (max-height: 720px) {
+  .about-hero {
+    padding-top: 16px;
+  }
+
+  .about-hero__stage {
+    --portrait-height: clamp(170px, calc(100dvh - 446px), 250px);
+    margin-top: 12px;
+  }
+
+  /* The expert section linked below contains the complete profiles. */
+  .about-hero__profile ul {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .about-hero__subject::before,
+  .about-hero__profile,
+  .about-hero__bio {
+    transition: opacity 240ms ease;
+  }
+
+  .about-hero__ribbon-track {
+    animation: brand-ticker 30s linear infinite;
+  }
+
+  .about-hero__portrait,
+  .about-hero__profile {
+    animation: about-hero-enter 680ms cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+
+  .about-hero__profile {
+    animation-delay: 100ms;
+  }
+
+  @keyframes about-hero-enter {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}

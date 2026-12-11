@@ -68,9 +68,6 @@
   color: #fff;
   min-height: 500px;
 }
-.contact-hero__visual > .eyebrow::before {
-  background: #6c0c1a;
-}
 
 .eyebrow-white {
     color: #fff;

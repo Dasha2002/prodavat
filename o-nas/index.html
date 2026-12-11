@@ -4,128 +4,207 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>О нас — proДАВАТЬ</title>
-    <meta
-      name="description"
-      content="Анастасия и Елена, команда proДАВАТЬ: системный подход к продажам, процессам и работе команды."
-    />
+    <meta name="description" content="Анастасия и Елена, команда proДАВАТЬ: системный подход к продажам, процессам и работе команды." />
     <meta name="theme-color" content="#8d1223" />
     <meta property="og:title" content="О нас — proДАВАТЬ" />
-    <meta
-      property="og:description"
-      content="Анастасия и Елена, команда proДАВАТЬ: системный подход к продажам, процессам и работе команды."
-    />
+    <meta property="og:description" content="Анастасия и Елена, команда proДАВАТЬ: системный подход к продажам, процессам и работе команды." />
     <meta property="og:type" content="website" />
-    <link rel="icon" href="../img/brand/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../css/styles.css?v=1140e042f330" />
+    <link rel="icon" href="../img/icons/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="../fonts/Montserrat-Regular.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="../css/styles.css?v=cc20261211b" />
     <link rel="stylesheet" href="../css/interior.css?v=1140e042f330" />
     <script src="../js/design.js?v=1140e042f330"></script>
-  <link rel="stylesheet" href="../css/unified.css?v=1140e042f330">
-  <link rel="stylesheet" href="../sections/order/order.css?v=1140e042f330">
-    <link rel="stylesheet" href="../css/about-motion.css?v=1140e042f330">
-  <link rel="stylesheet" href="../css/buttons.css?v=1140e042f330">
+    <link rel="stylesheet" href="../css/unified.css?v=1140e042f330" />
+    <link rel="stylesheet" href="../sections/order/order.css?v=1140e042f330" />
+    <link rel="stylesheet" href="../css/about-motion.css?v=1140e042f330" />
+    <link rel="stylesheet" href="../css/about-hero.css?v=cc20261211d" />
+    <link rel="stylesheet" href="../css/buttons.css?v=1140e042f330" />
   </head>
   <body class="interior-page" data-root="../" data-page="about">
     <a class="skip-link" href="#main">Перейти к содержимому</a>
-    <div data-include="../sections/header/header.html"></div>
-    
-    <div class="breadcrumb-bar"><nav class="container breadcrumbs site-breadcrumbs" aria-label="Хлебные крошки">
-        <a href="../index.html">Главная</a><span aria-hidden="true">/</span
-        ><span aria-current="page">О нас</span>
-      </nav></div>
+    <div class="about-header-placeholder" data-include="../sections/header/header.html"></div>
     <main id="main">
-      
-      
-      <section class="page-hero page-hero--general" data-hero-photos="static"><div class="container page-hero__grid"><div class="page-hero__copy"><p class="eyebrow">Команда proДАВАТЬ</p><h1>
-              Анастасия <br>и Елена <br><em>Команда proДАВАТЬ</em>
-            </h1><p class="page-hero__lead">
-              Помогаем собственникам производственных компаний наладить продажи и работу отдела. Елена отвечает за диагностику и план развития, Анастасия — за работу с руководителем и командой.
-            </p><a class="button" href="../kontakty/#request">Обсудить задачу</a></div><figure class="page-hero__photo"><img src="../img/team/DSC_6537.jpg" width="1669" height="2500" alt="Анастасия и Елена — команда proДАВАТЬ" fetchpriority="high"></figure></div></section>
-
+      <section class="about-hero" aria-labelledby="about-hero-title">
+        <div class="container about-hero__heading">
+          <h1 id="about-hero-title">Продажи как система <span>созидания</span></h1>
+          <p>Помогаем производственным компаниям наладить продажи и работу отдела.</p>
+        </div>
+        <div class="about-hero__stage">
+          <div class="about-hero__ribbon" aria-hidden="true">
+            <div class="about-hero__ribbon-track"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          </div>
+          <div class="container about-hero__grid">
+            <figure class="about-hero__portrait">
+              <div class="about-hero__portrait-art">
+                <img src="../img/team/DSC_6594-cutout.webp" width="1025" height="1152" alt="Анастасия слева, Елена справа" fetchpriority="high" />
+                <a class="about-hero__subject about-hero__subject--anastasia" href="#expert-anastasia" aria-label="Подробнее об Анастасии"></a>
+                <a class="about-hero__subject about-hero__subject--elena" href="#expert-elena" aria-label="Подробнее о Елене"></a>
+              </div>
+            </figure>
+            <article class="about-hero__profile about-hero__profile--anastasia">
+              <h2>Анастасия</h2>
+              <p>Развитие руководителя и команды</p>
+              <ul>
+                <li>Роли и ответственность</li>
+                <li>Рабочие привычки и стандарты</li>
+                <li>Сопровождение изменений</li>
+              </ul>
+              <p class="about-hero__bio" data-bio-source="expert-anastasia" hidden></p>
+            </article>
+            <article class="about-hero__profile about-hero__profile--elena">
+              <h2>Елена</h2>
+              <p>Стратегия и развитие продаж</p>
+              <ul>
+                <li>Аудит продаж</li>
+                <li>Оценка ресурсов и приоритетов</li>
+                <li>План развития отдела</li>
+              </ul>
+              <p class="about-hero__bio" data-bio-source="expert-elena" hidden></p>
+            </article>
+            <a class="about-hero__action" href="#people">Подробнее</a>
+          </div>
+        </div>
+      </section>
+      <div class="breadcrumb-bar">
+        <nav class="container breadcrumbs site-breadcrumbs" aria-label="Хлебные крошки">
+          <a href="../index.html">Главная</a><span aria-hidden="true">/</span>
+          <span aria-current="page">О нас</span>
+        </nav>
+      </div>
 
       <div data-include="../sections/order/order.html"></div>
 
-<section class="experts experts--about section" id="people">
-  <div class="container">
-    <div class="section-heading">
-      <p class="eyebrow">Два эксперта proДАВАТЬ</p>
-      <h2>Анастасия и Елена</h2>
-    </div>
-    <div class="experts__intro">
-      <p class="experts__intro-note">Анастасия и Елена — две основательницы proДАВАТЬ. Вместе разбираем продажи, составляем план и помогаем команде внедрить изменения.</p>
-    </div>
-    <div class="experts__grid">
-      <!-- Елена: стратегия и системное масштабирование -->
-      <article class="experts__card">
-        <figure class="experts__photo" data-expert-portrait>
-          <img
-            src="../img/team/DSC_7341.jpg"
-            width="1669"
-            height="2500"
-            loading="lazy"
-            alt="Анастасия — эксперт proДАВАТЬ"
-          />
-        </figure>
-        <div class="experts__body">
-          <h3 class="experts__name">Анастасия</h3>
-          <p class="experts__role">Развитие руководителя и команды</p>
-          <p class="experts__bio">
-            Работает с собственником, руководителем отдела продаж и менеджерами. Помогает распределить ответственность, изменить рабочие привычки и освоить новые правила.
-          </p>
-          <p class="experts__detail-label">С чем помогает</p>
-          <ul class="experts__facts">
-            <li>Работа с собственником и руководителем продаж</li>
-            <li>Внедрение рабочих привычек и стандартов</li>
-            <li>Сопровождение изменений в команде</li>
-          </ul>
-          <p class="experts__detail-label">В работе с вами</p>
-          <p class="experts__bio">Разбирает с руководителем и менеджерами рабочие ситуации. Помогает договориться о полномочиях, передаче задач и контроле. Сопровождает команду, пока новые правила осваиваются в работе.</p><p class="experts__detail-label">С чем можно обратиться</p><p class="experts__bio">«Все решения остаются на мне». «Руководитель и менеджеры не могут договориться». «Ввели правила, но сотрудники работают по-старому».</p>
-        </div>
-      </article>
+      <section class="experts experts--about section" id="people">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Два эксперта proДАВАТЬ</p>
+            <h2>Анастасия и Елена</h2>
+          </div>
+          <div class="experts__intro">
+            <p class="experts__intro-note">
+              Анастасия и Елена — две основательницы proДАВАТЬ. Вместе разбираем продажи, составляем план и помогаем команде внедрить изменения.
+            </p>
+          </div>
+          <div class="experts__grid">
+            <!-- Елена: стратегия и системное масштабирование -->
+            <article class="experts__card" id="expert-anastasia">
+              <figure class="experts__photo" data-expert-portrait>
+                <img src="../img/team/DSC_7341.jpg" width="1669" height="2500" loading="lazy" alt="Анастасия — эксперт proДАВАТЬ" />
+              </figure>
+              <div class="experts__body">
+                <h3 class="experts__name">Анастасия</h3>
+                <p class="experts__role">Развитие руководителя и команды</p>
+                <p class="experts__bio">
+                  Работает с собственником, руководителем отдела продаж и менеджерами. Помогает распределить ответственность, изменить рабочие
+                  привычки и освоить новые правила.
+                </p>
+                <p class="experts__detail-label">С чем помогает</p>
+                <ul class="experts__facts">
+                  <li>Работа с собственником и руководителем продаж</li>
+                  <li>Внедрение рабочих привычек и стандартов</li>
+                  <li>Сопровождение изменений в команде</li>
+                </ul>
+                <p class="experts__detail-label">В работе с вами</p>
+                <p class="experts__bio">
+                  Разбирает с руководителем и менеджерами рабочие ситуации. Помогает договориться о полномочиях, передаче задач и контроле.
+                  Сопровождает команду, пока новые правила осваиваются в работе.
+                </p>
+                <p class="experts__detail-label">С чем можно обратиться</p>
+                <p class="experts__bio">
+                  «Все решения остаются на мне». «Руководитель и менеджеры не могут договориться». «Ввели правила, но сотрудники работают по-старому».
+                </p>
+              </div>
+            </article>
 
-      <!-- Анастасия: мышление и командная практика -->
-      <article class="experts__card">
-        <figure class="experts__photo" data-expert-portrait>
-          <img
-            src="../img/team/DSC_6837.jpg"
-            width="1200"
-            height="1797"
-            loading="lazy"
-            alt="Елена — эксперт proДАВАТЬ"
-          />
-        </figure>
-        <div class="experts__body">
-          <h3 class="experts__name">Елена</h3>
-          <p class="experts__role experts__role-right">Стратегия и развитие продаж</p>
-          <p class="experts__bio">
-            Находит причины потерь в продажах. Определяет, что изменить в отделе и в каком порядке. Помогает собственнику составить план роста с учётом возможностей производства.
-          </p>
-          <p class="experts__detail-label">С чем помогает</p>
-          <ul class="experts__facts">
-            <li>Аудит продаж и поиск ограничений роста</li>
-            <li>Выбор задач и оценка ресурсов</li>
-            <li>План развития отдела продаж</li>
-          </ul>
-          <p class="experts__detail-label">В работе с вами</p>
-          <p class="experts__bio">Изучает воронку, загрузку менеджеров и работу руководителя. Обсуждает с собственником цели и ресурсы. По итогам предлагает план: что исправить сейчас и что потребуется для роста.</p><p class="experts__detail-label">С чем можно обратиться</p><p class="experts__bio">«Производство готово расти, а продажи стоят на месте». «Не понимаю, почему теряем клиентов». «Нужен план развития отдела».</p>
+            <!-- Анастасия: мышление и командная практика -->
+            <article class="experts__card" id="expert-elena">
+              <figure class="experts__photo" data-expert-portrait>
+                <img src="../img/team/DSC_6837.jpg" width="1200" height="1797" loading="lazy" alt="Елена — эксперт proДАВАТЬ" />
+              </figure>
+              <div class="experts__body">
+                <h3 class="experts__name">Елена</h3>
+                <p class="experts__role experts__role-right">Стратегия и развитие продаж</p>
+                <p class="experts__bio">
+                  Находит причины потерь в продажах. Определяет, что изменить в отделе и в каком порядке. Помогает собственнику составить план роста с
+                  учётом возможностей производства.
+                </p>
+                <p class="experts__detail-label">С чем помогает</p>
+                <ul class="experts__facts">
+                  <li>Аудит продаж и поиск ограничений роста</li>
+                  <li>Выбор задач и оценка ресурсов</li>
+                  <li>План развития отдела продаж</li>
+                </ul>
+                <p class="experts__detail-label">В работе с вами</p>
+                <p class="experts__bio">
+                  Изучает воронку, загрузку менеджеров и работу руководителя. Обсуждает с собственником цели и ресурсы. По итогам предлагает план: что
+                  исправить сейчас и что потребуется для роста.
+                </p>
+                <p class="experts__detail-label">С чем можно обратиться</p>
+                <p class="experts__bio">
+                  «Производство готово расти, а продажи стоят на месте». «Не понимаю, почему теряем клиентов». «Нужен план развития отдела».
+                </p>
+              </div>
+            </article>
+          </div>
+          <!-- <div class="team-unity" aria-label="Анастасия и Елена — одна команда">
+            <div class="team-unity__stage">
+              <div class="team-unity__caption">
+                <p class="eyebrow">Анастасия и Елена</p>
+                <h3>Две основательницы<br />Одна команда</h3>
+              </div>
+              <div class="team-unity__ticker" aria-hidden="true">
+                <div class="team-unity__track">
+                  <div class="team-unity__group">
+                    <img class="team-unity__logo" src="../img/brand/wordmark-hero-light.svg" width="340" height="56" alt="" /><img
+                      class="team-unity__logo"
+                      src="../img/brand/wordmark-hero-light.svg"
+                      width="340"
+                      height="56"
+                      alt=""
+                    /><img class="team-unity__logo" src="../img/brand/wordmark-hero-light.svg" width="340" height="56" alt="" /><img
+                      class="team-unity__logo"
+                      src="../img/brand/wordmark-hero-light.svg"
+                      width="340"
+                      height="56"
+                      alt=""
+                    />
+                  </div>
+                  <div class="team-unity__group">
+                    <img class="team-unity__logo" src="../img/brand/wordmark-hero-light.svg" width="340" height="56" alt="" /><img
+                      class="team-unity__logo"
+                      src="../img/brand/wordmark-hero-light.svg"
+                      width="340"
+                      height="56"
+                      alt=""
+                    /><img class="team-unity__logo" src="../img/brand/wordmark-hero-light.svg" width="340" height="56" alt="" /><img
+                      class="team-unity__logo"
+                      src="../img/brand/wordmark-hero-light.svg"
+                      width="340"
+                      height="56"
+                      alt=""
+                    />
+                  </div>
+                </div>
+              </div>
+              <img
+                class="team-unity__portrait"
+                src="../img/team/hero-team-cutout.webp"
+                width="1408"
+                height="1117"
+                alt="Анастасия и Елена вместе"
+                loading="lazy"
+              />
+            </div>
+          </div> -->
         </div>
-      </article>
-    </div><div class="team-unity" aria-label="Анастасия и Елена — одна команда"><div class="team-unity__stage"><div class="team-unity__caption"><p class="eyebrow">Анастасия и Елена</p><h3>Две основательницы<br>Одна команда</h3></div><div class="team-unity__ticker" aria-hidden="true"><div class="team-unity__track"><div class="team-unity__group"><img class="team-unity__logo" src="../img/brand/wordmark-hero-light.svg" width="340" height="56" alt=""><img class="team-unity__logo" src="../img/brand/wordmark-hero-light.svg" width="340" height="56" alt=""><img class="team-unity__logo" src="../img/brand/wordmark-hero-light.svg" width="340" height="56" alt=""><img class="team-unity__logo" src="../img/brand/wordmark-hero-light.svg" width="340" height="56" alt=""></div><div class="team-unity__group"><img class="team-unity__logo" src="../img/brand/wordmark-hero-light.svg" width="340" height="56" alt=""><img class="team-unity__logo" src="../img/brand/wordmark-hero-light.svg" width="340" height="56" alt=""><img class="team-unity__logo" src="../img/brand/wordmark-hero-light.svg" width="340" height="56" alt=""><img class="team-unity__logo" src="../img/brand/wordmark-hero-light.svg" width="340" height="56" alt=""></div></div></div><img class="team-unity__portrait" src="../img/team/hero-team-cutout.webp" width="1408" height="1117" alt="Анастасия и Елена вместе" loading="lazy"></div></div>
-
-  </div>
-</section>
+      </section>
 
       <section class="section">
         <div class="container inner-story">
           <aside class="inner-aside">
             <p class="eyebrow">Во что верим</p>
             <figure class="inner-aside__photo">
-              <img
-                src="../img/team/practice-detail.webp"
-                width="650"
-                height="850"
-                alt="Команда proДАВАТЬ"
-                loading="lazy"
-              />
+              <img src="../img/team/practice-detail.webp" width="650" height="850" alt="Команда proДАВАТЬ" loading="lazy" />
             </figure>
           </aside>
           <div>
@@ -133,21 +212,13 @@
               Хорошая система<br />
               работает вместе с людьми
             </h2>
-            <p class="inner-lead">
-              Разбираем работу отдела, подбираем инструменты и обучаем сотрудников пользоваться ими.
-            </p>
-            <p>
-              Начинаем с целей собственника и текущих продаж. Смотрим, как менеджеры ведут сделки и какие решения принимает руководитель.
-            </p>
-            <p>
-              С руководителем выбираем задачи, назначаем ответственных и определяем, как проверить результат.
-            </p>
+            <p class="inner-lead">Разбираем работу отдела, подбираем инструменты и обучаем сотрудников пользоваться ими.</p>
+            <p>Начинаем с целей собственника и текущих продаж. Смотрим, как менеджеры ведут сделки и какие решения принимает руководитель.</p>
+            <p>С руководителем выбираем задачи, назначаем ответственных и определяем, как проверить результат.</p>
           </div>
         </div>
       </section>
-      <section
-        class="inner-dark inner-photo-section inner-photo-section--o-nas section"
-      >
+      <section class="inner-dark inner-photo-section inner-photo-section--o-nas section">
         <div class="container">
           <div class="section-heading">
             <p class="eyebrow">Наш подход</p>
@@ -155,25 +226,19 @@
           </div>
           <div class="inner-principles">
             <article>
-             <!-- <span>01</span> --> 
+              <!-- <span>01</span> -->
               <h3>Елена — система</h3>
-              <p>
-                Находит ограничения роста, расставляет приоритеты и формирует карту масштабирования производственного бизнеса.
-              </p>
+              <p>Находит ограничения роста, расставляет приоритеты и формирует карту масштабирования производственного бизнеса.</p>
             </article>
             <article>
-             <!-- <span>02</span> --> 
+              <!-- <span>02</span> -->
               <h3>Анастасия — люди</h3>
-              <p>
-                Помогает менять мышление и поведение собственника, РОПа и команды, чтобы новые решения закреплялись в работе.
-              </p>
+              <p>Помогает менять мышление и поведение собственника, РОПа и команды, чтобы новые решения закреплялись в работе.</p>
             </article>
             <article>
               <!-- <span>03</span> -->
               <h3>Вместе — внедрение</h3>
-              <p>
-                Соединяем стратегию, систему и людей. Сопровождаем внедрение и проверяем, как изменения работают на практике.
-              </p>
+              <p>Соединяем стратегию, систему и людей. Сопровождаем внедрение и проверяем, как изменения работают на практике.</p>
             </article>
           </div>
         </div>
@@ -181,50 +246,62 @@
       <section class="section">
         <div class="container inner-duet">
           <figure class="inner-duet__photo">
-            <img
-              src="../img/team/meeting.webp"
-              width="1200"
-              height="1000"
-              alt="Совместная работа экспертов proДАВАТЬ"
-              loading="lazy"
-            />
+            <img src="../img/team/meeting.webp" width="1200" height="1000" alt="Совместная работа экспертов proДАВАТЬ" loading="lazy" />
           </figure>
           <div>
             <div class="section-heading">
               <p class="eyebrow">Вместе с вашей командой</p>
-              <h2>
-                Работаем с собственником<br>и командой
-              </h2>
+              <h2>Работаем с собственником<br />и командой</h2>
             </div>
             <p class="inner-lead">
-              Собственник задаёт направление. Руководитель помогает встроить
-              изменения. Команда проверяет их в ежедневной работе.
+              Собственник задаёт направление. Руководитель помогает встроить изменения. Команда проверяет их в ежедневной работе.
             </p>
             <p>
-              Работаем как равные партнёры: честно обсуждаем ограничения, уважаем опыт команды и соблюдаем договорённости. Состав участников и ритм встреч согласуем до старта.
+              Работаем как равные партнёры: честно обсуждаем ограничения, уважаем опыт команды и соблюдаем договорённости. Состав участников и ритм
+              встреч согласуем до старта.
             </p>
-            <a class="button button--dark" href="../formaty-raboty/"
-              >Форматы работы</a
-            >
+            <a class="button button--dark" href="../formaty-raboty/">Форматы работы</a>
           </div>
         </div>
       </section>
       <section class="section team-experience">
         <div class="container">
-          <div class="section-heading"><p class="eyebrow">Опыт команды</p><h2>От разбора проблемы<br>к изменениям в отделе</h2></div>
+          <div class="section-heading">
+            <p class="eyebrow">Опыт команды</p>
+            <h2>От разбора проблемы<br />к изменениям в отделе</h2>
+          </div>
           <div class="team-experience__grid">
-            <article><span>01 / КОМАНДА</span><h3>Сформировать роли и наладить работу</h3><p>Для IMG+ определяли роли в отделе, составляли портреты кандидатов, проверяли распределение задач. Настраивали рабочие встречи и отчётность.</p></article>
-            <article><span>02 / СОБСТВЕННИК</span><h3>Освободить время от операционки</h3><p>В работе с Эльбрусом — организация найма, распределение ролей и настройка учёта. Собственник отметил, что новый сотрудник помог разгрузить его от ежедневных задач.</p></article>
+            <article>
+              <span>01 / КОМАНДА</span>
+              <h3>Сформировать роли и наладить работу</h3>
+              <p>
+                Для IMG+ определяли роли в отделе, составляли портреты кандидатов, проверяли распределение задач. Настраивали рабочие встречи и
+                отчётность.
+              </p>
+            </article>
+            <article>
+              <span>02 / СОБСТВЕННИК</span>
+              <h3>Освободить время от операционки</h3>
+              <p>
+                В работе с Эльбрусом — организация найма, распределение ролей и настройка учёта. Собственник отметил, что новый сотрудник помог
+                разгрузить его от ежедневных задач.
+              </p>
+            </article>
           </div>
         </div>
       </section>
       <div data-include="../sections/request/request.html"></div>
     </main>
     <div data-include="../sections/footer/footer.html"></div>
-    <script src="../js/app.js?v=1140e042f330"></script><script src="../js/decor-parallax.js?v=1140e042f330"></script>
+    <script src="../js/app.js?v=1140e042f330"></script>
+    <script src="../js/decor-parallax.js?v=1140e042f330"></script>
     <script src="../js/interior.js?v=1140e042f330"></script>
-    <script src="../js/scroll-reveal.js?v=1140e042f330"></script><script src="../js/order-motion.js?v=1140e042f330"></script><script src="../js/unified-motion.js?v=1140e042f330"></script><script src="../js/include-sections.js?v=1140e042f330"></script>
+    <script src="../js/scroll-reveal.js?v=1140e042f330"></script>
+    <script src="../js/order-motion.js?v=1140e042f330"></script>
+    <script src="../js/unified-motion.js?v=1140e042f330"></script>
+    <script src="../js/include-sections.js?v=1140e042f330"></script>
     <script src="../js/about-motion.js?v=1140e042f330"></script>
-  <script src="../js/button-variants.js?v=1140e042f330"></script>
+    <script defer src="../js/about-hero.js?v=cc20261211d"></script>
+    <script src="../js/button-variants.js?v=1140e042f330"></script>
   </body>
 </html>

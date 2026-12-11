@@ -1,6 +1,4 @@
-/* Clear eyebrow labels without decorative dots. */
-.eyebrow{color:var(--accent);gap:0}
-.eyebrow::before,.eyebrow::after{content:none;display:none}
+.eyebrow{color:var(--accent)}
 :is(.outcomes,.request,.process,.services__item--accent,.request-modal) .eyebrow,
 [data-design=contrast] .hero .eyebrow{color:#fff}
 :is(.hero__grid,.outcomes__grid,.services__grid,.experts__grid,.cases__layout,.faq__grid,.request__grid)>*{min-width:0}

@@ -94,9 +94,6 @@
 [data-design="contrast"] .hero__baseline {
   color: #fff;
 }
-[data-design="contrast"] .hero .eyebrow::before {
-  background: #fff;
-}
 [data-design="contrast"] .hero .button {
   background: var(--paper);
   color: var(--accent);

@@ -171,7 +171,6 @@ main img:not(.brand-icon):not(.footer__wordmark) { filter:none; }
 .hero-window--full .hero-window__frame::after { transition:opacity .5s .2s; }
 .hero-window__end { transition:opacity .55s .35s,transform .55s .35s; }
 /* Snap is settled in JS, so releasing a partly dragged card never jumps. */
-.reviews__carousel .reviews__cards { scroll-snap-type:none; }
 .team-unity { --team-progress:0; position:relative; height:145svh; margin-top:60px; width:var(--team-viewport,100%); margin-inline:calc((100% - var(--team-viewport,100%))/2); }
 .team-unity__stage { position:sticky; top:110px; height:calc(100svh - 110px); min-height:520px; isolation:isolate; display:grid; grid-template-rows:auto minmax(0,1fr); justify-items:center; gap:clamp(20px,3svh,32px); padding-top:18px; overflow:hidden; background:var(--paper); }
 .team-unity__caption { position:relative; z-index:3; width:100%; padding-inline:24px; text-align:center; }

@@ -29,7 +29,6 @@
 .pano { --wall: linear-gradient(90deg, #a09f9a 10%, #a5a4a0 30%, #acaaa7 50%, #b0aeaa 70%, #b9b8b5 90%); position: relative; overflow: hidden; background: var(--wall); }
 .pano__head { position: relative; z-index: 1; padding-top: 56px; text-align: center; }
 .pano .eyebrow { justify-content: center; color: var(--ink); }
-.pano .eyebrow::before { background: var(--ink); }
 .pano h1 { margin: 22px 0 0; font-size: clamp(44px, 5.4vw, 84px); white-space: nowrap; }
 .pano__stage { position: relative; height: clamp(560px, 78vh, 880px); margin-top: -40px; }
 .pano__img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%); mask-image: linear-gradient(180deg, transparent 0, #000 22%); }
@@ -47,7 +46,6 @@
 .plate__wrap { position: absolute; inset: 0; margin-inline: auto; pointer-events: none; }
 .plate__card { position: absolute; left: 0; bottom: clamp(24px, 5vh, 56px); max-width: 540px; padding: 40px 44px 44px; background: var(--accent); color: #fff; pointer-events: auto; }
 .plate .eyebrow { color: #fff; }
-.plate .eyebrow::before { background: #fff; }
 :is(.spot, .win__end) .eyebrow { color: #fff; }
 .plate h1 { margin: 20px 0 18px; font-size: clamp(36px, 3.5vw, 54px); }
 #stage .plate mark { background: #fff; color: var(--accent); }
@@ -126,7 +124,6 @@
 .win__line--bottom { bottom: 8%; transform: translateX(calc(var(--p) * 55vw)); opacity: calc(1 - var(--p) * 1.7); }
 .win__end { position: absolute; left: 0; right: 0; bottom: clamp(36px, 8vh, 80px); color: #fff; pointer-events: none; --k: clamp(0, calc((var(--p) - .7) * 4), 1); opacity: var(--k); transform: translateY(calc((1 - var(--k)) * 18px)); }
 .win.is-open .win__end { pointer-events: auto; }
-.win__end .eyebrow::before { background: #fff; }
 .win__end-title { margin: 20px 0 16px; max-width: 16ch; font: 500 clamp(36px, 4.2vw, 60px)/1.04 var(--display); letter-spacing: -.05em; }
 #stage .win__end-title em { font-style: normal; color: #fff; }
 .win__lead { max-width: 52ch; margin-bottom: 28px; color: #e9e6ea; }
@@ -143,7 +140,6 @@
 .spot__lens img { position: absolute; top: 0; left: 0; max-width: none; object-fit: cover; object-position: 50% 25%; will-change: transform; }
 .spot::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #101012e6, #10101280 34%, #10101200 62%), linear-gradient(0deg, #101012b3, #10101200 42%); }
 .spot__content { position: absolute; z-index: 1; left: 0; right: 0; bottom: clamp(40px, 8vh, 88px); }
-.spot .eyebrow::before { background: #fff; }
 .spot h1 { margin: 22px 0 20px; max-width: 13ch; }
 #stage .spot h1 em { color: #fff; }
 .spot__lead { max-width: 46ch; margin-bottom: 30px; color: #c0bdc2; }

@@ -13,10 +13,6 @@
 .request h2 em {
   color: #fff;
 }
-.outcomes .eyebrow::before,
-.request .eyebrow::before {
-  background: #fff;
-}
 .request__form input::placeholder,
 .request__form textarea::placeholder {
   color: #b3adb2;

@@ -63,9 +63,6 @@ html.has-request {
 .request-modal__intro .eyebrow {
   font-size: 12px;
 }
-.request-modal__intro .eyebrow::before {
-  background: #fff;
-}
 .request-modal__intro h2 {
   font-size: 48px;
   line-height: 1.05;

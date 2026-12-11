@@ -7,9 +7,6 @@
   background-position: center 24%;
   background-repeat: no-repeat;
 }
-.process .eyebrow::before {
-  background: #fff;
-}
 .process__steps {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

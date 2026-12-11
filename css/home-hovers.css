@@ -1,6 +1,5 @@
 /* Content feedback on the homepage follows the case catalogue. */
 body[data-page="home"] #process :is(h2,h3,p,span,em) { color:#fff; }
-body[data-page="home"] .outcomes .eyebrow::before { background:#fff; }
 body[data-page="home"] .process h2 em { font-style:normal; color:inherit; }
 body[data-page="home"] .home-hover-title {
   font:inherit;

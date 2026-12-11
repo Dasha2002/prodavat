@@ -84,9 +84,11 @@ button:active,
 }
 .eyebrow::before {
   content: "";
-  height: 5px;
-  width: 5px;
-  background: var(--accent);
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: currentColor;
 }
 h1,
 h2,

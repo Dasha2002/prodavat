@@ -277,19 +277,3 @@
   :is(.inner-lines article,.inner-principles article,.inner-roadmap li,.inner-scenario summary) h3,
   .inner-roadmap__number { transition:none; }
 }
-
-/* Reviews page: an edge-to-edge track with navigation below the cards. */
-body[data-page="reviews"] .reviews > .container { width:100%; max-width:none; }
-body[data-page="reviews"] .reviews :is(.reviews__heading,.reviews__platforms) { width:min(var(--container),calc(100% - 96px)); margin-inline:auto; }
-body[data-page="reviews"] .reviews__carousel { display:block; }
-body[data-page="reviews"] .reviews__carousel .reviews__controls { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:8px 24px; margin-top:24px; padding:0; }
-body[data-page="reviews"] .reviews__carousel .reviews__arrow { margin:0; align-self:center; width:44px; }
-body[data-page="reviews"] .reviews__carousel .reviews__pagination { order:-1; flex:0 0 100%; margin:0; padding:0; flex-wrap:nowrap; }
-@media(max-width:900px) {
- body[data-page="reviews"] .reviews :is(.reviews__heading,.reviews__platforms) { width:calc(100% - 48px); }
-}
-@media(max-width:560px) {
- body[data-page="reviews"] .reviews :is(.reviews__heading,.reviews__platforms) { width:calc(100% - 36px); }
- body[data-page="reviews"] .reviews__carousel .review-card { padding:24px; }
- body[data-page="reviews"] .reviews__carousel .reviews__controls { gap:16px; }
-}
