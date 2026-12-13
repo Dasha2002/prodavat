@@ -17,7 +17,7 @@
     <link rel="stylesheet" href="../css/unified.css?v=1140e042f330" />
     <link rel="stylesheet" href="../sections/order/order.css?v=1140e042f330" />
     <link rel="stylesheet" href="../css/about-motion.css?v=1140e042f330" />
-    <link rel="stylesheet" href="../css/about-hero.css?v=cc20261211d" />
+    <link rel="stylesheet" href="../css/about-hero.css?v=cc20261214a3" />
     <link rel="stylesheet" href="../css/buttons.css?v=1140e042f330" />
   </head>
   <body class="interior-page" data-root="../" data-page="about">
@@ -25,7 +25,17 @@
     <div class="about-header-placeholder" data-include="../sections/header/header.html"></div>
     <main id="main">
       <section class="about-hero" aria-labelledby="about-hero-title">
-        <div class="container about-hero__heading">
+        <div class="about-hero__backdrop" aria-hidden="true" hidden>
+          <img class="about-hero__cog" src="../img/icons/cog.svg" alt="" />
+          <svg class="about-hero__plot" viewBox="0 0 100 100" fill="none" stroke="currentColor"
+            stroke-width="5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <use href="../img/icons/plot.svg#plot-frame"></use>
+            <use class="about-hero__bar" href="../img/icons/plot.svg#plot-low"></use>
+            <use class="about-hero__bar" href="../img/icons/plot.svg#plot-middle"></use>
+            <use class="about-hero__bar" href="../img/icons/plot.svg#plot-high"></use>
+          </svg>
+        </div>
+        <div class="about-hero__heading">
           <h1 id="about-hero-title">Продажи как система <span>созидания</span></h1>
           <p>Помогаем производственным компаниям наладить продажи и работу отдела.</p>
         </div>
@@ -36,7 +46,7 @@
           <div class="container about-hero__grid">
             <figure class="about-hero__portrait">
               <div class="about-hero__portrait-art">
-                <img src="../img/team/DSC_6594-cutout.webp" width="1025" height="1152" alt="Анастасия слева, Елена справа" fetchpriority="high" />
+                <img src="../img/team/bg_added.png" width="1672" height="941" alt="Анастасия слева, Елена справа" fetchpriority="high" />
                 <a class="about-hero__subject about-hero__subject--anastasia" href="#expert-anastasia" aria-label="Подробнее об Анастасии"></a>
                 <a class="about-hero__subject about-hero__subject--elena" href="#expert-elena" aria-label="Подробнее о Елене"></a>
               </div>
@@ -301,7 +311,7 @@
     <script src="../js/unified-motion.js?v=1140e042f330"></script>
     <script src="../js/include-sections.js?v=1140e042f330"></script>
     <script src="../js/about-motion.js?v=1140e042f330"></script>
-    <script defer src="../js/about-hero.js?v=cc20261211d"></script>
+    <script defer src="../js/about-hero.js?v=cc20261214c"></script>
     <script src="../js/button-variants.js?v=1140e042f330"></script>
   </body>
 </html>
