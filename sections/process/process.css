@@ -10,29 +10,29 @@
 .process__steps {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 32px;
+  gap: 2rem;
   margin: 0;
 }
 .process__steps li {
   border-top: 1px solid #ffffff60;
-  padding-top: 18px;
+  padding-top: 1.125rem;
 }
 .process__steps span {
-  font-size: 25px;
+  font-size: 1.5625rem;
   color: #fff;
 }
 .process__steps h3 {
-  font-size: 24px;
-  margin: 32px 0 16px;
+  font-size: 1.5rem;
+  margin: 2rem 0 1rem;
 }
 .process__steps p {
-  font-size: 15px;
+  font-size: 0.9375rem;
   color: #f0e9ec;
 }
 @media (max-width: 800px) {
   .process__steps {
     grid-template-columns: 1fr 1fr;
-    gap: 35px;
+    gap: 2.1875rem;
   }
   .process {
     background-position: center 30%;
@@ -46,13 +46,13 @@
       url("../../img/team/collaboration.webp");
   }
   .process__steps {
-    gap: 30px 20px;
+    gap: 1.875rem 1.25rem;
   }
   .process__steps h3 {
-    font-size: 22px;
-    margin-top: 22px;
+    font-size: 1.375rem;
+    margin-top: 1.375rem;
   }
   .process__steps p {
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
 }

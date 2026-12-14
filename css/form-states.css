@@ -20,18 +20,18 @@
   -webkit-text-fill-color:#fff;
   caret-color:#fff;
   border-color:#929498;
-  -webkit-box-shadow:0 0 0 1000px #303237 inset;
-  box-shadow:0 0 0 1000px #303237 inset;
+  -webkit-box-shadow:0 0 0 62.5rem #303237 inset;
+  box-shadow:0 0 0 62.5rem #303237 inset;
 }
 .request__form input:is(:autofill,:-webkit-autofill):hover{
   border-color:#c3c5c8;
-  -webkit-box-shadow:0 0 0 1000px #3a3d42 inset;
-  box-shadow:0 0 0 1000px #3a3d42 inset;
+  -webkit-box-shadow:0 0 0 62.5rem #3a3d42 inset;
+  box-shadow:0 0 0 62.5rem #3a3d42 inset;
 }
 .request__form input:is(:autofill,:-webkit-autofill):focus{
   border-color:#fff;
-  -webkit-box-shadow:0 0 0 1000px #3d4045 inset;
-  box-shadow:0 0 0 1000px #3d4045 inset;
+  -webkit-box-shadow:0 0 0 62.5rem #3d4045 inset;
+  box-shadow:0 0 0 62.5rem #3d4045 inset;
 }
 .request__form[data-request-form] :is(input:not([type="checkbox"]),textarea)[aria-invalid="true"]{
   border-color:#fff;

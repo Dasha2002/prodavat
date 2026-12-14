@@ -4,12 +4,12 @@
 
 /* Intro statement — теперь живёт над сеткой карточек */
 .experts__intro {
-  max-width: 640px;
-  margin-bottom: 56px;
+  max-width: 40rem;
+  margin-bottom: 3.5rem;
 }
 
 .experts__statement {
-  font: 32px/1.2 var(--display);
+  font: 2rem/1.2 var(--display);
   letter-spacing: -0.035em;
   margin: 0;
 }
@@ -23,7 +23,7 @@
 .experts__grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 56px;
+  gap: 3.5rem;
   align-items: start;
 }
 
@@ -33,7 +33,7 @@
 }
 
 .experts__photo {
-  margin: 0 0 28px;
+  margin: 0 0 1.75rem;
 }
 
 .experts__photo img {
@@ -44,22 +44,22 @@
 }
 
 .experts__name {
-  font: 30px/1.1 var(--display);
+  font: 1.875rem/1.1 var(--display);
   letter-spacing: -0.02em;
-  margin: 0 0 6px;
+  margin: 0 0 0.375rem;
 }
 
 .experts__role {
-  font-size: 14px;
+  font-size: 0.875rem;
   color: var(--accent);
-  margin: 0 0 18px;
+  margin: 0 0 1.125rem;
 }
 
 .experts__bio {
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.6;
   color: var(--muted);
-  margin: 0 0 22px;
+  margin: 0 0 1.375rem;
 }
 
 
@@ -72,13 +72,13 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0.625rem;
 }
 
 .experts__facts li {
   position: relative;
-  padding-left: 22px;
-  font-size: 15px;
+  padding-left: 1.375rem;
+  font-size: 0.9375rem;
   line-height: 1.5;
   color: var(--muted);
 }
@@ -88,45 +88,45 @@
   position: absolute;
   left: 0;
   top: 0.6em;
-  width: 8px;
-  height: 8px;
+  width: 0.5rem;
+  height: 0.5rem;
   border-radius: 50%;
   background: var(--accent);
 }
 
 .experts__cta {
-  margin-top: 56px;
+  margin-top: 3.5rem;
 }
 
 
 @media (max-width: 900px) {
   .experts__intro {
-    margin-bottom: 40px;
+    margin-bottom: 2.5rem;
   }
   .experts__statement {
-    font-size: 28px;
+    font-size: 1.75rem;
   }
   .experts__grid {
-    gap: 40px;
+    gap: 2.5rem;
   }
   .experts__name {
-    font-size: 26px;
+    font-size: 1.625rem;
   }
 }
 
 @media (max-width: 560px) {
   .experts__grid {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 2rem;
   }
   .experts__statement {
-    font-size: 26px;
+    font-size: 1.625rem;
   }
   .experts__photo img {
     aspect-ratio: 5/6;
   }
   .experts__cta {
-    margin-top: 40px;
+    margin-top: 2.5rem;
   }
 }
 

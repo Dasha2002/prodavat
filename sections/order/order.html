@@ -1,29 +1,54 @@
 <section class="order-section section" id="order" aria-labelledby="order-title">
  <div class="container order-section__layout">
   <div class="order-section__copy">
-   <div class="section-heading"><h2 id="order-title">Наводим порядок<br>в продажах</h2></div>
-   <p class="order-section__lead">Разбираем работу отдела, распределяем задачи и связываем их с показателями.</p>
-   <div class="order-section__states" aria-hidden="true">
-    <p class="order-section__scattered">Отдельные инструменты</p>
-    <p class="order-section__connected">Единая система продаж</p>
+   <nav class="site-breadcrumbs" aria-label="Хлебные крошки">
+    <a href="{{root}}index.html">Главная</a><span aria-hidden="true">/</span>
+    <span aria-current="page">О нас</span>
+   </nav>
+   <div class="order-section__intro">
+    <h2 id="order-title">Наводим порядок в продажах</h2>
+    <p class="order-section__lead">Определяем цели, распределяем задачи в команде и отслеживаем результат.</p>
    </div>
-   <p class="order-section__summary">Цели, команда и контроль связаны между собой.</p>
   </div>
   <div class="order-section__board">
-   <ol class="order-section__grid" aria-label="Элементы системы продаж">
-    <li><span>01</span><strong>Стратегия</strong></li>
-    <li><span>02</span><strong>Воронка</strong></li>
-    <li><span>03</span><strong>CRM</strong></li>
-    <li><span>04</span><strong>Скрипты</strong></li>
-    <li><span>05</span><strong>Регламенты</strong></li>
-    <li><span>06</span><strong>Найм</strong></li>
-    <li><span>07</span><strong>Обучение</strong></li>
-    <li><span>08</span><strong>Мотивация</strong></li>
-    <li><span>09</span><strong>Планы</strong></li>
-    <li><span>10</span><strong>Показатели</strong></li>
-    <li><span>11</span><strong>Отчёты</strong></li>
-    <li><span>12</span><strong>Контроль</strong></li>
-   </ol>
+   <div class="order-section__groups">
+    <section class="order-section__group" aria-labelledby="order-goals">
+     <header class="order-section__group-heading">
+      <h3 id="order-goals">Цели</h3>
+      <p>Куда идём</p>
+     </header>
+     <ul class="order-section__tools" role="list">
+      <li class="order-section__tool">Приоритеты</li>
+      <li class="order-section__tool">План продаж</li>
+      <li class="order-section__tool">Воронка</li>
+     </ul>
+     <span class="order-section__arrow" aria-hidden="true"></span>
+    </section>
+    <section class="order-section__group" aria-labelledby="order-team">
+     <header class="order-section__group-heading">
+      <h3 id="order-team">Команда</h3>
+      <p>Кто и как работает</p>
+     </header>
+     <ul class="order-section__tools" role="list">
+      <li class="order-section__tool">Найм</li>
+      <li class="order-section__tool">Обучение</li>
+      <li class="order-section__tool">Скрипты</li>
+     </ul>
+     <span class="order-section__arrow" aria-hidden="true"></span>
+    </section>
+    <section class="order-section__group" aria-labelledby="order-control">
+     <header class="order-section__group-heading">
+      <h3 id="order-control">Контроль</h3>
+      <p>Как сверяем результат</p>
+     </header>
+     <ul class="order-section__tools" role="list">
+      <li class="order-section__tool">CRM</li>
+      <li class="order-section__tool">Показатели</li>
+      <li class="order-section__tool">Отчёты</li>
+     </ul>
+    </section>
+   </div>
+   <p class="order-section__feedback"><span>По результатам уточняем цели</span></p>
   </div>
  </div>
 </section>

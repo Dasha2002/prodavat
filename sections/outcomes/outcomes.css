@@ -4,11 +4,11 @@
 .outcomes__grid {
   display: grid;
   grid-template-columns: 1fr 2fr;
-  gap: 40px;
+  gap: 2.5rem;
 }
 .outcomes__grid > .eyebrow {
   align-self: start;
-  padding-top: 13px;
+  padding-top: 0.8125rem;
 }
 .outcomes h2 em {
   font-style: normal;
@@ -17,34 +17,34 @@
 .outcomes__list {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  margin-top: 48px;
+  margin-top: 3rem;
 }
 .outcomes__list article:last-child {
   grid-column: 1/-1;
-  max-width: 470px;
+  max-width: 29.375rem;
 }
 .outcomes__list span {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 .outcomes__list h3 {
-  font-size: 24px;
-  margin: 12px 0;
+  font-size: 1.5rem;
+  margin: 0.75rem 0;
 }
 .outcomes__list p {
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--muted);
 }
 @media (max-width: 800px) {
   .outcomes__grid {
     grid-template-columns: 1fr;
-    gap: 25px;
+    gap: 1.5625rem;
   }
 }
 @media (max-width: 560px) {
   .outcomes__list {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 1.75rem;
   }
   .outcomes__list article:last-child {
     grid-column: auto;

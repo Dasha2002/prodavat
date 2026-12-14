@@ -9,18 +9,18 @@
 .section-heading {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 1.25rem;
   align-items: flex-start;
-  margin-bottom: 48px;
+  margin-bottom: 3rem;
 }
 .section-heading .eyebrow {
   padding-top: 0;
 }
 .section-heading h2 {
-  max-width: 850px;
+  max-width: 53.125rem;
 }
 .eyebrow {
-  font-size: 13px;
+  font-size: 0.8125rem;
   letter-spacing: 0.08em;
   line-height: 1.5;
 }
@@ -31,46 +31,46 @@
 .process__steps p,
 .cases__chapters p,
 .faq__answer p {
-  font-size: 17px;
+  font-size: 1.0625rem;
   line-height: 1.75;
 }
 .tasks__rows h3 {
-  max-width: 350px;
+  max-width: 21.875rem;
 }
 .tasks__rows article {
-  grid-template-columns: 70px 1fr 1fr;
-  gap: 36px;
-  padding-block: 34px;
+  grid-template-columns: 4.375rem 1fr 1fr;
+  gap: 2.25rem;
+  padding-block: 2.125rem;
 }
 .services__item ul {
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.7;
 }
 .services__top {
-  margin-bottom: 32px;
+  margin-bottom: 2rem;
 }
 .cases__note,
 .request__demo,
 .request__meeting p,
 .reviews p:not(.eyebrow) {
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.7;
 }
 .hero__description {
-  font-size: 17px;
+  font-size: 1.0625rem;
   line-height: 1.75;
 }
 .hero__foot {
-  margin-top: 24px;
+  margin-top: 1.5rem;
 }
 .hero__baseline {
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .hero__portrait figcaption {
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .outcomes__list {
-  gap: 32px 44px;
+  gap: 2rem 2.75rem;
 }
 .outcomes__list span {
   display: none;
@@ -79,34 +79,34 @@
   margin-top: 0;
 }
 .outcomes__photo figcaption {
-  font-size: 14px;
+  font-size: 0.875rem;
 }
 .request__lead {
-  max-width: 440px;
-  font-size: 17px;
+  max-width: 27.5rem;
+  font-size: 1.0625rem;
   line-height: 1.75;
 }
 .request__caption {
-  font-size: 30px;
+  font-size: 1.875rem;
 }
 .request__form > label:not(.request__consent) {
-  font-size: 15px;
-  margin-top: 22px;
+  font-size: 0.9375rem;
+  margin-top: 1.375rem;
 }
 .request__form input:not([type="checkbox"]),
 .request__form textarea {
-  padding: 15px 16px;
-  margin-top: 9px;
+  padding: 0.9375rem 1rem;
+  margin-top: 0.5625rem;
   border: 1px solid #ffffff45;
   background: #ffffff06;
-  font-size: 17px;
+  font-size: 1.0625rem;
   line-height: 1.5;
   transition:
     border-color 0.25s,
     background-color 0.25s;
   outline: none;
   box-shadow: none;
-      backdrop-filter: blur(5px);
+      backdrop-filter: blur(0.3125rem);
 }
 .request__form input:not([type="checkbox"]):hover,
 .request__form textarea:hover {
@@ -125,88 +125,88 @@
   background: #8d122326;
 }
 .request__consent {
-  font-size: 14px;
+  font-size: 0.875rem;
   line-height: 1.7;
-  margin-block: 24px;
+  margin-block: 1.5rem;
 }
 .request__consent input {
-  width: 18px;
-  height: 18px;
-  margin-top: 3px;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-top: 0.1875rem;
 }
 .request__meeting > span {
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .request__meeting {
-  margin-top: 30px;
+  margin-top: 1.875rem;
 }
 .request__meeting strong {
-  font-size: 24px;
+  font-size: 1.5rem;
 }
 .request__field-hint {
-  font-size: 13px;
+  font-size: 0.8125rem;
   color: var(--muted);
-  margin-top: 8px;
+  margin-top: 0.5rem;
 }
 .hero h1 {
-  font-size: clamp(46px, 5vw, 72px);
+  font-size: clamp(2.875rem, 5vw, 4.5rem);
 }
 @media (min-width: 901px) {
   .services .section-heading,
   .cases .section-heading {
-    max-width: 850px;
+    max-width: 53.125rem;
   }
   .experts .section-heading,
   .process .section-heading {
     margin-left: 0;
-    max-width: 850px;
+    max-width: 53.125rem;
   }
   .outcomes__grid {
     grid-template-columns: 1fr 1.65fr;
-    gap: 70px;
+    gap: 4.375rem;
   }
   .faq__grid {
     grid-template-columns: 1fr 1.2fr;
-    gap: 80px;
+    gap: 5rem;
   }
 }
 @media (max-width: 900px) {
   .section-heading {
-    gap: 16px;
-    margin-bottom: 34px;
+    gap: 1rem;
+    margin-bottom: 2.125rem;
   }
   .tasks__rows article {
-    grid-template-columns: 40px 1fr 1fr;
-    gap: 22px;
+    grid-template-columns: 2.5rem 1fr 1fr;
+    gap: 1.375rem;
   }
   .request__grid {
-    gap: 40px;
+    gap: 2.5rem;
   }
 }
 @media (max-width: 560px) {
   .tasks__rows article {
-    grid-template-columns: 28px 1fr;
-    gap: 14px;
-    padding-block: 28px;
+    grid-template-columns: 1.75rem 1fr;
+    gap: 0.875rem;
+    padding-block: 1.75rem;
   }
   .tasks__rows p {
     grid-column: 2;
   }
   .section-heading h2 {
-    font-size: 34px;
+    font-size: 2.125rem;
   }
   .eyebrow {
-    font-size: 12px;
+    font-size: 0.75rem;
   }
   .hero__baseline {
     flex-direction: column;
-    gap: 8px;
+    gap: 0.5rem;
   }
   .request__consent {
-    font-size: 10px;
+    font-size: 0.625rem;
   }
   .request__form input:not([type="checkbox"]),
   .request__form textarea {
-    font-size: 16px;
+    font-size: 1rem;
   }
 }

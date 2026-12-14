@@ -8,10 +8,10 @@
 @media(hover:hover) and (pointer:fine){
   .tasks__rows article:hover::before,.cases__chapters li:hover::before,.process__steps li:hover::before{transform:scaleX(1)}
   .tasks__rows article:hover>span,.cases__chapters li:hover>span,.process__steps li:hover>span{transform:translateY(-2px)}
-  .tasks__rows article:hover h3,.cases__chapters li:hover h3{color:var(--accent);transform:translateX(5px)}
-  .tasks__rows article:hover p,.cases__chapters li:hover p{transform:translateX(5px)}
-  .process__steps li:hover h3{color:#fff;transform:translateY(-4px)}
-  .process__steps li:hover p{transform:translateY(-4px)}
+  .tasks__rows article:hover h3,.cases__chapters li:hover h3{color:var(--accent);transform:translateX(0.3125rem)}
+  .tasks__rows article:hover p,.cases__chapters li:hover p{transform:translateX(0.3125rem)}
+  .process__steps li:hover h3{color:#fff;transform:translateY(-0.25rem)}
+  .process__steps li:hover p{transform:translateY(-0.25rem)}
 }
 @media(prefers-reduced-motion:reduce){
   .tasks__rows article:hover>span,.cases__chapters li:hover>span,.process__steps li:hover>span,

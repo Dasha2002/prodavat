@@ -14,7 +14,7 @@ html.has-request {
   height: 100dvh;
   max-height: none;
   border: 0;
-  padding: 40px 24px;
+  padding: 2.5rem 1.5rem;
   background: transparent;
   color: var(--ink);
   overflow-y: auto;
@@ -23,23 +23,23 @@ html.has-request {
 }
 .request-modal::backdrop {
   background: #080808bd;
-  backdrop-filter: blur(7px);
+  backdrop-filter: blur(0.4375rem);
 }
 .request-modal__card {
   position: relative;
   isolation: isolate;
-  width: min(720px, 100%);
+  width: min(45rem, 100%);
   margin: 0 auto;
   background: #111;
-  padding: 34px 56px 48px;
-  box-shadow: 0 24px 100px #0005;
+  padding: 2.125rem 3.5rem 3rem;
+  box-shadow: 0 1.5rem 6.25rem #0005;
 }
 .request-modal__card::before {
   content: "";
   position: absolute;
   z-index: -1;
   inset: 0 0 auto;
-  height: 500px;
+  height: 31.25rem;
   background:
     linear-gradient(180deg, #1119 0%, #111b 30%, #111f 100%),
     url("../img/team/DSC_6594.jpg") center 26% / cover no-repeat;
@@ -49,29 +49,29 @@ html.has-request {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
-  margin-bottom: 100px;
+  gap: 1.5rem;
+  margin-bottom: 6.25rem;
 }
 .request-modal__top img {
-  width: 210px;
+  width: 13.125rem;
   height: auto;
   filter: brightness(0) invert(1);
 }
 .request-modal__intro {
-  margin-bottom: 38px;
+  margin-bottom: 2.375rem;
 }
 .request-modal__intro .eyebrow {
-  font-size: 12px;
+  font-size: 0.75rem;
 }
 .request-modal__intro h2 {
-  font-size: 48px;
+  font-size: 3rem;
   line-height: 1.05;
-  margin: 22px 0 18px;
+  margin: 1.375rem 0 1.125rem;
 }
 .request-modal__intro > p:last-child {
-  font-size: 16px;
+  font-size: 1rem;
   color: #ded6da;
-  max-width: 430px;
+  max-width: 26.875rem;
   line-height: 1.7;
 }
 .request-modal .request__caption {
@@ -100,7 +100,7 @@ html.has-request {
   display: none !important;
 }
 .request-modal .request__form > label:not(.request__consent) {
-  font-size: 15px;
+  font-size: 0.9375rem;
 }
 .request-modal .request__form input:not([type="checkbox"]),
 .request-modal .request__form textarea {
@@ -112,7 +112,7 @@ html.has-request {
 @keyframes request-enter {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(0.875rem);
   }
   to {
     opacity: 1;
@@ -123,27 +123,27 @@ html.has-request {
 
 @media (max-width: 600px) {
   .request-modal {
-    padding: 16px 12px;
+    padding: 1rem 0.75rem;
   }
   .request-modal__card {
-    padding: 22px 22px 32px;
+    padding: 1.375rem 1.375rem 2rem;
   }
   .request-modal__top {
-    margin-bottom: 50px;
+    margin-bottom: 3.125rem;
   }
   .request-modal__top img {
-    width: 175px;
+    width: 10.9375rem;
   }
   .request-modal__intro h2 {
-    font-size: 28px;
+    font-size: 1.75rem;
   }
   .request-modal__card::before {
-    height: 430px;
+    height: 26.875rem;
   }
   .request-modal__intro > p:last-child {
-     font-size: 14px;
+     font-size: 0.875rem;
   }
   .request-modal__intro {
-    margin-bottom: 28px;
+    margin-bottom: 1.75rem;
   }
 }

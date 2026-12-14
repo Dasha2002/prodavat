@@ -81,7 +81,7 @@ document.addEventListener('sections:loaded', async () => {
     document.addEventListener('click', event => {
       const opener = event.target.closest('a[href], [data-open-request]');
       if (!opener || requestModal.contains(opener)) return;
-      const url = opener.matches('a[href]') ? new URL(opener.href, location.href) : null;
+      const url = opener.matches('a[href]') ? new URL(opener.getAttribute('href'), opener.baseURI) : null;
       if (!opener.hasAttribute('data-open-request') && (!url || url.origin !== location.origin || url.hash !== '#request')) return;
       event.preventDefault();
       closeMenu();
@@ -105,10 +105,10 @@ document.addEventListener('sections:loaded', async () => {
   }
   const contrast = document.documentElement.dataset.design === 'contrast';
   document.querySelectorAll('a[href]').forEach(link => {
-    const url = new URL(link.href, location.href);
+    const url = new URL(link.getAttribute('href'), link.baseURI);
     if (url.origin !== location.origin) return;
     if (contrast) url.searchParams.set('design', 'contrast');
-    link.href = url.href;
+    link.setAttribute('href', url.href);
     if (link.hasAttribute('data-page') && link.dataset.page === document.body.dataset.page) link.setAttribute('aria-current', 'page');
   });
   const switcher = document.querySelector('[data-design-switch]');
@@ -196,9 +196,10 @@ document.addEventListener('sections:loaded', async () => {
 });
 
 
-// One shared control, including pages with dynamically switched hero variants.
+// Shared scroll behavior, including pages with dynamically switched hero variants.
 document.addEventListener('sections:loaded', () => {
   if (document.querySelector('.scroll-top')) return;
+  const header = document.querySelector('.header');
   const button = document.createElement('button');
   button.className = 'scroll-top';
   button.type = 'button';
@@ -209,14 +210,16 @@ document.addEventListener('sections:loaded', () => {
   let frame = 0;
   const update = () => {
     frame = 0;
+    header?.classList.toggle('is-scrolled', window.scrollY > 16);
     const hero = document.querySelector('#stage, .article__header, [data-scroll-top-trigger]') || document.querySelector('main > section:not(.request)');
-    const visible = scrollY > 20 && (hero ? hero.getBoundingClientRect().bottom <= (document.querySelector('.header')?.offsetHeight || 0) : scrollY > innerHeight);
+    const visible = scrollY > 20 && (hero ? hero.getBoundingClientRect().bottom <= (header?.offsetHeight || 0) : scrollY > innerHeight);
     button.classList.toggle('is-visible', visible);
     button.inert = !visible;
   };
   const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
   addEventListener('scroll', schedule, {passive:true});
   addEventListener('resize', schedule);
+  addEventListener('pageshow', schedule);
   const observedHero = document.querySelector('#stage, .article__header, [data-scroll-top-trigger]') || document.querySelector('main > section:not(.request)');
   if (observedHero) new ResizeObserver(schedule).observe(observedHero);
   button.addEventListener('click', () => window.scrollTo({top:0, behavior:matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'}));

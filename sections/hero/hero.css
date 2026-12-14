@@ -1,38 +1,38 @@
 .hero {
-  padding-top: 64px;
+  padding-top: 4rem;
 }
 .hero__grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 50px;
-  min-height: 640px;
+  gap: 3.125rem;
+  min-height: 40rem;
 }
 .hero__content {
-  padding-top: 16px;
+  padding-top: 1rem;
 }
 .hero h1 {
-  margin: 30px 0 26px;
+  margin: 1.875rem 0 1.625rem;
 }
 .hero h1 em {
   font-style: normal;
   color: var(--accent);
 }
 .hero__lead {
-  font: 400 23px/1.4 var(--display);
+  font: 400 1.4375rem/1.4 var(--display);
   letter-spacing: -0.02em;
 }
 .hero__description {
-  font-size: 16px;
+  font-size: 1rem;
   color: var(--muted);
-  max-width: 470px;
-  margin: 20px 0 30px;
+  max-width: 29.375rem;
+  margin: 1.25rem 0 1.875rem;
 }
 .hero__foot {
   display: flex;
   flex-wrap: wrap;
-  gap: 16px 24px;
-  margin-top: 35px;
-  font-size: 13px;
+  gap: 1rem 1.5rem;
+  margin-top: 2.1875rem;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 .hero__foot > a {
@@ -40,14 +40,14 @@
   border-bottom: 1px solid var(--line);
 }
 .hero__visual {
-  padding-bottom: 35px;
+  padding-bottom: 2.1875rem;
   min-width: 0;
 }
 .hero__portrait {
   position: relative;
   overflow: hidden;
   height: 100%;
-  min-height: 605px;
+  min-height: 37.8125rem;
   background: #e4e7e9;
 }
 .hero__portrait img {
@@ -67,19 +67,19 @@
 .hero__portrait figcaption {
   position: absolute;
   z-index: 1;
-  bottom: 25px;
-  left: 28px;
-  right: 28px;
+  bottom: 1.5625rem;
+  left: 1.75rem;
+  right: 1.75rem;
   color: white;
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.7;
 }
 .hero__baseline {
   border-top: 1px solid var(--line);
   display: flex;
   justify-content: space-between;
-  padding: 22px 0;
-  font-size: 13px;
+  padding: 1.375rem 0;
+  font-size: 0.8125rem;
   color: var(--muted);
 }
 [data-design="contrast"] .hero {
@@ -109,31 +109,31 @@
 }
 @media (max-width: 1100px) {
   .hero__grid {
-    gap: 28px;
+    gap: 1.75rem;
   }
   .hero__lead {
-    font-size: 21px;
+    font-size: 1.3125rem;
   }
 }
 @media (max-width: 800px) {
   .hero {
-    padding-top: 36px;
+    padding-top: 2.25rem;
   }
   .hero__grid {
-    gap: 25px;
+    gap: 1.5625rem;
   }
   .hero h1 {
-    font-size: 50px;
+    font-size: 3.125rem;
   }
   .hero__lead {
-    font-size: 20px;
+    font-size: 1.25rem;
   }
   .hero__baseline {
-    gap: 20px;
+    gap: 1.25rem;
     flex-wrap: wrap;
   }
   .hero__portrait {
-    min-height: 620px;
+    min-height: 38.75rem;
   }
   .hero__portrait img {
     object-position: 57% 35%;
@@ -142,18 +142,18 @@
 @media (max-width: 560px) {
   .hero__grid {
     grid-template-columns: 1fr;
-    gap: 34px;
+    gap: 2.125rem;
     min-height: 0;
   }
   .hero h1 {
-    font-size: 54px;
-    margin-top: 25px;
+    font-size: 3.375rem;
+    margin-top: 1.5625rem;
   }
   .hero__content {
     padding-top: 0;
   }
   .hero__description {
-    max-width: 340px;
+    max-width: 21.25rem;
   }
   .hero__visual {
     padding-bottom: 0;
@@ -167,18 +167,18 @@
     object-position: 50% 50%;
   }
   .hero__portrait figcaption {
-    font-size: 14px;
-    left: 22px;
-    bottom: 22px;
+    font-size: 0.875rem;
+    left: 1.375rem;
+    bottom: 1.375rem;
   }
   .hero__baseline {
-    margin-top: 28px;
+    margin-top: 1.75rem;
     align-items: start;
   }
   .hero__baseline > span {
     max-width: none;
   }
   .hero__foot {
-    margin-top: 22px;
+    margin-top: 1.375rem;
   }
 }

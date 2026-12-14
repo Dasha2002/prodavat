@@ -33,11 +33,11 @@
   border-color: #ffffff30;
 }
 .outcomes__aside .eyebrow {
-  padding-top: 13px;
+  padding-top: 0.8125rem;
 }
 .outcomes__photo {
-  margin-top: 42px;
-  max-width: 280px;
+  margin-top: 2.625rem;
+  max-width: 17.5rem;
 }
 .outcomes__photo img {
   width: 100%;
@@ -47,23 +47,23 @@
   filter: grayscale(1);
 }
 .outcomes__photo figcaption {
-  font-size: 12px;
+  font-size: 0.75rem;
   color: #c0bcc0;
-  margin-top: 15px;
+  margin-top: 0.9375rem;
 }
 @media (max-width: 800px) {
   .outcomes__aside {
     display: flex;
     justify-content: space-between;
-    gap: 25px;
+    gap: 1.5625rem;
   }
   .outcomes__photo {
     margin-top: 0;
-    width: 180px;
+    width: 11.25rem;
     flex-shrink: 0;
   }
   .outcomes__photo figcaption {
-    font-size: 11px;
+    font-size: 0.6875rem;
   }
 }
 @media (max-width: 560px) {
@@ -73,7 +73,7 @@
   .outcomes__photo {
     width: 100%;
     max-width: none;
-    margin-top: 25px;
+    margin-top: 1.5625rem;
   }
   .outcomes__photo img {
     aspect-ratio: 3/2;
@@ -83,24 +83,24 @@
 .button {
   justify-content: center;
   gap: 0;
-  min-width: 220px;
-  padding-inline: 28px;
+  min-width: 13.75rem;
+  padding-inline: 1.75rem;
 }
 .text-link {
   gap: 0;
 }
 .hero__description {
-  max-width: 470px;
+  max-width: 29.375rem;
 }
 .hero__foot {
-  gap: 16px 24px;
+  gap: 1rem 1.5rem;
 }
 
 .hero__portrait figcaption {
-  right: 14px;
+  right: 0.875rem;
 }
 .services__top > span:first-child {
-  font-size: 13px;
+  font-size: 0.8125rem;
 }
 .services__note {
   line-height: 1.8;
@@ -110,14 +110,14 @@
 }
 .request__form input:not([type="checkbox"]),
 .request__form textarea {
-  font-size: 16px;
+  font-size: 1rem;
 }
 .request__consent {
   line-height: 1.65;
 }
 .footer__top nav {
   flex-wrap: wrap;
-  gap: 16px 24px;
+  gap: 1rem 1.5rem;
 }
 @media (max-width: 1100px) {
 }
@@ -126,46 +126,46 @@
 @media (max-width: 800px) {
   .hero__baseline {
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 0.875rem;
   }
   .hero__baseline > span {
     max-width: none;
   }
   .hero__portrait figcaption {
-    font-size: 12px;
+    font-size: 0.75rem;
   }
   .hero__description {
-    font-size: 16px;
+    font-size: 1rem;
   }
   .hero__foot {
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   .footer__bottom {
-    font-size: 12px;
+    font-size: 0.75rem;
   }
 }
 @media (max-width: 560px) {
   .hero__portrait figcaption {
-    font-size: 11px;
+    font-size: 0.6875rem;
   }
   .hero__baseline > span {
     max-width: none;
   }
   .design-preview span {
-    max-width: 145px;
+    max-width: 9.0625rem;
   }
   .design-preview a {
-    max-width: 150px;
+    max-width: 9.375rem;
     text-align: right;
   }
   .button {
     min-width: 0;
     width: 100%;
-    min-height: 60px;
+    min-height: 3.75rem;
   }
   .cases__graphic {
-    padding-inline: 16px;
-    gap: 8px;
-    font-size: 13px;
+    padding-inline: 1rem;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
   }
 }

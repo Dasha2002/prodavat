@@ -2,55 +2,55 @@
 :is(.outcomes,.request,.process,.services__item--accent,.request-modal) .eyebrow,
 [data-design=contrast] .hero .eyebrow{color:#fff}
 :is(.hero__grid,.outcomes__grid,.services__grid,.experts__grid,.cases__layout,.faq__grid,.request__grid)>*{min-width:0}
-.request__consent{font-size:14px;line-height:1.7}
+.request__consent{font-size:0.875rem;line-height:1.7}
 @media(max-width:1100px){
   .request,.process,.services__item:not(.services__item--accent){background-color:#141414;background-image:linear-gradient(145deg,#101010 0%,#202022 65%,#2c2c2f 100%);background-position:center}
   .request-modal__card::before{background-image:linear-gradient(180deg,#2b2b2e 0%,#1a1a1c 50%,#111 100%)}
   .process__steps p,.outcomes__list p,.request__lead{color:#d5d0d3}
 }
 @media(max-width:900px){
-  .container{width:calc(100% - 48px)}
-  .section{padding-block:64px}
-  .outcomes__grid,.experts__grid,.cases__layout{grid-template-columns:1fr;gap:32px}
+  .container{width:calc(100% - 3rem)}
+  .section{padding-block:4rem}
+  .outcomes__grid,.experts__grid,.cases__layout{grid-template-columns:1fr;gap:2rem}
   .experts__text{position:static;padding:0}
-  .experts__photo img{width:100%;height:auto;aspect-ratio:4/3;max-height:560px;object-fit:cover}
-  .outcomes__aside{display:grid;grid-template-columns:1fr 180px;gap:24px;align-items:start}
-  .outcomes__photo{width:100%;margin-top:0;max-width:180px}
-  .outcomes__list{margin-top:30px}
-  .cases__visual{max-width:580px}
+  .experts__photo img{width:100%;height:auto;aspect-ratio:4/3;max-height:35rem;object-fit:cover}
+  .outcomes__aside{display:grid;grid-template-columns:1fr 11.25rem;gap:1.5rem;align-items:start}
+  .outcomes__photo{width:100%;margin-top:0;max-width:11.25rem}
+  .outcomes__list{margin-top:1.875rem}
+  .cases__visual{max-width:36.25rem}
 }
 @media(max-width:850px){
-  .hero__grid,.services__grid,.request__grid,.faq__grid{grid-template-columns:1fr;gap:36px}
+  .hero__grid,.services__grid,.request__grid,.faq__grid{grid-template-columns:1fr;gap:2.25rem}
   .hero__grid{min-height:0}.hero__description{max-width:60ch}
   .hero__portrait{height:auto;min-height:0;aspect-ratio:4/3}
   .hero__portrait img{object-position:50% 23%}
   .hero__visual{padding-bottom:0}
-  .services__item{padding:32px}.services__top{margin-bottom:26px}
-  .services__item>p{max-width:60ch}.services__item h3{font-size:32px}
-  .tasks__rows article{grid-template-columns:32px 1fr;gap:16px;padding-block:28px}
+  .services__item{padding:2rem}.services__top{margin-bottom:1.625rem}
+  .services__item>p{max-width:60ch}.services__item h3{font-size:2rem}
+  .tasks__rows article{grid-template-columns:2rem 1fr;gap:1rem;padding-block:1.75rem}
   .tasks__rows h3{max-width:none}.tasks__rows p{grid-column:2;max-width:60ch}
-  .faq h2{margin-block:18px}.faq__question{line-height:1.45}
-  .request__grid{gap:40px}.request__lead{max-width:60ch}.request__meeting{max-width:none}
-  .request__form{width:100%;max-width:620px}
+  .faq h2{margin-block:1.125rem}.faq__question{line-height:1.45}
+  .request__grid{gap:2.5rem}.request__lead{max-width:60ch}.request__meeting{max-width:none}
+  .request__form{width:100%;max-width:38.75rem}
   .section-heading h2{max-width:22ch}
 }
 @media(max-width:600px){
-  .container{width:calc(100% - 36px)}.section{padding-block:50px}
-  .hero h1{font-size:clamp(38px,10vw,52px);line-height:1.06}
-  .hero__lead{font-size:22px;line-height:1.4}
+  .container{width:calc(100% - 2.25rem)}.section{padding-block:3.125rem}
+  .hero h1{font-size:clamp(2.375rem,10vw,3.25rem);line-height:1.06}
+  .hero__lead{font-size:1.375rem;line-height:1.4}
   .hero__portrait{aspect-ratio:2/3}.hero__portrait img{object-position:center}
-  .section-heading h2,.outcomes h2,.faq h2,.request h2{font-size:clamp(30px,8.4vw,38px);line-height:1.15;letter-spacing:-.035em}
-  .outcomes__aside{display:block}.outcomes__photo{margin-top:24px;max-width:none}
+  .section-heading h2,.outcomes h2,.faq h2,.request h2{font-size:clamp(1.875rem,8.4vw,2.375rem);line-height:1.15;letter-spacing:-.035em}
+  .outcomes__aside{display:block}.outcomes__photo{margin-top:1.5rem;max-width:none}
   .outcomes__photo img{aspect-ratio:3/2;object-position:center 25%}
-  .outcomes__list{grid-template-columns:1fr;gap:28px}.outcomes__list article:last-child{grid-column:auto}
-  .process__steps{grid-template-columns:1fr;gap:26px}.process__steps li{padding-top:18px}.process__steps h3{margin:14px 0 12px;font-size:26px}
-  .services__item{padding:28px 24px}.services__item h3{font-size:30px}
-  .tasks__rows p,.outcomes__list p,.services__item>p,.experts__text>p:not(.experts__statement),.process__steps p,.cases__chapters p,.faq__answer p{font-size:16px;line-height:1.75}
-  .cases__chapters li{grid-template-columns:24px 1fr;gap:12px}
+  .outcomes__list{grid-template-columns:1fr;gap:1.75rem}.outcomes__list article:last-child{grid-column:auto}
+  .process__steps{grid-template-columns:1fr;gap:1.625rem}.process__steps li{padding-top:1.125rem}.process__steps h3{margin:0.875rem 0 0.75rem;font-size:1.625rem}
+  .services__item{padding:1.75rem 1.5rem}.services__item h3{font-size:1.875rem}
+  .tasks__rows p,.outcomes__list p,.services__item>p,.experts__text>p:not(.experts__statement),.process__steps p,.cases__chapters p,.faq__answer p{font-size:1rem;line-height:1.75}
+  .cases__chapters li{grid-template-columns:1.5rem 1fr;gap:0.75rem}
   .faq__answer p{padding-right:0}
-  .request__form>label:not(.request__consent){font-size:15px}
-  .request__consent,.request-modal .request__consent{font-size:13px;line-height:1.65}
-  .request-modal{padding:12px 8px}.request-modal__card{padding:20px 20px 28px}
-  .request-modal__intro h2{font-size:34px;line-height:1.15}.request-modal__intro>p:last-child{font-size:16px}
-  .contact-hero__channel a,.contact-hero__channel strong{font-size:clamp(20px,5.6vw,25px);overflow-wrap:anywhere}
+  .request__form>label:not(.request__consent){font-size:0.9375rem}
+  .request__consent,.request-modal .request__consent{font-size:0.8125rem;line-height:1.65}
+  .request-modal{padding:0.75rem 0.5rem}.request-modal__card{padding:1.25rem 1.25rem 1.75rem}
+  .request-modal__intro h2{font-size:2.125rem;line-height:1.15}.request-modal__intro>p:last-child{font-size:1rem}
+  .contact-hero__channel a,.contact-hero__channel strong{font-size:clamp(1.25rem,5.6vw,1.5625rem);overflow-wrap:anywhere}
 }
