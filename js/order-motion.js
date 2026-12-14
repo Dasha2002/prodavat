@@ -1,128 +1,129 @@
 document.addEventListener('sections:loaded', () => {
   const section = document.querySelector('#order');
-  if (!section || section.closest('.order-scroll')) return;
+  if (!section) return;
 
-  const layout = section.querySelector('.order-section__layout');
-  const scene = section.querySelector('.order-section__groups');
-  const cards = [...scene.querySelectorAll('.order-section__tool')];
-  const header = document.querySelector('.header');
-  const desktop = matchMedia('(min-width: 1001px)');
+  const board = section.querySelector('.order-board');
+  const picker = section.querySelector('.order-picker');
+  const modes = section.querySelectorAll('[data-mode]');
+  const cards = [...board.querySelectorAll('.order-card')];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const track = document.createElement('div');
-  track.className = 'order-scroll';
-  section.before(track);
-  track.append(section);
-
-  // Mix the three groups across the scene, keeping the route fixed on reverse scroll.
-  const scattered = [
-    [.46, .10, -9], [.94, .72, 9], [.03, .55, -12],
-    [.66, .90, -8], [.97, .04, 12], [.01, .13, 7],
-    [.09, .93, 8], [.90, .38, -7], [.48, .55, 10]
+  const compact = matchMedia('(max-width: 700px)');
+  const groups = [...board.querySelectorAll('.order-group')].map(group => ({
+    name: group.querySelector('h3').textContent,
+    tools: [...group.querySelectorAll('li')].map(card => card.dataset.tool)
+  }));
+  const pairs = [
+    { name: 'Задаём направление', tools: ['strategy', 'plans'] },
+    { name: 'Готовим продавцов', tools: ['hiring', 'training'] },
+    { name: 'Ведём сделки', tools: ['funnel', 'crm'] },
+    { name: 'Договариваемся о правилах', tools: ['rules', 'scripts'] },
+    { name: 'Поощряем результат', tools: ['metrics', 'motivation'] },
+    { name: 'Проверяем итоги', tools: ['reports', 'control'] }
   ];
-  const assembly = [[.16, .49], [.26, .62], [.36, .75]];
-  const scatterScale = .68;
-  const clamp = value => Math.max(0, Math.min(1, value));
-  let offsets = [];
-  let enabled = false;
-  let frame = 0;
-  let lastFrameTime = 0;
-  let progress;
-  let start;
-  let distance;
 
-  function render(next) {
-    progress = next;
-    section.style.setProperty('--order-progress', next.toFixed(4));
+  // Each position describes a card centre and angle on the work surface.
+  const scattered = [
+    [.42, .78, -18], [.58, .185, 7], [.15, .55, -22],
+    [.84, .71, 23], [.32, .27, -24], [.62, .49, -10],
+    [.22, .81, 7], [.84, .23, -15], [.38, .51, 13],
+    [.16, .215, 15], [.64, .81, 12], [.82, .46, -6]
+  ];
+  const scatteredMobile = [
+    [.68, .58, 12], [.29, .86, -7], [.31, .26, 17],
+    [.69, .12, -9], [.73, .88, 10], [.24, .45, -6],
+    [.26, .12, -15], [.74, .405, 9], [.28, .71, 12],
+    [.67, .235, -15], [.32, .59, -10], [.73, .73, -8]
+  ];
+  let timer;
+  let entered = false;
 
-    cards.forEach((card, i) => {
-      const [begin, end] = assembly[Math.floor(i / 3)];
-      const stagger = i % 3 * .027;
-      const t = clamp((next - begin - stagger) / (end - begin - stagger));
-      const remaining = 1 - t * t * (3 - 2 * t);
-      const { x, y, angle } = offsets[i];
-      const scale = 1 - (1 - scatterScale) * remaining;
-      card.style.transform = remaining
-        ? `translate(${x * remaining}px, ${y * remaining}px) rotate(${angle * remaining}deg) scale(${scale})`
-        : '';
+  function positionCards() {
+    const { clientWidth: width, clientHeight: height } = board;
+    const mobile = compact.matches;
+    const positions = mobile ? scatteredMobile : scattered;
+    // The board is the offset parent. Layout coordinates ignore in-flight transforms.
+    cards.forEach((card, index) => {
+      const [x, y, angle] = positions[index];
+      const radians = Math.abs(angle) * Math.PI / 180;
+      const rotatedHeight = card.offsetHeight * Math.cos(radians) + card.offsetWidth * Math.sin(radians);
+      const rotatedWidth = card.offsetWidth * Math.cos(radians) + card.offsetHeight * Math.sin(radians);
+      const scale = Math.min(1, width * (mobile ? .45 : .215) / card.offsetWidth,
+        height * (mobile ? .15 : .29) / card.offsetHeight,
+        2 * height * (Math.min(y, 1 - y) - .025) / rotatedHeight,
+        2 * width * (Math.min(x, 1 - x) - .015) / rotatedWidth);
+      const dx = x * width - card.offsetLeft - card.offsetWidth / 2;
+      const dy = y * height - card.offsetTop - card.offsetHeight / 2;
+      card.style.setProperty('--scatter', `translate(${dx}px, ${dy}px) rotate(${angle}deg) scale(${scale})`);
     });
   }
 
-  function update(now) {
-    frame = 0;
-    if (!enabled) return;
-
-    const target = clamp((start - track.getBoundingClientRect().top) / distance);
-    const elapsed = lastFrameTime ? Math.max(0, now - lastFrameTime) : 16;
-    const next = progress === undefined
-      ? target
-      : target + (progress - target) * Math.exp(-elapsed / 76);
-
-    if (Math.abs(target - next) < .001) {
-      if (target !== progress) render(target);
-      lastFrameTime = 0;
-      return;
-    }
-
-    render(next);
-    lastFrameTime = now;
-    schedule();
+  function setMode(mode) {
+    clearTimeout(timer);
+    section.dataset.mode = mode;
+    modes.forEach(button => button.setAttribute('aria-pressed', button.dataset.mode === mode));
   }
 
-  function schedule() {
-    if (enabled && !frame) frame = requestAnimationFrame(update);
+  function assemble() {
+    if (reduced.matches) return;
+    timer = setTimeout(() => setMode('ordered'), 1400);
   }
 
-  function measure() {
-    if (frame) cancelAnimationFrame(frame);
-    frame = 0;
-    lastFrameTime = 0;
-
-    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    const headerHeight = header?.offsetHeight ?? 0;
-    const viewport = innerHeight - headerHeight;
-    enabled = desktop.matches && !reduced.matches && layout.offsetHeight + 3.5 * rem <= viewport;
-
-    const run = Math.min(36 * rem, viewport * .65);
-    start = headerHeight + 5.5 * rem;
-    distance = start - headerHeight + run;
-    track.style.setProperty('--order-top', `${headerHeight}px`);
-    track.style.setProperty('--order-viewport', `${viewport}px`);
-    track.style.setProperty('--order-run', `${run}px`);
-    track.classList.toggle('order-scroll--active', enabled);
-
-    cards.forEach(card => { card.style.transform = ''; });
-    progress = undefined;
-
-    if (!enabled) {
-      section.style.removeProperty('--order-progress');
-      return;
-    }
-
-    const bounds = scene.getBoundingClientRect();
-    const inset = 0.875 * rem;
-    offsets = cards.map((card, i) => {
-      const rect = card.getBoundingClientRect();
-      const [left, top, angle] = scattered[i];
-      const width = rect.width * scatterScale;
-      const height = rect.height * scatterScale;
-      return {
-        x: bounds.left + inset + width / 2 + (bounds.width - 2 * inset - width) * left - (rect.left + rect.width / 2),
-        y: bounds.top + inset + height / 2 + (bounds.height - 2 * inset - height) * top - (rect.top + rect.height / 2),
-        angle
-      };
+  function showLayout(value) {
+    section.classList.remove('order-animated');
+    section.dataset.layout = value;
+    const layout = value === 'pairs' ? pairs : groups;
+    const fragment = document.createDocumentFragment();
+    layout.forEach(({ name, tools }, index) => {
+      const group = document.createElement('div');
+      group.className = 'order-group';
+      group.style.setProperty('--group', index);
+      const heading = document.createElement('h3');
+      heading.textContent = name;
+      const list = document.createElement('ul');
+      tools.forEach((tool, slot) => {
+        const card = cards.find(item => item.dataset.tool === tool);
+        card.style.setProperty('--slot', slot);
+        list.append(card);
+      });
+      group.append(heading, list);
+      fragment.append(group);
     });
-
-    update(performance.now());
+    board.replaceChildren(fragment);
+    setMode(reduced.matches ? 'ordered' : 'chaos');
+    positionCards();
+    section.classList.add('order-animated');
+    if (entered) assemble();
   }
 
-  addEventListener('scroll', schedule, { passive: true });
-  addEventListener('resize', measure);
-  desktop.addEventListener('change', measure);
-  reduced.addEventListener('change', measure);
+  try {
+    const saved = localStorage.getItem('order-layout');
+    const option = [...picker.querySelectorAll('input')].find(input => input.value === saved);
+    if (option) option.checked = true;
+  } catch { /* The selector works with storage disabled. */ }
 
-  const size = new ResizeObserver(measure);
-  size.observe(layout);
-  if (header) size.observe(header);
+  section.querySelector('.order-controls').hidden = false;
+  showLayout(picker.querySelector(':checked').value);
+  const resize = new ResizeObserver(positionCards);
+  resize.observe(board);
+  cards.forEach(card => resize.observe(card));
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    entered = true;
+    assemble();
+  }, { threshold: .35 });
+  observer.observe(board);
 
-  measure();
+  picker.addEventListener('change', event => {
+    observer.disconnect();
+    entered = true;
+    showLayout(event.target.value);
+    try { localStorage.setItem('order-layout', event.target.value); } catch { /* Storage is optional. */ }
+  });
+  modes.forEach(button => button.addEventListener('click', () => {
+    observer.disconnect();
+    entered = true;
+    setMode(button.dataset.mode);
+  }));
+  reduced.addEventListener('change', () => setMode('ordered'));
 });

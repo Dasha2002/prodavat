@@ -2,13 +2,13 @@
   if (document.body.dataset.page !== 'about') return;
 
   const photos = [...document.querySelectorAll([
-    '.inner-hero__photo', '.experts--about .experts__photo',
+    '.inner-hero__photo', '.founders__portrait',
     '.inner-story .inner-aside__photo', '.inner-duet__photo'
   ].join(','))];
   const texts = [...document.querySelectorAll([
     '.inner-hero__copy h1', '.inner-hero__copy .inner-lead',
-    '.experts--about .section-heading h2', '.experts--about .experts__intro-note',
-    '.experts--about .experts__name', '.inner-story > div > h2',
+    '#founders-title', '.founders__note',
+    '.founders__name', '.inner-story > div > h2',
     '.inner-dark .section-heading h2', '.inner-principles h3',
     '.inner-duet .section-heading h2', '.team-experience .section-heading h2'
   ].join(','))];
