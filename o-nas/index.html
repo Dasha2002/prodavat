@@ -15,10 +15,10 @@
     <link rel="stylesheet" href="../css/interior.css?v=1806b961b352" />
     <script src="../js/design.js?v=1806b961b352"></script>
     <link rel="stylesheet" href="../css/unified.css?v=1806b961b352" />
-    <link rel="stylesheet" href="../sections/order/order.css?v=cc20261215a2" />
+    <link rel="stylesheet" href="../sections/order/order.css?v=cc20261215a5" />
     <link rel="stylesheet" href="../css/about-motion.css?v=1806b961b352" />
     <link rel="stylesheet" href="../css/about-hero.css?v=cc20261215a1" />
-    <link rel="stylesheet" href="../sections/experts/founders.css?v=cc20261215a2" />
+    <link rel="stylesheet" href="../sections/experts/founders.css?v=cc20261215b10" />
     <link rel="stylesheet" href="../css/buttons.css?v=1806b961b352" />
   </head>
   <body data-header-overlay="light" class="interior-page" data-root="../" data-page="about">
@@ -82,100 +82,104 @@
       </section>
       <div data-include="../sections/order/order.html"></div>
 
-      <section class="founders section" id="people" data-view="covers" aria-labelledby="founders-title">
-        <div class="container">
-          <div class="founders__bar">
-            <h2 id="founders-title">Два эксперта <span>proДАВАТЬ</span></h2>
-            <fieldset class="founders__views" hidden>
-              <legend class="visually-hidden">Вариант оформления секции об основательницах</legend>
-              <label><input type="radio" name="founders-view" value="covers" checked /><span>Снизу</span></label>
-              <label><input type="radio" name="founders-view" value="split" /><span>В два яруса</span></label>
-              <label><input type="radio" name="founders-view" value="side" /><span>Сбоку</span></label>
-              <label><input type="radio" name="founders-view" value="frame" /><span>За рамкой</span></label>
-            </fieldset>
-          </div>
-          <div class="founders__layout">
-            <p class="founders__note">
-              Анастасия и Елена — две основательницы proДАВАТЬ. Вместе разбираем продажи, составляем план и помогаем команде внедрить изменения.
-            </p>
-            <div class="founders__profiles">
-              <article class="founders__profile" id="expert-anastasia" tabindex="-1" aria-labelledby="expert-anastasia-name">
-                <figure class="founders__portrait">
-                  <img src="../img/team/hero-DSC_7487.webp" data-cutout="../img/team/hero-anastasia-cutout.webp" width="734" height="1100" loading="lazy" alt="Анастасия — эксперт proДАВАТЬ" />
-                </figure>
-                <header class="founders__heading">
-                  <h3 class="founders__name" id="expert-anastasia-name">Анастасия</h3>
-                  <p class="experts__role">Развитие руководителя и команды</p>
-                </header>
-                <div class="founders__body">
-                  <p class="experts__bio">
-                    Работает с собственником, руководителем отдела продаж и менеджерами. Помогает распределить ответственность, изменить рабочие
-                    привычки и освоить новые правила.
-                  </p>
-                  <div class="founders__details">
-                    <details>
-                      <summary>С чем помогает</summary>
-                      <ul class="experts__facts">
-                        <li>Работа с собственником и руководителем продаж</li>
-                        <li>Внедрение рабочих привычек и стандартов</li>
-                        <li>Сопровождение изменений в команде</li>
-                      </ul>
-                    </details>
-                    <details>
-                      <summary>В работе с вами</summary>
-                      <p class="experts__bio">
-                        Разбирает с руководителем и менеджерами рабочие ситуации. Помогает договориться о полномочиях, передаче задач и контроле.
-                        Сопровождает команду, пока новые правила осваиваются в работе.
-                      </p>
-                    </details>
-                    <details>
-                      <summary>С чем можно обратиться</summary>
-                      <p class="experts__bio">
-                        «Все решения остаются на мне». «Руководитель и менеджеры не могут договориться». «Ввели правила, но сотрудники работают по-старому».
-                      </p>
-                    </details>
+      <section class="founders section" id="people" data-view="band" aria-label="Основательницы proДАВАТЬ">
+        <div class="container founders__controls" hidden>
+          <fieldset class="founders__views">
+            <legend class="visually-hidden">Вариант оформления секции об основательницах</legend>
+            <label><input type="radio" name="founders-view" value="band" checked /><span>Общая полоса</span></label>
+            <label><input type="radio" name="founders-view" value="side" /><span>Два прямоугольника</span></label>
+          </fieldset>
+        </div>
+        <div class="founders__track">
+          <div class="founders__profiles">
+            <article class="founders__profile" id="expert-elena" tabindex="-1" aria-labelledby="expert-elena-name">
+              <figure class="founders__portrait">
+                <div class="founders__portrait-crop">
+                  <img src="../img/team/hero-elena-cutout.webp" data-cover="../img/team/hero-DSC_7194.webp" width="734" height="1100" alt="Елена — эксперт proДАВАТЬ" />
+                </div>
+              </figure>
+              <div class="founders__copy-window">
+                <div class="founders__copy">
+                  <header class="founders__heading">
+                    <h3 class="founders__name" id="expert-elena-name">Елена</h3>
+                    <p class="experts__role">Стратегия и развитие продаж</p>
+                  </header>
+                  <div class="founders__body">
+                    <p class="experts__bio">
+                      Находит причины потерь в продажах. Определяет, что изменить в отделе и в каком порядке. Помогает собственнику составить план роста с
+                      учётом возможностей производства.
+                    </p>
+                    <div class="founders__details">
+                      <div class="founders__detail">
+                        <h4>С чем помогает</h4>
+                        <ul class="experts__facts">
+                          <li>Аудит продаж и поиск ограничений роста</li>
+                          <li>Выбор задач и оценка ресурсов</li>
+                          <li>План развития отдела продаж</li>
+                        </ul>
+                      </div>
+                      <div class="founders__detail">
+                        <h4>В работе с вами</h4>
+                        <p class="experts__bio">
+                          Изучает воронку, загрузку менеджеров и работу руководителя. Обсуждает с собственником цели и ресурсы. По итогам предлагает план: что
+                          исправить сейчас и что потребуется для роста.
+                        </p>
+                      </div>
+                      <div class="founders__detail">
+                        <h4>С чем можно обратиться</h4>
+                        <p class="experts__bio">
+                          «Производство готово расти, а продажи стоят на месте». «Не понимаю, почему теряем клиентов». «Нужен план развития отдела».
+                        </p>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </article>
-              <article class="founders__profile" id="expert-elena" tabindex="-1" aria-labelledby="expert-elena-name">
-                <figure class="founders__portrait">
-                  <img src="../img/team/hero-DSC_7194.webp" data-cutout="../img/team/hero-elena-cutout.webp" width="734" height="1100" loading="lazy" alt="Елена — эксперт proДАВАТЬ" />
-                </figure>
-                <header class="founders__heading">
-                  <h3 class="founders__name" id="expert-elena-name">Елена</h3>
-                  <p class="experts__role">Стратегия и развитие продаж</p>
-                </header>
-                <div class="founders__body">
-                  <p class="experts__bio">
-                    Находит причины потерь в продажах. Определяет, что изменить в отделе и в каком порядке. Помогает собственнику составить план роста с
-                    учётом возможностей производства.
-                  </p>
-                  <div class="founders__details">
-                    <details>
-                      <summary>С чем помогает</summary>
-                      <ul class="experts__facts">
-                        <li>Аудит продаж и поиск ограничений роста</li>
-                        <li>Выбор задач и оценка ресурсов</li>
-                        <li>План развития отдела продаж</li>
-                      </ul>
-                    </details>
-                    <details>
-                      <summary>В работе с вами</summary>
-                      <p class="experts__bio">
-                        Изучает воронку, загрузку менеджеров и работу руководителя. Обсуждает с собственником цели и ресурсы. По итогам предлагает план: что
-                        исправить сейчас и что потребуется для роста.
-                      </p>
-                    </details>
-                    <details>
-                      <summary>С чем можно обратиться</summary>
-                      <p class="experts__bio">
-                        «Производство готово расти, а продажи стоят на месте». «Не понимаю, почему теряем клиентов». «Нужен план развития отдела».
-                      </p>
-                    </details>
+              </div>
+            </article>
+            <article class="founders__profile" id="expert-anastasia" tabindex="-1" aria-labelledby="expert-anastasia-name">
+              <figure class="founders__portrait">
+                <div class="founders__portrait-crop">
+                  <img src="../img/team/hero-anastasia-cutout.webp" data-cover="../img/team/hero-DSC_7487.webp" width="734" height="1100" alt="Анастасия — эксперт proДАВАТЬ" />
+                </div>
+              </figure>
+              <div class="founders__copy-window">
+                <div class="founders__copy">
+                  <header class="founders__heading">
+                    <h3 class="founders__name" id="expert-anastasia-name">Анастасия</h3>
+                    <p class="experts__role">Развитие руководителя и команды</p>
+                  </header>
+                  <div class="founders__body">
+                    <p class="experts__bio">
+                      Работает с собственником, руководителем отдела продаж и менеджерами. Помогает распределить ответственность, изменить рабочие
+                      привычки и освоить новые правила.
+                    </p>
+                    <div class="founders__details">
+                      <div class="founders__detail">
+                        <h4>С чем помогает</h4>
+                        <ul class="experts__facts">
+                          <li>Работа с собственником и руководителем продаж</li>
+                          <li>Внедрение рабочих привычек и стандартов</li>
+                          <li>Сопровождение изменений в команде</li>
+                        </ul>
+                      </div>
+                      <div class="founders__detail">
+                        <h4>В работе с вами</h4>
+                        <p class="experts__bio">
+                          Разбирает с руководителем и менеджерами рабочие ситуации. Помогает договориться о полномочиях, передаче задач и контроле.
+                          Сопровождает команду, пока новые правила осваиваются в работе.
+                        </p>
+                      </div>
+                      <div class="founders__detail">
+                        <h4>С чем можно обратиться</h4>
+                        <p class="experts__bio">
+                          «Все решения остаются на мне». «Руководитель и менеджеры не могут договориться». «Ввели правила, но сотрудники работают по-старому».
+                        </p>
+                      </div>
+                    </div>
                   </div>
                 </div>
-              </article>
-            </div>
+              </div>
+            </article>
           </div>
         </div>
       </section>
@@ -213,11 +217,11 @@
     <script src="../js/decor-parallax.js?v=1806b961b352"></script>
     <script src="../js/interior.js?v=1806b961b352"></script>
     <script src="../js/scroll-reveal.js?v=1806b961b352"></script>
-    <script src="../js/order-motion.js?v=cc20261214b1"></script>
-    <script src="../js/founders.js?v=cc20261215a2"></script>
+    <script src="../js/order-motion.js?v=cc20261215a5"></script>
+    <script src="../js/founders.js?v=cc20261215b9"></script>
     <script src="../js/unified-motion.js?v=cc20261214f"></script>
     <script src="../js/include-sections.js?v=1806b961b352"></script>
-    <script src="../js/about-motion.js?v=cc20261215a1"></script>
+    <script src="../js/about-motion.js?v=cc20261215a2"></script>
     <script defer src="../js/about-hero.js?v=cc20261214a5"></script>
     <script src="../js/button-variants.js?v=1806b961b352"></script>
   </body>

@@ -7,7 +7,6 @@
   ].join(','))];
   const texts = [...document.querySelectorAll([
     '.inner-hero__copy h1', '.inner-hero__copy .inner-lead',
-    '#founders-title', '.founders__note',
     '.founders__name', '.inner-story > div > h2',
     '.inner-dark .section-heading h2', '.inner-principles h3',
     '.inner-duet .section-heading h2', '.team-experience .section-heading h2'

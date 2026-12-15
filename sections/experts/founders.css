@@ -1,294 +1,618 @@
 .founders {
-  --shade: #171618;
   --inset: clamp(1.25rem, 3vw, 3rem);
+  --gutter: max(3rem, (100% - var(--container)) / 2);
+  --burgundy: linear-gradient(110deg, #510d19, var(--accent) 54%, #500c19);
+  --profile-gap: clamp(1.5rem, 3vw, 3.5rem);
+  --overhang: clamp(9rem, 14vw, 13rem);
+  --portrait-height: clamp(30rem, 43vw, 39rem);
+  --lead-space: clamp(2rem, 4vw, 4rem);
   background: var(--paper);
-  padding-top: clamp(2rem, 4vw, 4rem);
+  padding-top: var(--lead-space);
 }
-.founders [hidden] { display: none; }
-.founders__bar {
+.founders:has(.founders__controls:not([hidden])) { padding-top: 0; }
+.founders__controls:not([hidden]) {
   display: flex;
+  justify-content: flex-end;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem 2rem;
-  padding-top: 1.6rem;
-  border-top: 1px solid var(--line);
-  margin-bottom: clamp(1.5rem, 3vw, 3rem);
+  min-height: var(--lead-space);
+  padding-block: .45rem;
 }
-#founders-title {
-  margin: 0;
-  font: 500 clamp(1.65rem, 3.2vw, 3rem)/1.1 var(--display);
-  letter-spacing: -.045em;
-}
-#founders-title span { color: var(--accent); white-space: nowrap; }
 .founders__views {
   display: flex;
   flex-wrap: wrap;
+  gap: 0 clamp(1rem, 2vw, 2rem);
   min-width: 0;
   margin: 0;
   padding: 0;
-  gap: 0 clamp(.85rem, 1.9vw, 2rem);
   border: 0;
 }
 .founders__views label { position: relative; cursor: pointer; }
-.founders__views input { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; }
+.founders__views input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
 .founders__views span {
   display: inline-flex;
   align-items: center;
   min-height: 2.75rem;
+  border-bottom: 2px solid transparent;
   font: 500 .9rem/1.2 var(--body);
   color: var(--muted);
-  border-bottom: 2px solid transparent;
-  transition: color .22s, border-color .22s, transform .22s;
 }
-.founders__views :checked + span, .founders__views label:hover span {
-  border-color: currentColor;
+.founders__views :checked + span,
+.founders__views label:hover span {
   color: var(--accent);
+  border-color: currentColor;
 }
-.founders__views input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: .15rem; }
-.founders__views label:active span { transform: translateY(1px); }
+.founders__views input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: .15rem;
+}
 
-.founders__note {
-  max-width: 64ch;
-  margin-bottom: 2rem;
-  color: var(--muted);
-  font-size: clamp(1rem, 1.35vw, 1.25rem);
-  line-height: 1.55;
-}
 .founders__profiles {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1rem, 1.6vw, 1.5rem);
-  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
 }
+/* Each portrait extends above the full-width burgundy panel. */
 .founders__profile {
+  --detail-rule: #ffffff59;
   container-type: inline-size;
   isolation: isolate;
   position: relative;
   min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr) minmax(0, 1fr);
+  grid-template-rows: var(--overhang) minmax(calc(var(--portrait-height) - var(--overhang)), auto);
+  column-gap: var(--profile-gap);
   overflow: clip;
   color: var(--white);
-  background: var(--shade);
-  padding: 0 var(--inset) var(--inset);
+  padding-inline: var(--gutter);
 }
 #people .founders__portrait {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
+  grid-area: 1 / 2 / -1 / 3;
   overflow: hidden;
 }
+#people[data-view="band"] .founders__portrait { container-type: inline-size; }
+.founders__portrait-crop { display: contents; }
 .founders__portrait img {
   width: 100%;
-  height: auto;
+  height: 100%;
   object-fit: cover;
   object-position: center top;
 }
-#expert-anastasia img {
-  scale: 1.45;
-  transform-origin: 50% 20%;
-}
 .founders__heading, .founders__body { position: relative; }
+.founders__copy-window, .founders__copy { display: contents; }
+.founders__heading {
+  grid-area: 1 / 1;
+  padding-bottom: clamp(1rem, 2vw, 1.5rem);
+  align-self: end;
+  color: var(--ink);
+}
 .founders__name {
-  font: 500 clamp(2.5rem, 5.2vw, 5.1rem)/1.05 var(--display);
+  font: 500 clamp(2.5rem, 5.35cqw, 5rem)/1.05 var(--display);
   letter-spacing: -.05em;
   margin: 0;
 }
 .founders .experts__role {
-  margin: .55rem 0 1.25rem;
+  margin: .55rem 0 0;
   font: 500 clamp(1.1rem, 1.65vw, 1.55rem)/1.3 var(--display);
   letter-spacing: -.015em;
-  text-wrap: balance;
-  color: inherit;
+  text-wrap: pretty;
+  color: var(--accent);
 }
 .founders .experts__bio, .founders .experts__facts {
   margin: 0;
-  padding-bottom: 1.35rem;
   font-size: 1rem;
   line-height: 1.6;
   color: inherit;
 }
+@media (width > 900px) {
+  .founders[data-view="band"] .experts__bio { color: #d9d5d6; }
+}
 .founders .experts__facts li { font-size: inherit; color: inherit; }
 .founders .experts__facts li::before { background: currentColor; }
-.founders details { border-top: 1px solid #ffffff59; }
-.founders details:last-child { border-bottom: 1px solid #ffffff59; }
-.founders summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  cursor: pointer;
-  padding: .85rem 0;
-  list-style: none;
-  font: 500 clamp(1.05rem, 1.3vw, 1.25rem)/1.3 var(--display);
-  transition: background-color .2s;
+.founders__detail {
+  border-top: 1px solid var(--detail-rule);
+  padding-top: .8rem;
 }
-.founders summary::-webkit-details-marker { display: none; }
-.founders summary::after {
-  content: "+";
-  flex: 0 0 1.5rem;
-  text-align: center;
-  font: 400 1.5rem/1 var(--display);
-  transition: transform .25s;
+.founders__detail h4 {
+  font: 500 1.2rem/1.3 var(--display);
+  margin: 0 0 .45rem;
 }
-.founders details[open] summary::after { content: "−"; }
-.founders summary:hover { background-color: #ffffff10; }
-.founders summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.founders__detail .experts__facts { gap: .35rem; }
+.founders__detail li { text-wrap: pretty; }
 
-/* Anchor the fade to the start of the copy so opening details never moves the face. */
-.founders[data-view="covers"] .founders__heading {
-  margin-top: 94cqw;
-}
-#people[data-view="covers"] .founders__portrait {
-  mask-image: linear-gradient(black 52cqw, #0004 94cqw, transparent 142cqw);
-}
-
-/* The second cover has a masthead and a separate lower reading area. */
-.founders[data-view="split"] .founders__heading {
-  padding-top: var(--inset);
-  text-align: center;
-}
-.founders[data-view="split"] .experts__role { margin: .5rem auto 0; }
-#people[data-view="split"] .founders__portrait {
-  top: clamp(6rem, 10vw, 9.5rem);
-  mask-image: linear-gradient(transparent, black 25cqw, black 54cqw, #0004 90cqw, transparent 135cqw);
-}
-.founders[data-view="split"] .founders__body {
-  margin-top: 83cqw;
-}
-.founders[data-view="split"] .founders__body > .experts__bio { text-align: center; }
-
-/* Wide covers: the two portraits face opposite text columns. */
-.founders:is([data-view="side"], [data-view="frame"]) .founders__profiles {
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(2rem, 4vw, 4rem);
-}
-.founders[data-view="side"] .founders__profile {
-  display: grid;
-  align-content: center;
-  grid-template-columns: 46% 1fr;
-  padding: clamp(2rem, 4vw, 4rem);
-  min-height: clamp(33rem, 47vw, 43rem);
-}
-.founders[data-view="side"] :is(.founders__heading, .founders__body) { grid-column: 1; }
-.founders[data-view="side"] #expert-elena { grid-template-columns: 1fr 46%; }
-.founders[data-view="side"] #expert-elena :is(.founders__heading, .founders__body) { grid-column: 2; }
-#people[data-view="side"] .founders__portrait {
-  left: auto;
-  width: 64%;
-  mask-image: linear-gradient(to right, transparent, #0003 20%, black 57%);
-}
-#people[data-view="side"] #expert-elena .founders__portrait {
-  left: 0;
-  mask-image: linear-gradient(to left, transparent, #0003 20%, black 57%);
-}
-.founders[data-view="side"] img { height: 100%; }
-.founders[data-view="side"] #expert-anastasia img { scale: 1.32; transform-origin: 50% 27%; }
-
-/* The shoulders overlap the top edge of the printed burgundy background. */
-.founders[data-view="frame"] .founders__profile {
-  --above: clamp(11rem, 15.5vw, 14rem);
-  --below: clamp(18rem, 24vw, 22rem);
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 34% minmax(0, 1fr);
-  grid-template-rows: var(--above) minmax(var(--below), auto);
-  background: none;
-  padding: 0;
-}
-.founders[data-view="frame"] .founders__profile::before {
+.founders[data-view="band"]:not([data-band-motion]) .founders__profile::before {
   content: "";
+  position: absolute;
+  z-index: -1;
+  inset: var(--overhang) 0 0;
+  background: var(--burgundy);
+}
+.founders__body {
   grid-area: 2 / 1 / 3 / -1;
-  background: linear-gradient(115deg, #510d19, var(--accent) 52%, #500c19);
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-template-rows: auto 1fr;
+  align-items: start;
+  row-gap: 1.15rem;
+  padding-block: var(--inset);
 }
-#people[data-view="frame"] .founders__portrait {
-  grid-area: 1 / 2 / -1 / 3;
-  z-index: 0;
-}
-#people[data-view="frame"] .founders__portrait img {
-  height: calc(var(--above) + var(--below));
-  scale: 1;
-  object-fit: cover;
-}
-.founders[data-view="frame"] .founders__profile:has(details[open]) img {
-  mask-image: linear-gradient(black 75%, transparent);
-}
-.founders[data-view="frame"] .founders__heading {
-  grid-area: 1 / 1 / 2 / 2;
-  padding: 0 0 1.5rem var(--inset);
-  align-self: end;
-  color: var(--ink);
-}
-.founders[data-view="frame"] .founders__name { font-size: 5.35cqw; }
-.founders[data-view="frame"] .experts__role { color: var(--accent); margin-bottom: 0; }
-.founders[data-view="frame"] .founders__body { display: contents; }
-.founders[data-view="frame"] .founders__body > .experts__bio {
-  grid-area: 2 / 1;
-  padding: var(--inset) 0 var(--inset) var(--inset);
-}
-.founders[data-view="frame"] .founders__details {
-  grid-area: 2 / 3;
-  padding: var(--inset) var(--inset) var(--inset) 1rem;
-}
-.founders[data-view="frame"] .founders__profile::after {
+.founders__details { display: contents; }
+.founders__detail:where(:first-child) { grid-area: 2 / 1; }
+.founders__detail:where(:nth-child(2)) { grid-area: 1 / 3; }
+.founders__detail:where(:last-child) { grid-area: 2 / 3; }
+.founders__profile::after {
   content: "";
   grid-area: 1 / 3;
   align-self: end;
-  margin: 0 var(--inset) 1.6rem 1rem;
+  width: min(100%, 17rem);
+  margin-bottom: 1.6rem;
   aspect-ratio: 7;
   background: url('../../img/brand/wordmark-burgundy.svg') left center / contain no-repeat;
 }
 
-@media (max-width: 900px) {
-  .founders__bar { flex-direction: column; align-items: start; gap: .65rem; }
-  .founders__views { width: 100%; gap: 0 1rem; }
-  .founders__views span { font-size: .85rem; }
-  .founders__profiles { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
-  .founders__name { font-size: clamp(2.5rem, 9vw, 4.5rem); }
-  .founders .experts__role { font-size: 1.25rem; }
-  .founders:is([data-view="covers"], [data-view="split"]) .founders__profile {
-    width: min(100%, 37rem);
-    justify-self: center;
+/* The spacer pins the composition without setting its height. */
+.founders[data-band-motion] .founders__track::after {
+  content: "";
+  display: block;
+  height: var(--band-scroll, 0px);
+}
+.founders[data-band-motion] .founders__profiles {
+  position: sticky;
+  top: var(--band-pin-top, var(--site-header-height, 5.125rem));
+  isolation: isolate;
+}
+.founders[data-band-motion] .founders__profile {
+  grid-area: 1 / 1;
+  overflow: visible;
+  pointer-events: var(--band-pointer, auto);
+}
+.founders[data-band-motion] .founders__profile + .founders__profile {
+  --copy-opacity: 0;
+  --portrait-opacity: 0;
+  --band-pointer: none;
+}
+.founders[data-band-motion] .founders__copy {
+  opacity: var(--copy-opacity, 1);
+  transform: translateY(var(--copy-y, 0px));
+  filter: blur(var(--copy-blur, 0px));
+}
+#people[data-band-motion] .founders__portrait img {
+  transition: none;
+  opacity: var(--portrait-opacity, 1);
+  transform: translateY(var(--portrait-y, 0px)) scale(var(--portrait-scale, 1));
+}
+#people .founders__profile :is([data-motion-photo], [data-motion-text]) {
+  opacity: 1;
+  transform: none;
+  clip-path: none;
+  filter: none;
+  transition: none;
+}
+#people[data-band-motion] .founders__profile .founders__portrait {
+  overflow: visible;
+  filter: blur(var(--portrait-blur, 0px));
+}
+/* Keep the portrait flush with the band before blurring the whole figure. */
+.founders[data-band-motion] .founders__portrait-crop {
+  display: block;
+  position: absolute;
+  inset: 0;
+  clip-path: inset(-3rem -100% 0);
+}
+
+@media (width > 1050px) {
+  /* Let tall portraits use the column gutters instead of cropping the sleeves. */
+  #people[data-view="band"] .founders__portrait { overflow: visible; }
+  #people[data-view="band"] .founders__portrait img {
+    position: absolute;
+    bottom: 0;
+    /* The source photos have more transparent space on the left. */
+    left: 75%;
+    translate: -75% 0;
+    width: auto;
+    min-width: 100%;
+    max-width: none;
+    max-height: 184cqw;
   }
+  .founders[data-view="band"] .founders__detail:nth-child(2) {
+    border-top: 0;
+    padding-block: 0 calc(.8rem + 1px);
+  }
+  .founders[data-band-motion] .founders__profiles::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: var(--overhang) 0 0;
+    background: var(--burgundy);
+  }
+  .founders[data-band-motion] .founders__profile + .founders__profile::after { display: none; }
+  .founders[data-band-motion] :is(.founders__heading, .founders__body) {
+    opacity: var(--copy-opacity, 1);
+    transform: translateY(var(--copy-y, 0px));
+    filter: blur(var(--copy-blur, 0px));
+  }
+}
+
+@media (1050px < width <= 1200px) {
+  .founders[data-view="band"] :is(.experts__bio, .experts__facts) {
+    font-size: .94rem;
+    line-height: 1.55;
+  }
+}
+
+@media (max-width: 900px) {
+  .founders { --gutter: 1.5rem; }
+  .founders .experts__role { font-size: 1.25rem; }
 }
 @media (max-width: 1050px) {
-  .founders[data-view="frame"] .founders__profile {
-    grid-template-columns: 1fr 44%;
-    grid-template-rows: auto auto auto;
+  .founders .founders__profiles {
+    padding-inline: 0;
   }
-  .founders[data-view="frame"] .founders__profile::before { grid-area: 2 / 1 / -1 / -1; }
-  .founders[data-view="frame"] .founders__profile::after { display: none; }
-  #people[data-view="frame"] .founders__portrait { grid-area: 1 / 2 / 3 / 3; }
-  #people[data-view="frame"] .founders__portrait img { height: 100%; mask-image: linear-gradient(black 75%, transparent); }
-  .founders[data-view="frame"] .founders__heading { padding-block: 4rem 1.5rem; }
-  .founders[data-view="frame"] .founders__name { font-size: 8cqw; }
-  .founders[data-view="frame"] .founders__details { grid-area: 3 / 1 / 4 / -1; padding: 0 var(--inset) var(--inset); }
+  .founders .founders__profile {
+    --detail-rule: #ffffff52;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    grid-template-areas: "copy portrait";
+    grid-template-rows: auto;
+    gap: clamp(1rem, 4vw, 4.5rem);
+    padding: clamp(1.5rem, 4vw, 3rem) 0 0;
+  }
+  .founders .founders__profile::before,
+  .founders .founders__profile::after { display: none; }
+  .founders .founders__copy-window {
+    display: block;
+    grid-area: copy;
+    max-width: 40rem;
+    min-width: 0;
+    margin-block-end: clamp(1.25rem, 3svh, 2rem);
+  }
+  .founders .founders__copy { display: block; }
+  .founders .founders__heading {
+    padding: 0;
+    color: inherit;
+  }
+  .founders .founders__name { font-size: clamp(2.3rem, 5vw, 4.8rem); }
+  .founders .experts__role {
+    color: #ffd5db;
+    margin-bottom: 1rem;
+  }
+  .founders .founders__body {
+    display: block;
+    padding: 0;
+  }
+  .founders .founders__body > .experts__bio { padding-bottom: .95rem; }
+  .founders .founders__details { display: grid; gap: .85rem; }
+  .founders .founders__detail { grid-area: auto; padding-top: .65rem; }
+  #people .founders__portrait {
+    position: relative;
+    inset: auto;
+    grid-area: portrait;
+  }
+  #people .founders__portrait img {
+    position: absolute;
+    inset: auto 0 0;
+    object-fit: contain;
+    object-position: center bottom;
+    transform-origin: center bottom;
+  }
+  #people[data-view="band"] .founders__portrait {
+    overflow: visible;
+    pointer-events: none;
+  }
+  #people[data-view="band"] .founders__portrait img {
+    inset: 0 calc(.5rem - var(--gutter)) auto auto;
+    width: 140%;
+    max-width: none;
+    object-fit: cover;
+    object-position: center top;
+    transform-origin: center 20%;
+  }
+  .founders[data-band-motion] .founders__profiles {
+    --stage-top: calc(var(--site-header-height, 5.125rem) + .75rem);
+    top: min(var(--stage-top), calc(100svh - var(--band-height, 0px)));
+  }
+  .founders[data-band-motion] .founders__profiles::before,
+  .founders[data-view="band"]:not([data-band-motion]) .founders__profile::before {
+    content: "";
+    display: block;
+    position: absolute;
+    z-index: -1;
+    inset: var(--overhang) 0 0;
+    background: var(--burgundy);
+  }
+  .founders[data-view="band"]:not([data-band-motion]) .founders__profile + .founders__profile {
+    margin-top: 1.5rem;
+  }
+  .founders[data-band-motion] .founders__heading {
+    opacity: var(--copy-opacity, 1);
+    transform: translateY(var(--copy-y, 0px));
+    filter: blur(var(--copy-blur, 0px));
+  }
+  .founders[data-band-motion] .founders__copy-window {
+    --copy-fade-size: calc(3 * var(--copy-blur, 0px));
+    mask-image: linear-gradient(transparent, black var(--copy-fade-size),
+      black calc(100% - var(--copy-fade-size)), transparent);
+  }
+  .founders[data-band-motion],
+  .founders[data-band-motion] + section { overflow-anchor: none; }
 }
-@media (max-width: 600px) {
-  .founders[data-view="frame"] .founders__profile { grid-template-columns: 52% 48%; grid-template-rows: 26cqw 40cqw auto auto; }
-  #people[data-view="frame"] .founders__portrait img { object-fit: contain; }
-  .founders[data-view="frame"] .founders__heading { grid-area: 1 / 1 / 3 / 2; display: grid; grid-template-rows: 26cqw auto; padding: 0 0 0 .75rem; align-self: stretch; }
-  .founders[data-view="frame"] .founders__name { align-self: end; padding-bottom: .85rem; font-size: 8.8cqw; }
-  .founders[data-view="frame"] .experts__role { margin-top: 1rem; color: var(--white); font-size: clamp(1rem, 4.5cqw, 1.3rem); }
-  .founders[data-view="frame"] .founders__body > .experts__bio { grid-area: 3 / 1 / 4 / -1; padding: .5rem var(--inset) 1rem; }
-  .founders[data-view="frame"] .founders__details { grid-row: 4; }
+
+@media (900px < width <= 1050px) {
+  .founders[data-view="band"] { --overhang: 9.5rem; }
+  .founders[data-band-motion] .founders__profiles {
+    min-block-size: clamp(19rem, calc(100svh - var(--stage-top) - 1rem), 36rem);
+  }
+  .founders[data-view="band"] .founders__profile {
+    grid-template-areas: "heading portrait" "copy portrait";
+    grid-template-rows: var(--overhang) auto;
+    gap: 0 var(--profile-gap);
+    padding: 0 var(--gutter);
+  }
+  .founders[data-view="band"] .founders__heading {
+    grid-area: heading;
+    color: var(--ink);
+    padding-bottom: 1.25rem;
+  }
+  .founders[data-view="band"] .experts__role {
+    margin-bottom: 0;
+    color: var(--accent);
+  }
+  .founders[data-view="band"] .founders__copy-window {
+    margin-block: 1rem 1.5rem;
+    margin-inline-end: 5vw;
+  }
 }
-@media (max-width: 760px) {
+
+/* Alternating portraits on two dark covers. */
+.founders[data-view="side"] .founders__profiles {
+  gap: clamp(2rem, 4vw, 4rem);
+  padding-inline: var(--gutter);
+  background: none;
+}
+.founders[data-view="side"] .founders__profile {
+  --cover-angle: 110deg;
+  --detail-rule: #ffffff52;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  grid-template-areas: "copy portrait";
+  grid-template-rows: auto;
+  align-items: center;
+  min-height: clamp(33rem, 47vw, 43rem);
+  padding: clamp(1.5rem, 4vw, 4rem);
+  background: linear-gradient(var(--cover-angle), #171618 28%, #31272b);
+}
+.founders[data-view="side"] #expert-elena {
+  --cover-angle: 250deg;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr);
+  grid-template-areas: "portrait copy";
+}
+.founders[data-view="side"] .founders__profile::after { display: none; }
+.founders[data-view="side"] .founders__copy-window {
+  display: block;
+  grid-area: copy;
+  max-width: 40rem;
+  margin: 0;
+}
+.founders[data-view="side"] .founders__copy { display: block; }
+.founders[data-view="side"] .founders__heading {
+  color: inherit;
+  padding: 0;
+}
+.founders[data-view="side"] .experts__role {
+  color: #f0dce1;
+  margin-bottom: 1rem;
+}
+.founders[data-view="side"] .founders__body {
+  display: block;
+  padding: 0;
+}
+.founders[data-view="side"] .founders__body > .experts__bio { padding-bottom: 1rem; }
+.founders[data-view="side"] .founders__details { display: grid; gap: .85rem; }
+.founders[data-view="side"] .founders__detail { grid-area: auto; }
+#people[data-view="side"] .founders__portrait {
+  position: absolute;
+  grid-area: auto;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: 64%;
+  mask-image: linear-gradient(to right, transparent, #0003 20%, black 57%);
+}
+#people[data-view="side"] #expert-elena .founders__portrait {
+  inset: 0 auto 0 0;
+  mask-image: linear-gradient(to left, transparent, #0003 20%, black 57%);
+}
+#people[data-view="side"] .founders__portrait img {
+  position: static;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+#people[data-view="side"] #expert-anastasia img {
+  scale: 1.32;
+  transform-origin: 50% 27%;
+}
+
+@media (width < 900px) {
   .founders[data-view="side"] .founders__profile,
-  .founders[data-view="side"] #expert-elena { display: block; padding: 0 var(--inset) var(--inset); }
-  #people[data-view="side"] .founders__profile .founders__portrait,
+  .founders[data-view="side"] #expert-elena {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "copy";
+  }
+  .founders[data-view="side"] .founders__copy-window {
+    margin-top: clamp(13rem, 75cqw, 29rem);
+  }
+  #people[data-view="side"] .founders__portrait,
   #people[data-view="side"] #expert-elena .founders__portrait {
     width: 100%;
-    mask-image: linear-gradient(black 50cqw, transparent 128cqw);
+    mask-image: linear-gradient(black 44cqw, transparent 96cqw);
   }
-  .founders[data-view="side"] img { height: auto; }
-  .founders[data-view="side"] .founders__heading { margin-top: 100cqw; }
-  .founders[data-view="side"] #expert-elena .founders__heading { text-align: right; }
+  #people[data-view="side"] .founders__portrait img { height: auto; }
 }
-@media (max-width: 400px) {
-  .founders__views { justify-content: space-between; gap: .25rem; }
-  .founders__views span { font-size: clamp(.75rem, 3.45vw, .85rem); }
+@media (max-width: 560px) {
+  .founders { --gutter: 1.125rem; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .founders summary:active::after { transform: scale(.85); }
-  .founders__portrait img { transition: transform .7s cubic-bezier(.22, 1, .36, 1); }
-  .founders__portrait:hover img { transform: scale(1.02); }
+@media (max-width: 900px) {
+  .founders__controls:not([hidden]) { justify-content: center; padding-bottom: 1.1rem; }
+  .founders__views { justify-content: center; }
+  .founders__views span { font-size: clamp(.76rem, 3.5vw, .9rem); }
+  /* Pin the switcher for the same distance as the portraits when both fit. */
+  @media (min-height: 760px) {
+    .founders[data-band-motion] {
+      --controls-height: 4.3rem;
+      --controls-gap: clamp(0px, 100svh - 49.25rem, 2.25rem);
+      --controls-top: calc(var(--site-header-height, 5.125rem) + var(--controls-gap));
+    }
+    .founders[data-band-motion] .founders__controls {
+      display: block;
+      width: 100%;
+      height: calc(var(--controls-height) + var(--band-scroll, 0px));
+      margin-bottom: calc(-1 * var(--band-scroll, 0px));
+      padding: 0;
+    }
+    .founders[data-band-motion] .founders__views {
+      position: sticky;
+      top: min(var(--controls-top), calc(100svh - var(--band-height, 0px) - var(--controls-height)));
+      height: var(--controls-height);
+      padding-top: .45rem;
+      background: var(--paper);
+      box-shadow: 0 calc(-1 * var(--controls-gap)) var(--ink);
+    }
+    .founders[data-band-motion] .founders__profiles {
+      --stage-top: calc(var(--controls-top) + var(--controls-height));
+    }
+  }
+  body:has(.founders[data-on-screen]) .scroll-top {
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .founders[data-view="band"] {
+    --portrait-height: clamp(10rem, min(72vw, 33svh), 22rem);
+    --overhang: calc(var(--portrait-height) * .43);
+    padding-bottom: 1rem;
+  }
+  /* The outgoing profile's open answer shouldn't reserve space under the next one. */
+  .founders[data-band-motion] .founders__profile[inert] .founders__panel {
+    grid-template-rows: 0fr;
+  }
+  .founders[data-view="band"] .founders__profile {
+    --detail-rule: var(--line);
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+    grid-template-areas: "heading portrait" "copy copy";
+    grid-template-rows: var(--portrait-height) auto;
+    gap: 0;
+    padding: 0 var(--gutter);
+    color: var(--ink);
+  }
+  .founders[data-band-motion] .founders__profiles::before,
+  .founders[data-view="band"]:not([data-band-motion]) .founders__profile::before {
+    bottom: auto;
+    height: calc(var(--portrait-height) - var(--overhang));
+  }
+  .founders[data-view="band"] .founders__heading {
+    grid-area: heading;
+    align-self: stretch;
+    display: grid;
+    grid-template-rows: var(--overhang) 1fr;
+  }
+  .founders[data-view="band"] .founders__name {
+    align-self: end;
+    font-size: clamp(1.7rem, min(9.5cqw, 12svh), 3.75rem);
+    padding-bottom: .85rem;
+  }
+  .founders[data-view="band"] .experts__role {
+    margin: 0;
+    max-width: 46cqw;
+    padding-top: clamp(.85rem, 2.4svh, 1.5rem);
+    font-size: clamp(1rem, min(6cqw, 5svh), 1.6rem);
+    color: var(--white);
+    text-wrap: balance;
+  }
+  #people[data-view="band"] .founders__portrait {
+    width: min(100%, var(--portrait-height));
+    justify-self: center;
+  }
+  #people[data-view="band"] .founders__portrait img {
+    right: max(-20%, calc(50% - 24vw - var(--gutter) / 2 + .5rem));
+  }
+  .founders[data-view="band"] .founders__copy-window {
+    width: 100%;
+    max-width: 38rem;
+    justify-self: center;
+    margin-block: clamp(.6rem, 2svh, 1.25rem) .375rem;
+  }
+  .founders[data-view="band"] .founders__copy-window .founders__heading {
+    display: block;
+  }
+  .founders[data-view="band"] .founders__copy-window .experts__role {
+    color: var(--accent);
+    padding-top: 0;
+  }
+  .founders[data-view="band"] .founders__trigger[aria-expanded="true"] { color: var(--accent); }
+}
+
+@media (width < 900px) {
+  .founders[data-view] .founders__copy-window,
+  .founders__panel > .experts__bio { max-width: none; }
+}
+
+@media (max-width: 1050px) {
+  .founders__accordion h4 {
+    margin: 0;
+    font: 500 clamp(1.04rem, 4.65vw, 1.25rem)/1.25 var(--display);
+  }
+  .founders__accordion h4:not(:first-child) { border-top: 1px solid var(--detail-rule); }
+  .founders__trigger {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    padding-block: clamp(.78rem, 1.9svh, 1.1rem);
+    padding-inline: 0 1.65rem;
+    text-align: left;
+    letter-spacing: -.015em;
+  }
+  .founders__trigger:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+  .founders__trigger::before, .founders__trigger::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: .15rem;
+    width: .95rem;
+    height: 2px;
+    background: currentColor;
+  }
+  .founders__trigger::after { transform: rotate(90deg); }
+  .founders__trigger[aria-expanded="true"]::after { transform: rotate(0); }
+  .founders__panel {
+    display: grid;
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+  .founders__panel[inert] { grid-template-rows: 0fr; opacity: 0; }
+  .founders__panel > :is(.experts__bio, .experts__facts) {
+    overflow: hidden;
+    min-height: 0;
+    font-size: .94rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .founders__panel > .experts__bio::after,
+  .founders__panel > .experts__facts li:last-child::after {
+    content: "";
+    display: block;
+    height: 1rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .founders__trigger::after { transition: transform .28s ease; }
+    .founders__panel {
+      transition: grid-template-rows .38s cubic-bezier(.22, 1, .36, 1), opacity .28s ease;
+    }
+  }
 }

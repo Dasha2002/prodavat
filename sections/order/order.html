@@ -1,57 +1,41 @@
-<section class="order-section section" id="order" aria-labelledby="order-title" data-layout="system">
+<section class="order-section section" id="order" aria-labelledby="order-title" data-layout="cycle">
   <div class="container">
     <nav class="site-breadcrumbs" aria-label="Хлебные крошки">
       <a href="{{root}}index.html">Главная</a><span aria-hidden="true">/</span><span aria-current="page">О нас</span>
     </nav>
     <h2 id="order-title">Наводим <em>порядок</em> в продажах</h2>
     <p class="order-lead">Помогаем связать цели, работу команды и контроль сделок в единую систему.</p>
-    <div class="order-controls" hidden>
-      <fieldset class="order-picker">
-        <legend class="visually-hidden">Вариант сборки</legend>
-        <label><input type="radio" name="order-layout" value="system" checked><span>Система</span></label>
-        <label><input type="radio" name="order-layout" value="funnel"><span>Воронка</span></label>
-        <label><input type="radio" name="order-layout" value="pairs"><span>Связки</span></label>
-        <label><input type="radio" name="order-layout" value="cycle"><span>Цикл</span></label>
-        <label><input type="radio" name="order-layout" value="growth"><span>Рост</span></label>
-      </fieldset>
-      <div class="order-phase" role="group" aria-label="Расположение карточек">
-        <button type="button" aria-pressed="false" data-mode="chaos">Хаос</button>
-        <button type="button" aria-pressed="true" data-mode="ordered">Порядок</button>
-      </div>
+    <div class="order-group">
+      <h3>Цели</h3>
+      <ul>
+        <li class="order-card" data-tool="strategy">Стратегия</li>
+        <li class="order-card" data-tool="plans">Планы</li>
+        <li class="order-card" data-tool="metrics">Показатели</li>
+      </ul>
     </div>
-    <div class="order-board">
-      <div class="order-group">
-        <h3>Цели</h3>
-        <ul>
-          <li class="order-card" data-tool="strategy">Стратегия</li>
-          <li class="order-card" data-tool="plans">Планы</li>
-          <li class="order-card" data-tool="metrics">Показатели</li>
-        </ul>
-      </div>
-      <div class="order-group">
-        <h3>Команда</h3>
-        <ul>
-          <li class="order-card" data-tool="hiring">Найм</li>
-          <li class="order-card" data-tool="training">Обучение</li>
-          <li class="order-card" data-tool="motivation">Мотивация</li>
-        </ul>
-      </div>
-      <div class="order-group">
-        <h3>Сделки</h3>
-        <ul>
-          <li class="order-card" data-tool="funnel">Воронка</li>
-          <li class="order-card" data-tool="scripts">Скрипты</li>
-          <li class="order-card" data-tool="crm">CRM</li>
-        </ul>
-      </div>
-      <div class="order-group">
-        <h3>Управление</h3>
-        <ul>
-          <li class="order-card" data-tool="rules">Регламенты</li>
-          <li class="order-card" data-tool="reports">Отчёты</li>
-          <li class="order-card" data-tool="control">Контроль</li>
-        </ul>
-      </div>
+    <div class="order-group">
+      <h3>Команда</h3>
+      <ul>
+        <li class="order-card" data-tool="hiring">Найм</li>
+        <li class="order-card" data-tool="training">Обучение</li>
+        <li class="order-card" data-tool="motivation">Мотивация</li>
+      </ul>
+    </div>
+    <div class="order-group">
+      <h3>Сделки</h3>
+      <ul>
+        <li class="order-card" data-tool="funnel">Воронка</li>
+        <li class="order-card" data-tool="scripts">Скрипты</li>
+        <li class="order-card" data-tool="crm">CRM</li>
+      </ul>
+    </div>
+    <div class="order-group">
+      <h3>Управление</h3>
+      <ul>
+        <li class="order-card" data-tool="rules">Регламенты</li>
+        <li class="order-card" data-tool="reports">Отчёты</li>
+        <li class="order-card" data-tool="control">Контроль</li>
+      </ul>
     </div>
   </div>
 </section>
