@@ -13,14 +13,14 @@
   .header__inner { gap:1.375rem; }
 }
 
-:is(.request,.request-modal,.review-modal,.inner-dark,.services__item:not(.services__item--accent),.outcomes,.hero--editorial,.pano__stage) .button:not(.button--dark) { background:#6c0c1a; color:#fff; }
+:is(.request,.request-modal,.review-modal,.inner-dark,.services__item:not(.services__item--accent),.outcomes,.hero--editorial,.pano__stage) .button:not(.button--dark) { background:var(--accent); color:#fff; }
 :is(.request,.request-modal,.review-modal,.inner-dark,.services__item:not(.services__item--accent),.outcomes,.hero--editorial,.pano__stage) .button:not(.button--dark):is(:hover,:focus-visible) { background:#540914; color:#fff; }
 /* The top control appears only after the first screen has passed. */
-.scroll-top { position:fixed; right:1.5rem; bottom:1.5rem; z-index:45; display:grid; place-items:center; width:3rem; height:3rem; padding:0; background:#6c0c1a; color:#fff; cursor:pointer; opacity:0; visibility:hidden; transform:translateY(0.75rem); pointer-events:none; transition:opacity .25s,visibility .25s,transform .25s,background-color .25s; }
+.scroll-top { position:fixed; right:1.5rem; bottom:1.5rem; z-index:45; display:grid; place-items:center; width:3rem; height:3rem; padding:0; background:var(--accent); color:#fff; cursor:pointer; opacity:0; visibility:hidden; transform:translateY(0.75rem); pointer-events:none; transition:opacity .25s,visibility .25s,transform .25s,background-color .25s; }
 .scroll-top.is-visible { opacity:1; visibility:visible; transform:none; pointer-events:auto; }
 .scroll-top:is(:hover,:focus-visible) { background:#540914; }
 .scroll-top svg { width:1.4375rem; height:1.4375rem; }
-@media(max-width:600px) { .scroll-top { right:1rem; bottom:1.5rem; width:2.75rem; height:2.75rem; } body[data-page=home] .scroll-top { bottom:4rem; } }
+@media(max-width:600px) { .scroll-top { right:1rem; bottom:1.5rem; width:2.75rem; height:2.75rem; box-shadow:0 0 0 1px var(--white); } body[data-page=about] .scroll-top { bottom:4rem; } }
 @media(prefers-reduced-motion:reduce) { .scroll-top { transition:none; } }
 
 /* Portrait-led introductions, with a small movement inside the frame only. */

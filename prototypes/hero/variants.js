@@ -407,7 +407,7 @@ function mount(i, scrollToHero = true) {
   requestAnimationFrame(() => {
     if (token !== mountToken) return;
     syncHeader();
-    stage.innerHTML = selectable[i].variant.html();
+    stage.innerHTML = selectable[i].variant.html().replaceAll('href="#services"', `href="${ROOT}index.html#services"`);
     stage.style.minHeight = '';
     cleanup = selectable[i].variant.init?.(stage) || null;
     document.dispatchEvent(new CustomEvent('hero:mounted'));
@@ -446,7 +446,7 @@ document.addEventListener('keydown', (e) => {
   else if (e.key === 'r' || e.key === 'R') mount(current);
 });
 
-const requested = document.body.dataset.page === 'home' ? 7 : (parseInt(new URLSearchParams(location.search).get('v'), 10) || 7);
+const requested = document.body.dataset.page === 'about' ? 7 : (parseInt(new URLSearchParams(location.search).get('v'), 10) || 7);
 setActive(Math.max(0, Math.min(selectable.length - 1, requested - 1)), false);
 requestAnimationFrame(() => requestAnimationFrame(() => picker.setAttribute('data-ready', '')));
 

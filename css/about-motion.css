@@ -1,5 +1,5 @@
 /* Motion experiments are isolated to the About page. */
-body[data-page="about"] [data-motion-photo] {
+body[data-page="home"] [data-motion-photo] {
   position: relative;
   overflow: hidden;
   isolation: isolate;
@@ -11,7 +11,7 @@ body[data-page="about"] [data-motion-photo] {
     clip-path 950ms cubic-bezier(.22, 1, .36, 1);
 }
 
-body[data-page="about"] [data-motion-text] {
+body[data-page="home"] [data-motion-text] {
   opacity: 1;
   transform: none;
   clip-path: inset(0);
@@ -22,35 +22,35 @@ body[data-page="about"] [data-motion-text] {
     filter 850ms cubic-bezier(.22, 1, .36, 1) var(--motion-delay, 0ms);
 }
 
-body[data-page="about"][data-photo-effect="rise"] [data-motion-photo].motion-pending {
+body[data-page="home"][data-photo-effect="rise"] [data-motion-photo].motion-pending {
   opacity: 0;
   transform: translate3d(0, 3.375rem, 0) scale(.96);
 }
 
-body[data-page="about"][data-photo-effect="top-wipe"] [data-motion-photo].motion-pending {
+body[data-page="home"][data-photo-effect="top-wipe"] [data-motion-photo].motion-pending {
   clip-path: inset(0 0 100% 0);
 }
 
-body[data-page="about"][data-photo-effect="side-wipe"] [data-motion-photo].motion-pending {
+body[data-page="home"][data-photo-effect="side-wipe"] [data-motion-photo].motion-pending {
   clip-path: inset(0 100% 0 0);
 }
 
-body[data-page="about"][data-photo-effect="tilt"] [data-motion-photo].motion-pending {
+body[data-page="home"][data-photo-effect="tilt"] [data-motion-photo].motion-pending {
   opacity: 0;
   transform: translate3d(2.375rem, 2.25rem, 0) rotate(4deg) scale(.93);
 }
 
-body[data-page="about"][data-text-effect="cascade"] [data-motion-text].motion-pending {
+body[data-page="home"][data-text-effect="cascade"] [data-motion-text].motion-pending {
   opacity: 0;
   transform: translate3d(0, 1.75rem, 0);
 }
 
-body[data-page="about"][data-text-effect="line-wipe"] [data-motion-text].motion-pending {
+body[data-page="home"][data-text-effect="line-wipe"] [data-motion-text].motion-pending {
   clip-path: inset(0 0 100% 0);
   transform: translate3d(0, 0.875rem, 0);
 }
 
-body[data-page="about"][data-text-effect="focus"] [data-motion-text].motion-pending {
+body[data-page="home"][data-text-effect="focus"] [data-motion-text].motion-pending {
   opacity: 0;
   filter: blur(0.75rem);
   transform: scale(.985);
@@ -115,6 +115,6 @@ body[data-page="about"][data-text-effect="focus"] [data-motion-text].motion-pend
 }
 
 @media (prefers-reduced-motion: reduce) {
-  body[data-page="about"] [data-motion-photo],
-  body[data-page="about"] [data-motion-text] { transition: none !important; opacity: 1 !important; transform: none !important; clip-path: none !important; filter: none !important; }
+  body[data-page="home"] [data-motion-photo],
+  body[data-page="home"] [data-motion-text] { transition: none !important; opacity: 1 !important; transform: none !important; clip-path: none !important; filter: none !important; }
   }

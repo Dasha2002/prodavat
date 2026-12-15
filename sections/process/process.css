@@ -27,7 +27,7 @@
 }
 .process__steps p {
   font-size: 0.9375rem;
-  color: #f0e9ec;
+  color: var(--paper);
 }
 @media (max-width: 800px) {
   .process__steps {

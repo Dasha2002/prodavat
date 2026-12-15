@@ -1,5 +1,5 @@
 (() => {
-  if (document.body.dataset.page !== 'about') return;
+  if (document.body.dataset.page !== 'home') return;
 
   const photos = [...document.querySelectorAll([
     '.inner-hero__photo', '.founders__portrait',

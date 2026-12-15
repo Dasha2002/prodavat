@@ -10,7 +10,7 @@
 .knowledge__filters { display:flex; flex-wrap:wrap; gap:0.5rem; margin:2.25rem 0 1.125rem; }
 .knowledge__filters button { padding:0.625rem 1.0625rem; border:0; color:var(--ink); background:#e9e9ec; font:500 0.8125rem/1.5 var(--body); cursor:pointer; }
 .knowledge__filters button:hover { background:#dedde1; }
-.knowledge__filters button[aria-pressed=true] { color:#fff; background:#6c0c1a; }
+.knowledge__filters button[aria-pressed=true] { color:#fff; background:var(--accent); }
 .knowledge__count { color:var(--muted); font-size:0.8125rem; margin-bottom:1.75rem; }
 .knowledge__grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.5rem; }
 .knowledge-card { position:relative; display:flex; flex-direction:column; padding:1.75rem; background:#fff; border-top:2px solid var(--accent); min-width:0; transition:background-color .38s ease,border-color .38s ease,box-shadow .4s ease; }

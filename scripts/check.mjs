@@ -9,8 +9,14 @@ for(const file of files.filter(p=>['.html','.css'].includes(extname(p)))){
  const refs=extname(file)==='.html'?[...content.matchAll(/(?:src|href|data-include)="([^"]+)"/g)].map(m=>m[1]):[...content.matchAll(/url\(['"]?([^)'"\s]+)['"]?\)/g)].map(m=>m[1]);
  for(const ref of refs){if(/^(https?:|mailto:|tel:|#|\?)/.test(ref))continue;let path=ref.split(/[?#]/)[0];if(!path)continue;const target=path.startsWith('{{root}}')?resolve(root,path.replace('{{root}}','')):path.startsWith('/')?resolve(root,'.'+path):resolve(dirname(file),path);assert.ok((await stat(target).catch(()=>null)),`Отсутствует файл: ${file} → ${ref}`);checked++}
 }
-const home=await readFile('index.html','utf8');
-const sections=[...home.matchAll(/data-include="sections\/([^/]+)/g)].map(m=>m[1]);
-assert.deepEqual(sections,['header','hero','tasks','outcomes','services','experts','process','cases','reviews','faq','request','footer']);
-for(const name of sections)assert.ok(files.includes(resolve(`sections/${name}/${name}.css`)),`Нет стилей секции ${name}`);
+for(const [file,expected] of [
+ ['index.html',['header','tasks','order','services','cases','faq','request','footer']],
+ ['o-nas/index.html',['header','hero','outcomes','cases','reviews','faq','request','footer']],
+ ['formaty-raboty/index.html',['header','services','process','request','footer']]
+]){
+ const html=(await readFile(file,'utf8')).replace(/<!--[\s\S]*?-->/g,'');
+ const sections=[...html.matchAll(/data-include="(?:\.\.\/)?sections\/([^/]+)/g)].map(m=>m[1]);
+ assert.deepEqual(sections,expected,file);
+ for(const name of sections)assert.ok(files.includes(resolve(`sections/${name}/${name}.css`)),`Нет стилей секции ${name}`);
+}
 console.log(`OK: ${checked} локальных ссылок и ресурсов; порядок секций по карте сайта; CSS каждой секции.`);

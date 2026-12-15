@@ -45,17 +45,9 @@
   width: 100%;
   min-width: 0;
   padding: var(--review-padding);
+  border-radius: 1rem;
   background: var(--review-surface);
   color: var(--review-ink);
-}
-.review-card-slot:first-child .review-card {
-  --review-surface: #d3d4d8;
-}
-.review-card-slot:nth-child(2) .review-card {
-  --review-surface: #e9e9ed;
-}
-.review-card-slot:nth-child(7) .review-card {
-  --review-surface: #eee3e5;
 }
 .review-card__top {
   display: flex;
@@ -126,7 +118,7 @@
   flex-shrink: 0;
   width: 2.125rem;
   height: 2.125rem;
-  background: #8d12230c;
+  background: #0000000c;
   color: var(--review-accent);
   font-size: 0.9375rem;
 }

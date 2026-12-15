@@ -36,7 +36,7 @@
 .about-hero__heading p {
   max-width: 45rem;
   margin: 0.75rem auto 0;
-  color: var(--muted);
+  color: var(--ink);
   font-size: clamp(0.875rem, 1.15vw, 1.0625rem);
   line-height: 1.6;
 }
@@ -44,7 +44,6 @@
 .about-hero__stage {
   --wordmark-width: max(16.5625rem, 39vw);
   --wordmark-height: calc(var(--wordmark-width) * .162);
-  --action-height: 2.875rem;
   position: relative;
   display: flex;
   flex: 1;
@@ -82,11 +81,9 @@
 
 .about-hero__grid {
   display: grid;
-  grid-template-rows: 1fr auto;
+  grid-template-rows: 1fr;
   grid-template-columns: 1fr min(53%, calc(var(--photo-width) * .28)) 1fr;
-  grid-template-areas:
-    "anastasia portrait elena"
-    "action action action";
+  grid-template-areas: "anastasia portrait elena";
   column-gap: clamp(1.25rem, 2vw, 2rem);
 }
 
@@ -100,7 +97,7 @@
   justify-self: center;
   place-items: start center;
   width: 100vw;
-  min-height: calc(var(--portrait-height) + var(--action-height) + 0.625rem);
+  min-height: calc(var(--portrait-height) + 3.5rem);
   overflow: hidden;
 }
 
@@ -109,7 +106,7 @@
   position: absolute;
   inset: auto 0 0;
   height: min(100%, clamp(11.25rem, 30svh, 20rem));
-  background: linear-gradient(to top, var(--order-bg, var(--paper)) 1rem, transparent);
+  background: linear-gradient(to top, var(--ink) 1rem, transparent);
   pointer-events: none;
 }
 
@@ -175,10 +172,19 @@
   border-top: 1px solid var(--about-profile-rule);
 }
 
+.about-hero__action {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(var(--wordmark-height) + 2.75rem);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
 .about-hero__ribbon {
   position: absolute;
   z-index: 1;
-  inset: auto 0 var(--action-height);
+  inset: auto 0 1.625rem;
   overflow: hidden;
   opacity: .31;
   pointer-events: none;
@@ -196,37 +202,7 @@
   background: url('../img/brand/wordmark-hero-light.svg') left center / var(--wordmark-width) auto no-repeat;
 }
 
-.about-hero__action {
-  grid-area: action;
-  justify-self: center;
-  display: inline-flex;
-  align-items: center;
-  position: relative;
-  min-height: var(--action-height);
-  margin-top: 0.625rem;
-  padding: calc(0.5rem + var(--about-action-nudge, 0px)) 1.125rem calc(0.5rem - var(--about-action-nudge, 0px));
-  color: var(--muted);
-  font: 500 0.875rem/1.4 var(--body);
-  letter-spacing: .16em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.about-hero__action:is(:hover, :focus-visible) {
-  color: var(--accent);
-}
-
-.about-hero__action:focus-visible {
-  outline-color: currentColor;
-}
-
-@media (prefers-color-scheme: dark) {
-  .about-hero__action { color: #d3cbce; }
-  .about-hero__action:is(:hover, :focus-visible) { color: var(--paper); }
-}
-
-/* Keep the lower team scene and footer wordmarks still on this page. */
-body[data-page="about"] :is(.team-unity__track, .footer__marquee-track) {
+body[data-page="home"] .team-unity__track {
   animation: none;
 }
 
@@ -310,10 +286,6 @@ body[data-page="about"] :is(.team-unity__track, .footer__marquee-track) {
     --portrait-height: clamp(17.5rem, calc(100dvh - var(--site-header-height) - 13rem), 29.875rem);
     --heading-padding: 0.875rem;
   }
-
-  .about-hero__grid {
-    --about-action-nudge: 0.5rem;
-  }
 }
 
 @media (max-width: 860px) {
@@ -339,8 +311,7 @@ body[data-page="about"] :is(.team-unity__track, .footer__marquee-track) {
 
   .about-hero__grid {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: "portrait" "action";
-    --about-action-nudge: 0.375rem;
+    grid-template-areas: "portrait";
   }
 
   .about-hero__profile {

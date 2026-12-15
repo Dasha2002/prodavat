@@ -1,25 +1,66 @@
-.contact-details{border-top:1px solid var(--line)}.contact-details__grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem}.contact-details h2{margin:1.5rem 0 1.875rem}.contact-details .draft-note{max-width:21.875rem}.contact-details dl{margin:0}.contact-details dl>div{display:grid;grid-template-columns:1fr 1.3fr;gap:1.5625rem;border-bottom:1px solid var(--line);padding:1.25rem 0;font-size:0.9375rem}.contact-details dt{color:var(--muted)}.contact-details dd{margin:0;overflow-wrap:anywhere}@media(max-width:800px){.contact-details__grid{gap:2.1875rem}}@media(max-width:560px){.contact-details__grid{grid-template-columns:1fr;gap:1.5rem}.contact-details dl>div{font-size:0.8125rem;gap:1rem}}
-
-.contact-details dd a { position:relative; display:inline-block; max-width:100%; color:var(--ink); transition:color .3s ease,transform .35s cubic-bezier(.22,1,.36,1); }
-.contact-details dd a::after { content:""; position:absolute; bottom:-0.3125rem; inset-inline:0; height:1px; background:#6c0c1a; transform:scaleX(0); transform-origin:left; transition:transform .35s cubic-bezier(.22,1,.36,1); }
-.contact-details dd a:is(:hover,:focus-visible) { color:#6c0c1a; transform:translateX(0.25rem); }
-.contact-details dd a:is(:hover,:focus-visible)::after { transform:scaleX(1); }
-.contact-details dd a:focus-visible { outline:2px solid #6c0c1a; outline-offset:0.5rem; }
-@media(prefers-reduced-motion:reduce) {
- .contact-details dd a { transition:none; transform:none; }
- .contact-details dd a::after { transition:none; }
+.contact-details {
+  container-type: inline-size;
+  margin: clamp(1.5rem, 3vw, 2.5rem) 0 2rem;
+  border-top: 1px solid var(--line);
 }
-
-.contact-details__socials { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; }
-.contact-details dl > .contact-details__social-row { display:block; }
-.contact-details__social-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
-.contact-details dd .contact-details__social { display:grid; place-items:center; width:2.75rem; height:2.75rem; color:#1b1717; transition:color .3s ease; }
-.contact-details dd .contact-details__social::after { content:none; }
-.contact-details dd .contact-details__social:is(:hover,:focus-visible) { color:#6c0c1a; transform:none; }
-.contact-details__social span { display:block; width:2rem; height:2rem; background:currentColor; mask:var(--contact-social-icon) center/contain no-repeat; -webkit-mask:var(--contact-social-icon) center/contain no-repeat; }
-.contact-details__social--vk { --contact-social-icon:url('../../img/icons/vk.svg'); }
-.contact-details__social--telegram { --contact-social-icon:url('../../img/icons/telegram.svg'); }
-.contact-details__social--max { --contact-social-icon:url('../../img/icons/max.svg'); }
-.contact-details__social:is(:hover,:focus-visible) { color:#6c0c1a; }
-.contact-details__social:focus-visible { outline:2px solid #6c0c1a; outline-offset:0.25rem; }
-@media(prefers-reduced-motion:reduce) { .contact-details__social { transition:none; } }
+.contact-details > div {
+  display: grid;
+  grid-template-columns: 25% 1fr;
+  gap: 1rem;
+  align-items: center;
+  padding: .875rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.contact-details dt {
+  color: var(--muted);
+  font-size: .9375rem;
+}
+.contact-details dd {
+  margin: 0;
+  font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.contact-details a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  color: var(--ink);
+  transition: color .25s ease;
+}
+.contact-details a:is(:hover, :focus-visible) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.contact-details__socials {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem clamp(.875rem, 4cqw, 1.75rem);
+}
+.contact-details__socials a {
+  gap: .45rem;
+  font-size: 1rem;
+}
+.contact-details__socials img {
+  width: 1.5rem;
+  height: 1.5rem;
+  filter: brightness(0);
+}
+@container (width < 31rem) {
+  .contact-details > div {
+    grid-template-columns: 1fr;
+    gap: .25rem;
+    padding: .625rem 0;
+  }
+  .contact-details__socials a {
+    font-size: .9375rem;
+    gap: .3rem;
+  }
+}
+@container (width < 20rem) {
+  .contact-details__socials { gap: .625rem; }
+  .contact-details__socials a { font-size: .85rem; }
+  .contact-details__socials img { width: 1.125rem; height: 1.125rem; }
+}

@@ -32,10 +32,7 @@ document.addEventListener('sections:loaded', () => {
   panels.forEach((panel, i) => {deck.append(panel); panel.classList.add('presentation-panel'); panel.style.setProperty('--slide-index', i + 1);});
   decks.push(...panels);
  };
- if (document.body.dataset.page === 'home') {
-  makeDeck([...document.querySelectorAll('main > .tasks, main > .outcomes, main > .services')]);
-  makeDeck([...document.querySelectorAll('main > .process, main > .cases')]);
- } else if (['formats','practice'].includes(document.body.dataset.page)) {
+ if (['formats','practice'].includes(document.body.dataset.page)) {
   // Keep accordions, testimonials and forms in the normal flow.
   const main = document.querySelector('main');
   const candidates = [...main.children].filter(el=>el.matches('section.section:not(.experts):not(.request):not(.inner-scenario):not(.inner-engagement):not(#compare)'));
@@ -191,7 +188,7 @@ document.addEventListener('sections:loaded',()=>{
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const root=document.body.dataset.root||'';
  const alternatives={
-  about:['Два эксперта — одна команда','Вместе работаем над вашими продажами'],
+  home:['Два эксперта — одна команда','Вместе работаем над вашими продажами'],
   practice:['Разбираем задачи отдела продаж','От разбора ситуации к изменениям'],
   reviews:['Опыт сотрудничества с proДАВАТЬ','Что ценят в совместной работе'],
   knowledge:['Продажи: вопросы и решения','Практика управления отделом'],

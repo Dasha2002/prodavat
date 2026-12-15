@@ -1,9 +1,9 @@
 document.addEventListener('sections:loaded', () => {
-  if (document.body.dataset.page === 'about') return;
+  if (document.body.dataset.page === 'home') return;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   if (reducedMotion.matches || !('IntersectionObserver' in window)) return;
   const selector = [
-    '.section-heading', '.tasks__rows article', '.outcomes h2', '.outcomes__list article',
+    '.section-heading', '.tasks__rows article', '.work-path__steps li', '.outcomes__list article',
     '.experts__card', '.cases__visual', '.cases__chapters li',
     '.inner-story>div>h2', '.inner-aside__photo', '.inner-choice__collage',
     '.inner-duet__photo', '.inner-principles article', '.inner-lines article', '.inner-next>div',

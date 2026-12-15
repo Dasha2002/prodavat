@@ -2,7 +2,6 @@
   const section = document.querySelector('#people.founders');
   if (!section) return;
 
-  const controls = section.querySelector('.founders__controls');
   const track = section.querySelector('.founders__track');
   const stage = section.querySelector('.founders__profiles');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -11,10 +10,10 @@
   const profiles = [...stage.children].map(profile => {
     const copyWindow = profile.querySelector('.founders__copy-window');
     const heading = profile.querySelector('.founders__heading');
-    const image = profile.querySelector('img');
-    return { profile, heading, copyWindow, copy: copyWindow.firstElementChild, image, cutout: image.getAttribute('src') };
+    return { profile, heading, copyWindow, copy: copyWindow.firstElementChild };
   });
-  const [leaving, entering] = profiles;
+  const [entering, leaving] = profiles;
+  const selector = section.querySelector('.partners__header select');
 
   // Use the same paragraphs and lists for the desktop grid and mobile accordion.
   const accordions = profiles.map(({ profile, copy }) => {
@@ -30,6 +29,7 @@
       button.type = 'button';
       button.className = 'founders__trigger';
       button.textContent = index === 0 ? 'Об эксперте' : source.firstElementChild.textContent;
+      button.insertAdjacentHTML('beforeend', '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m5 9 7 7 7-7"/></svg>');
       panel.id = `${profile.id}-panel-${index}`;
       panel.className = 'founders__panel';
       button.setAttribute('aria-controls', panel.id);
@@ -37,16 +37,14 @@
       accordion.append(title, panel);
       return { button, panel, content, source };
     });
-    return { profile, body, intro, details, accordion, items };
+    return { body, intro, details, accordion, items };
   });
 
-  function expandItem(selected) {
-    for (const { items } of accordions) {
-      for (const { button, panel } of items) {
-        const open = button === selected;
-        button.setAttribute('aria-expanded', String(open));
-        panel.inert = !open;
-      }
+  function expandItem(items, selected) {
+    for (const { button, panel } of items) {
+      const open = button === selected;
+      button.setAttribute('aria-expanded', String(open));
+      panel.inert = !open;
     }
   }
 
@@ -54,14 +52,20 @@
     const button = event.target.closest('.founders__trigger');
     if (!button) return;
     const opening = button.getAttribute('aria-expanded') !== 'true';
-    expandItem(opening ? button : null);
+    for (const { accordion, items } of accordions) {
+      if (!accordion.contains(button)) continue;
+      expandItem(items, opening ? button : null);
+    }
   });
 
   function layoutProfiles() {
-    const isBand = section.dataset.view === 'band';
-    const useAccordion = accordionMedia.matches;
+    const chess = selector.value === 'chess';
+    section.dataset.view = selector.value;
+    const first = chess ? entering : leaving;
+    if (stage.firstElementChild !== first.profile) stage.prepend(first.profile);
+    const useAccordion = chess || accordionMedia.matches;
     for (const { profile, copyWindow, copy, heading } of profiles) {
-      if (isBand && useAccordion) copyWindow.before(heading);
+      if (useAccordion && !chess) copyWindow.before(heading);
       else copy.prepend(heading);
       profile.inert = false;
     }
@@ -69,14 +73,11 @@
       if (useAccordion) {
         items.forEach(({ panel, content }) => panel.append(content));
         body.replaceChildren(accordion);
+        expandItem(items, items[0].button);
       } else {
         items.slice(1).forEach(({ source, content }) => source.append(content));
         body.replaceChildren(intro, details);
       }
-    }
-    if (useAccordion) {
-      const first = accordions.find(({ profile }) => profile === stage.firstElementChild);
-      expandItem(first.items[0].button);
     }
     setBandMotion();
   }
@@ -90,11 +91,10 @@
   let frame = 0;
   let lastScroll;
 
-  function drawProfile({ profile }, { offset, opacity, blur, art, artShift, scale }) {
+  function drawProfile({ profile }, { offset, opacity, art, artShift, scale }) {
     if (accordionMedia.matches) profile.inert = opacity <= .5;
     profile.style.setProperty('--copy-y', `${offset}px`);
     profile.style.setProperty('--copy-opacity', opacity);
-    profile.style.setProperty('--copy-blur', `${blur}px`);
     profile.style.setProperty('--portrait-opacity', art);
     profile.style.setProperty('--portrait-y', `${artShift}px`);
     profile.style.setProperty('--portrait-blur', `${9 * (1 - art)}px`);
@@ -118,15 +118,13 @@
     drawProfile(leaving, {
       offset: -travel * fadeOut,
       opacity: 1 - fadeOut,
-      blur: 12 * fadeOut,
       art: 1 - portraitOut,
       artShift: -24 * portraitOut,
       scale: 1 + .035 * portraitOut
     });
     drawProfile(entering, {
-      offset: travel * (1 - fadeIn),
+      offset: mobileBand.matches ? travel * (1 - fadeIn) : 0,
       opacity: fadeIn,
-      blur: 12 * (1 - fadeIn),
       art: portraitIn,
       artShift: 42 * (1 - portraitIn),
       scale: .98 + .02 * portraitIn
@@ -139,13 +137,7 @@
 
   function measureBand() {
     if (!section.hasAttribute('data-band-motion')) return;
-    let height = stage.clientHeight;
-    if (mobileBand.matches) {
-      // The first answer folds out of view during the handoff. Count its full
-      // height on the way back so the scroll position doesn't move mid-fade.
-      const open = accordions[0].items.find(item => !item.panel.inert);
-      if (open) height += Math.max(0, open.content.scrollHeight - open.panel.offsetHeight);
-    }
+    const height = stage.clientHeight;
     if (accordionMedia.matches) {
       // Let the page reach the last answer before pinning the first portrait.
       section.style.setProperty('--band-height', `${height}px`);
@@ -193,30 +185,21 @@
     }
   }
 
-  controls.addEventListener('change', event => {
-    const view = event.target.value;
-    const isBand = view === 'band';
-    const order = isBand ? profiles : [...profiles].reverse();
-    section.dataset.view = view;
-    stage.append(...order.map(({ profile }) => profile));
-    profiles.forEach(({ image, cutout }) => {
-      image.src = isBand ? cutout : image.dataset.cover;
-    });
-    layoutProfiles();
-  });
-  controls.hidden = false;
   layoutProfiles();
+  selector.addEventListener('change', layoutProfiles);
 
   addEventListener('scroll', scheduleBand, { passive: true });
   addEventListener('resize', measureBand);
-  accordionMedia.addEventListener('change', layoutProfiles);
+  accordionMedia.addEventListener('change', () => {
+    if (section.dataset.view === 'band') layoutProfiles();
+  });
   reduced.addEventListener('change', setBandMotion);
   const visibility = new IntersectionObserver(([entry]) => {
     section.toggleAttribute('data-on-screen', entry.isIntersecting);
   });
   visibility.observe(stage);
   const resize = new ResizeObserver(() => {
-    // Keep the scroll timeline stable while the outgoing answer collapses.
+    // Keep the scroll timeline stable while the second accordion is in view.
     if (accordionMedia.matches && timing && leaving.profile.inert) return;
     measureBand();
   });

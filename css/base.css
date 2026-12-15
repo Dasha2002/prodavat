@@ -2,6 +2,7 @@
   --paper: #f5f5f7;
   --white: #fff;
   --ink: #1b1717;
+  --graphite: #3d4045;
   --muted: #656368;
   --accent: #8d1223;
   --line: #d9d7d9;
@@ -139,7 +140,7 @@ p {
 }
 
 .button-request {
-  background: #6c0c1a;
+  background: var(--accent);
 }
 .button-request:hover {
   background: #540914 !important;

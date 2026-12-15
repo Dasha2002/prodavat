@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300" fill="#f5f5f7" stroke="#1b1717" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round">
+  <style>
+    .shade { fill:#d7d7dc }
+    .red { fill:#8d1223; stroke:#8d1223 }
+    .line { fill:none }
+    .accent { fill:none; stroke:#8d1223; stroke-width:2 }
+    .light { fill:none; stroke:#fff; stroke-width:1.25 }
+  </style>
+  <defs>
+    <g id="person">
+      <path d="M-16 0q1-27 16-27T16 0Q0 10-16 0Z"/>
+      <path class="shade" d="M-16 0q1-27 16-27Q-7-21-6 4Z"/>
+      <circle cy="-36" r="11"/>
+    </g>
+    <g id="binder">
+      <path d="M0 0l19 6v60L0 60Z"/>
+      <path class="shade" d="M19 6 35-2v60l-16 8Z"/>
+      <path d="M0 0l16-8 19 6-16 8Z"/>
+      <path d="M5 11l9 3m-9 4 9 3"/>
+      <circle cx="9.5" cy="50" r="3"/>
+    </g>
+  </defs>
+
+  <g id="strategy">
+    <path class="shade" d="M14 46v10a46 29 0 0 0 92 0V46Z"/>
+    <ellipse cx="60" cy="46" rx="46" ry="29"/>
+    <ellipse cx="60" cy="46" rx="37" ry="22"/>
+    <path d="M60 18v6m0 44v6M15 46h8m74 0h8"/>
+    <path class="shade" d="M26 69 51 39 69 53Z"/>
+    <path class="red" d="M51 39 98 18 69 53Z"/>
+    <path d="M26 69 60 46"/><path class="light" d="M60 46 95 20"/>
+    <circle cx="60" cy="46" r="4"/>
+  </g>
+  <g id="plans" transform="translate(120)">
+    <path class="shade" d="M36 17 106 29 88 86 17 73Z"/>
+    <path d="M32 13 103 25 86 81 15 69Z"/>
+    <path class="red" d="M32 13 103 25 99 39 28 27Z"/>
+    <path class="line" stroke-width="3" d="M44 9l-3 10m21-7-3 10m21-7-3 10m19-7-3 10"/>
+    <g transform="matrix(1 .17 -.29 1 32 34)">
+      <path class="line" d="M0 0h60v34H0ZM15 0v34M30 0v34M45 0v34M0 11h60M0 23h60"/>
+      <path class="red" d="M30 11h15v12H30Z"/>
+      <path class="accent" d="M2 15l4 4 8-10"/>
+    </g>
+  </g>
+  <g id="reports" transform="translate(240)">
+    <path class="shade" d="M23 18H86V93H23Z"/>
+    <path d="M30 10h49l14 14v61H30Z"/>
+    <path class="shade" d="M79 10v14h14Z"/>
+    <path class="line" d="M39 64h44M39 71h44M39 78h28"/>
+    <path class="shade" d="M58 22a17 17 0 1 0 17 17H58Z"/>
+    <path class="red" d="M63 17a17 17 0 0 1 17 17H63Z"/>
+  </g>
+  <g id="motivation" transform="translate(360)">
+    <path d="M12 61l16-8h66l14 8v22H12Z"/>
+    <path class="shade" d="M12 61h96v22H12Z"/>
+    <path d="M12 61h30v22H12ZM78 61h30v22H78Z"/>
+    <path class="red" d="M42 43h36v40H42Z"/>
+    <path d="M42 43l12-6h36l-12 6Z"/>
+    <path class="shade" d="M78 43l12-6v18l-12 6Z"/>
+    <path d="M60 40V7"/>
+    <path class="red" d="M60 7l27 8-27 10Z"/>
+    <path class="light" d="M56 59l5-4v16m-4 0h8"/>
+  </g>
+  <g id="hiring" transform="translate(0 100)">
+    <use href="#person" x="30" y="68"/>
+    <use href="#person" x="90" y="68"/>
+    <path class="red" d="M38 81q3-36 22-36t22 36q-22 12-44 0Z"/>
+    <circle class="red" cx="60" cy="30" r="14"/>
+    <path class="light" d="M60 55v20M50 65h20"/>
+  </g>
+  <g id="training" transform="translate(120 100)">
+    <path class="shade" d="M13 29l47 11 47-11v49L60 90 13 78Z"/>
+    <path d="M17 20q21-2 43 12 22-14 43-12v50q-21-2-43 13-22-15-43-13Z"/>
+    <path d="M60 32v51"/>
+    <path class="line" d="M24 33q14 0 28 8M24 42q14 0 28 8M24 51q14 0 28 8M24 60q14 0 21 5M68 52q14-8 28-8M68 61q14-8 28-8"/>
+    <path class="red" d="M75 24l14-4v19l-7-4-7 8Z"/>
+  </g>
+  <g id="metrics" transform="translate(240 100)">
+    <path d="M11 88h98"/>
+    <path d="M17 88V58l11-6 13 5v31Z"/>
+    <path class="shade" d="M17 58l13 6v24H17Z"/><path d="M30 64l11-7"/>
+    <path d="M47 88V42l11-6 13 5v47Z"/>
+    <path class="shade" d="M47 42l13 6v40H47Z"/><path d="M60 48l11-7"/>
+    <path class="red" d="M77 88V26l11-6 13 5v63Z"/>
+    <path class="light" d="M78 26l12 6 10-6M90 32v55"/>
+    <path class="accent" d="M16 42 46 24l9 2 28-18m-12-1 12 1-4 10"/>
+  </g>
+  <g id="funnel" transform="translate(360 100)">
+    <path d="M47 75l9 15h8l9-15Z"/>
+    <path class="shade" d="M37 62l10 14a13 4 0 0 0 26 0l10-14Z"/>
+    <ellipse cx="60" cy="62" rx="23" ry="7"/>
+    <path class="red" d="M26 44l11 16a23 7 0 0 0 46 0l11-16Z"/>
+    <ellipse class="red" cx="60" cy="44" rx="34" ry="10"/>
+    <ellipse class="light" cx="60" cy="44" rx="27" ry="6.5"/>
+    <path class="shade" d="M15 22l10 15a35 10 0 0 0 70 0l10-15Z"/>
+    <ellipse cx="60" cy="22" rx="45" ry="13"/>
+    <ellipse class="shade" cx="60" cy="22" rx="36" ry="9"/>
+  </g>
+  <g id="crm" transform="translate(0 200)">
+    <path class="shade" d="M18 53v19a35 12 0 0 0 70 0V53Z"/>
+    <ellipse cx="53" cy="53" rx="35" ry="12"/>
+    <path d="M18 36v17a35 12 0 0 0 70 0V36Z"/>
+    <ellipse cx="53" cy="36" rx="35" ry="12"/>
+    <path class="shade" d="M18 21v15a35 12 0 0 0 70 0V21Z"/>
+    <ellipse cx="53" cy="21" rx="35" ry="12"/>
+    <ellipse cx="53" cy="21" rx="27" ry="8"/>
+    <path class="red" d="M57 53h49v31H57Z"/>
+    <circle class="light" cx="71" cy="65" r="5"/>
+    <path class="light" d="M63 77q8-11 16 0M85 65h14M85 72h10"/>
+  </g>
+  <g id="scripts" transform="translate(120 200)">
+    <path class="shade" d="M17 20h70v40H47L27 75V60H17Z"/>
+    <path d="M12 14h70v40H41L22 68V54H12Z"/>
+    <path d="M22 25h48M22 34h37M22 43h19"/>
+    <path class="red" d="M47 43h60v34H94v12L78 77H47Z"/>
+    <path class="light" d="M57 55h40M57 65h26"/>
+  </g>
+  <g id="rules" transform="translate(240 200)">
+    <use href="#binder" x="19" y="16"/>
+    <use href="#binder" x="39" y="22"/>
+    <g transform="translate(59 28) rotate(-13 19 66)">
+      <use href="#binder"/>
+      <path class="red" d="M0 0l19 6v60L0 60Z"/>
+      <path class="light" d="M5 11l9 3m-9 4 9 3"/>
+      <circle cx="9.5" cy="50" r="3" stroke="white"/>
+    </g>
+  </g>
+  <g id="control" transform="translate(360 200)">
+    <path class="shade" d="M67 59l7-7 31 28-8 9Z"/>
+    <circle class="shade" cx="51" cy="45" r="33"/>
+    <circle cx="48" cy="40" r="33"/>
+    <circle cx="48" cy="40" r="26"/>
+    <path class="red" d="M30 40l5-5 10 10 17-21 6 5-23 27Z"/>
+    <path d="M78 71l9-10 5 5-9 10Z"/>
+  </g>
+</svg>

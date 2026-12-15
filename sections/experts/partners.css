@@ -1,0 +1,130 @@
+.partners__header {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:1rem;
+  justify-content:flex-end;
+  padding:clamp(2rem,4vw,4rem) 5% 1.5rem;
+}
+.partners__header h2 {
+  margin:0 auto 0 0;
+  font-size:clamp(2rem,4vw,4rem);
+}
+.partners__header select {
+  font:500 1rem/1.4 var(--body);
+  padding:.65rem 1rem;
+  background:var(--paper);
+  color:var(--ink);
+  border:1px solid var(--graphite);
+  cursor:pointer;
+}
+.founders[data-view="band"] .partners__header { padding-bottom:0; }
+.founders[data-view="band"] .partners__header h2 { display:none; }
+.founders[data-view="chess"] { padding-inline:5%; }
+.founders[data-view="chess"] .partners__header { padding:clamp(1.25rem,3vw,3rem) 0 1.5rem; }
+#people[data-view="chess"] .founders__profiles { gap:clamp(2rem,5vw,5rem); }
+#people[data-view="chess"] .founders__profile {
+  --panel-color:var(--graphite);
+  --overhang:clamp(9rem,12vw,13rem);
+  grid-template-areas:"photo name" "photo content";
+  grid-template-columns:45fr 55fr;
+  grid-template-rows:var(--overhang) auto;
+  padding:0;
+  gap:0;
+  color:white;
+  scroll-margin-top:6rem;
+}
+#people[data-view="chess"] #expert-elena {
+  --panel-color:var(--accent);
+  grid-template-areas:"name photo" "content photo";
+  grid-template-columns:55fr 45fr;
+}
+#people[data-view="chess"] .founders__profile::before {
+  content:"";
+  display:block;
+  position:absolute;
+  inset:var(--overhang) 0 0;
+  background:var(--panel-color);
+  border-radius:1rem;
+  z-index:-1;
+}
+#people[data-view="chess"] .founders__profile::after { display:none; }
+#people[data-view="chess"] .founders__portrait {
+  position:relative;
+  grid-area:photo;
+  margin:0;
+  align-self:end;
+  height:clamp(26rem,44vw,42rem);
+}
+#people[data-view="chess"] .founders__portrait img {
+  position:static;
+  object-fit:contain;
+  object-position:center bottom;
+}
+#people[data-view="chess"] :is(.founders__copy-window,.founders__copy) { display:contents; }
+#people[data-view="chess"] .founders__heading {
+  grid-area:name;
+  color:var(--ink);
+  padding:0 var(--inset) 1.25rem;
+}
+#people[data-view="chess"] .experts__role { margin:.5rem 0 0; color:var(--accent); }
+#people[data-view="chess"] .founders__body {
+  grid-area:content;
+  display:block;
+  padding:var(--inset);
+  align-self:center;
+  width:100%;
+}
+.founders__trigger svg { display:none; }
+#people[data-view="chess"] .founders__trigger {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  padding-right:0;
+  color:inherit;
+  font:inherit;
+  cursor:pointer;
+}
+#people[data-view="chess"] .founders__trigger::before,
+#people[data-view="chess"] .founders__trigger::after { display:none; }
+#people[data-view="chess"] .founders__trigger svg { display:block; flex:none; }
+.founders__trigger[aria-expanded="true"] svg { transform:rotate(180deg); }
+@media(prefers-reduced-motion:no-preference) {
+  .founders__trigger svg { transition:transform .28s ease; }
+}
+@media(min-width:1051px) {
+  #people[data-view="chess"] .founders__panel > * { font-size:1.0625rem; }
+  #people[data-view="chess"] .founders__accordion h4 { font-size:1.4rem; }
+}
+@media(min-width:741px) {
+  #people[data-view="chess"] .founders__portrait {
+    align-self:stretch;
+    min-height:clamp(26rem,44vw,42rem);
+    height:auto;
+  }
+  #people[data-view="chess"] .founders__portrait img {
+    position:absolute;
+    inset:0;
+    object-fit:cover;
+    object-position:center top;
+    max-width:28rem;
+    margin-inline:auto;
+  }
+}
+@media(max-width:740px) {
+  #people[data-view="chess"] .founders__profile,
+  #people[data-view="chess"] #expert-elena {
+    --overhang:5rem;
+    grid-template-columns:1fr;
+    grid-template-areas:"photo" "name" "content";
+    grid-template-rows:auto auto auto;
+  }
+  #people[data-view="chess"] .founders__portrait {
+    height:clamp(17rem,74vw,23rem);
+    border-bottom:1px solid var(--detail-rule);
+  }
+  #people[data-view="chess"] .founders__heading { color:white; padding:1.5rem var(--inset) 0; }
+  #people[data-view="chess"] .experts__role { color:inherit; font-size:1.05rem; }
+  #people[data-view="chess"] .founders__body { padding-top:.75rem; }
+}

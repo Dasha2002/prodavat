@@ -1,11 +1,6 @@
-body[data-page="about"] {
-  --order-bg: var(--paper);
-}
-
 #order {
-  --card: #fefefe;
   --label: var(--accent);
-  background: var(--order-bg, var(--paper));
+  background: #eaeaec;
   padding-block: clamp(2.5rem, 4vw, 4rem);
   overflow: clip;
 }
@@ -27,7 +22,7 @@ body[data-page="about"] {
 #order .order-lead { margin: .85rem 0 1.65rem; max-width: 62ch; color: var(--muted); }
 
 .order-group {
-  --icon: clamp(3.2rem, 5.7vw, 5.5rem);
+  --icon: clamp(4.5rem, 8.4vw, 8rem);
   --type: clamp(1.05rem, 1.6vw, 1.6rem);
 }
 /* The third group sits on the right so the cycle runs clockwise. */
@@ -36,8 +31,6 @@ body[data-page="about"] {
 .order-group h3 {
   color: var(--label);
   margin: 0 0 .85rem;
-  padding-bottom: .7rem;
-  border-bottom: 1px solid currentColor;
   font: 500 clamp(1.2rem, 2vw, 2rem)/1.1 var(--display);
   letter-spacing: -.035em;
 }
@@ -50,17 +43,17 @@ body[data-page="about"] {
   list-style: none;
 }
 .order-card {
+  --cut: clamp(.7rem, 1.15vw, 1.2rem);
   position: relative;
   display: flex;
   align-items: center;
   flex-direction: column;
   gap: .4rem;
-  padding: .8rem .25rem;
+  padding: .9rem .25rem 1rem;
   min-width: 0;
-  background: var(--card);
-  border-radius: .42rem;
-  color: #1b1717;
-  box-shadow: 0 1px 2px #1b171714, 0 3px 6px #1b171708;
+  color: var(--ink);
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+  background: var(--paper);
   font: 500 min(var(--type), 1.35rem)/1.1 var(--display);
   letter-spacing: -.03em;
 }
@@ -68,8 +61,8 @@ body[data-page="about"] {
   content: "";
   flex: none;
   width: var(--icon);
-  aspect-ratio: 1;
-  background: url('./sales-tools.webp') var(--image) / 400% 300% no-repeat;
+  aspect-ratio: 6 / 5;
+  background: url('./tools.svg') var(--image) / 400% 300% no-repeat;
 }
 .order-card[data-tool="strategy"] { --image: 0 0; }
 .order-card[data-tool="plans"] { --image: 33.333% 0; }
@@ -86,7 +79,6 @@ body[data-page="about"] {
 
 #order[data-mode="chaos"] .order-card {
   transform: var(--scatter);
-  box-shadow: 0 .3rem .55rem #1b171712, 0 .9rem 1.35rem #1b171714;
 }
 #order[data-mode="chaos"] .order-group h3 { opacity: 0; }
 
@@ -100,26 +92,22 @@ body[data-page="about"] {
   }
 }
 @media (max-width: 1000px) {
-  .order-group { --type: 1.05rem; --icon: 2.85rem; }
+  .order-group { --type: clamp(.85rem, 1.85vw, 1.05rem); --icon: 4.25rem; }
   .order-group h3 { font-size: 1.12rem; }
 }
 @media (max-width: 700px) {
   #order > .container { column-gap: .5rem; }
   .order-group {
-    --icon: clamp(2rem, 8.5vw, 3rem);
+    --icon: clamp(2.6rem, 12vw, 4rem);
     --type: clamp(.9rem, 3.7vw, 1.1rem);
   }
   .order-group:nth-last-child(-n+2) { margin-top: 1rem; }
   .order-group ul { grid-template-columns: 1fr; gap: .35rem; }
-  .order-group h3 { padding-bottom: .38rem; margin-bottom: .5rem; }
-  .order-card { flex-direction: row; font-size: var(--type); padding: .55rem .4rem; gap: .25rem; }
+  .order-group h3 { margin-bottom: .5rem; }
+  .order-card { flex-direction: row; font-size: var(--type); padding: .65rem .4rem; gap: .25rem; }
 }
 @media (max-width: 380px) {
-  .order-group { --type: .81rem; --icon: 1.85rem; }
+  .order-group { --type: .81rem; --icon: 2.55rem; }
   .order-card { padding-inline: .16rem; }
   .order-group h3 { font-size: 1rem; }
-}
-@media (prefers-color-scheme: dark) {
-  body[data-page="about"] { --order-bg: var(--ink); }
-  #order { --ink: #f5f5f7; --muted: #d9d7d9; --label: var(--white); color: var(--ink); }
 }

@@ -39,12 +39,22 @@
 .inner-dark .inner-lead { color:#ece6ed; }
 .inner-photo-section { background-size:cover; background-position:center 19%; }
 .inner-photo-section::after { display:none; }
-.inner-photo-section--o-nas { background-image:linear-gradient(185deg, #1111116b, #111111cf), url(../img/team/outcomes-background.webp); }
+.inner-photo-section--o-nas {
+  background-image:linear-gradient(185deg, #11111180, #111111cf), url(../img/team/outcomes-background.webp);
+  background-position:center 13%;
+}
+.inner-photo-section--o-nas .inner-principles article { border-top: 0; }
+.inner-photo-section--o-nas .inner-principles article::before { display: none; }
+@media (max-width: 600px) {
+  .inner-photo-section--o-nas.section { padding-top: 1.5rem; background-position: center top; }
+  .inner-photo-section--o-nas .section-heading { margin-bottom: 5rem; }
+  .inner-photo-section--o-nas .inner-principles p { color: var(--paper); }
+}
 .inner-photo-section--praktika { background-image:linear-gradient(90deg,#111e,#111d),url('../img/team/audit-background.webp'); }
 .inner-photo-section--formaty-raboty { background-image:linear-gradient(90deg,#111e,#111c),url('../img/team/meeting.webp'); }
 .inner-photo-section--audit-prodazh { background-image:linear-gradient(201deg, #11111147, #111c),url('../img/team/collaboration.webp'); }
 .inner-photo-section--otdel-prodazh { background-image:linear-gradient(201deg, #11111147, #111c), url(../img/team/request-background.webp) }
-.inner-principles { display:grid; grid-template-columns:repeat(3,1fr); gap:2.5rem; }
+.inner-principles { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.5rem; }
 .inner-principles article { border-top:1px solid var(--line); padding-top:1.5rem; }
 .inner-principles article>span { color:#fff; font-size:0.875rem; font-variant-numeric:tabular-nums; }
 .inner-principles h3 { margin:1.75rem 0 1rem; font-size:1.875rem; }
