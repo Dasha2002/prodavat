@@ -16,28 +16,44 @@
     />
     <meta property="og:type" content="website" />
     <link rel="icon" href="../img/icons/favicon.svg" type="image/svg+xml" />
-    <link rel="stylesheet" href="../css/styles.css?v=cc20261214a4" />
+    <link rel="stylesheet" href="../css/styles.css?v=cc20261216f2" />
     <link rel="stylesheet" href="../css/interior.css?v=1806b961b352" />
     <script src="../js/design.js?v=1806b961b352"></script>
-  <link rel="stylesheet" href="../css/unified.css?v=cc20261214a4">
-  <link rel="stylesheet" href="../css/buttons.css?v=1806b961b352">
+  <link rel="stylesheet" href="../css/unified.css?v=cc20261216d1">
+  <link rel="stylesheet" href="../sections/hero/hero-depth.css?v=cc20261216f2">
+  <link rel="stylesheet" href="../css/buttons.css?v=cc20261216j1">
   <link rel="stylesheet" href="../css/home-hovers.css?v=cc20261216f1">
-  <link rel="stylesheet" href="formats.css">
+  <link rel="stylesheet" href="formats.css?v=cc20261216l2">
   </head>
-  <body data-header-overlay="light" class="interior-page" data-root="../" data-page="formats">
+  <body data-header-overlay="photo" class="interior-page" data-root="../" data-page="formats">
     <a class="skip-link" href="#main">Перейти к содержимому</a>
     <div data-include="../sections/header/header.html"></div>
     
     <main id="main">
-      <section class="page-hero page-hero--formats" data-hero-photos="slides">
-        <nav class="site-breadcrumbs" aria-label="Хлебные крошки">
-          <a href="../index.html">Главная</a><span aria-hidden="true">/</span
-          ><span aria-current="page">Форматы работы</span>
-        </nav>
-        <div class="container page-hero__grid"><div class="page-hero__copy"><p class="eyebrow">Форматы работы</p><h1><span>Аудит </span><span>и </span><span>развитие</span></h1><p class="page-hero__lead">Найти ограничения роста или собрать команду и систему продаж — подберём формат под задачи вашего производства</p><a class="button" href="../kontakty/#request">Обсудить задачу</a></div><figure class="page-hero__photo"><img src="../img/team/DSC_6588.jpg" width="1669" height="2500" alt="Анастасия и Елена — команда proДАВАТЬ" fetchpriority="high"></figure></div></section>
-
-      
-
+      <section class="hero-window hero-window--full" aria-labelledby="formats-title">
+        <figure class="hero-window__frame">
+          <picture>
+            <img src="../img/team/DSC_6403.jpg" width="1669" height="2500" alt="Анастасия и Елена — команда proДАВАТЬ" fetchpriority="high">
+          </picture>
+          <div class="hero-window__marquee" aria-hidden="true">
+            <div class="hero-window__marquee-track"></div>
+          </div>
+          <div class="hero-window__foreground" data-desktop-mask="../img/team/formats-hero-mask.svg" aria-hidden="true">
+            <picture>
+              <img src="../img/team/DSC_6403.jpg" width="1669" height="2500" alt="" decoding="async">
+            </picture>
+          </div>
+        </figure>
+        <div class="container hero-window__end">
+          <nav class="site-breadcrumbs" aria-label="Хлебные крошки">
+            <a href="../index.html">Главная</a><span aria-hidden="true">/</span>
+            <span aria-current="page">Форматы работы</span>
+          </nav>
+          <h1 class="hero-window__end-title" id="formats-title">Найдем ограничения роста</h1>
+          <p class="hero-window__lead">Разберём, где вы теряете клиентов, или поможем выстроить работу отдела продаж. Подберём формат под задачи вашего производства.</p>
+          <a class="button button-header" href="../kontakty/#request">Обсудить задачу</a>
+        </div>
+      </section>
 
       <div data-include="../sections/services/catalogue.html"></div>
       <div data-include="../sections/process/process.html"></div>
@@ -51,8 +67,18 @@
             </h2>
           </div>
           <div class="format-routes">
-            <article><h3>«Заявки есть, а до заказа доходят немногие»</h3><p>Если причина потерь пока неясна, начните с аудита. Проследим путь сделки и определим, где стоит вмешаться в первую очередь.</p><a href="audit-prodazh/">Выбрать аудит продаж</a></article>
-            <article><h3>«Знаем, что менять, но всё держится на собственнике»</h3><p>Если команде нужны новые роли и правила, подойдёт внедрение. Вместе с руководителем перенесём договорённости в ежедневную работу отдела.</p><a href="otdel-prodazh/">Выбрать внедрение</a></article>
+            <article>
+              <h3>«Заявки есть, а до заказа доходят немногие»</h3>
+              <p><strong>Аудит продаж</strong> поможет выяснить, на каком этапе вы теряете клиентов. Сопоставим данные CRM с реальными сделками и обсудим с менеджерами, что мешает довести их до заказа.</p>
+              <p><strong>Результат</strong> — список причин потерь с подтверждающими данными и план изменений в порядке приоритета. Выполнить его можно силами своей команды.</p>
+              <a class="button" href="audit-prodazh/">Выбрать аудит продаж</a>
+            </article>
+            <article>
+              <h3>«Знаем, что менять, но всё держится на собственнике»</h3>
+              <p><strong>Внедрение</strong> подойдёт, если пора передать часть решений команде. Распределим роли, настроим этапы сделок в CRM и вместе с руководителем проведём первые разборы продаж.</p>
+              <p><strong>Результат</strong> — менеджеры знают, кто отвечает за следующий шаг по каждой сделке. Руководитель видит отклонения от плана и решает, где нужна его помощь.</p>
+              <a class="button" href="otdel-prodazh/">Выбрать внедрение</a>
+            </article>
           </div>
         </div>
       </section>
@@ -60,15 +86,12 @@
         class="inner-choice section"
       >
         <div class="container inner-story">
-          <aside class="inner-aside">
+          <header class="inner-choice__heading">
             <p class="eyebrow">Без лишнего шага</p>
+            <h2>Не каждому бизнесу<br /> нужен одинаковый маршрут</h2>
+          </header>
             <div class="inner-choice__collage"><figure class="inner-choice__main-photo"><img src="../img/team/DSC_6687.jpg" width="960" height="1440" alt="Команда proДАВАТЬ у большого окна" loading="lazy"></figure><figure class="inner-choice__detail-photo"><img src="../img/team/modal-background.webp" width="650" height="850" alt="Портрет эксперта proДАВАТЬ" loading="lazy"></figure></div>
-          </aside>
           <div data-sticky-copy>
-            <h2>
-              Не каждому бизнесу<br />
-              нужен одинаковый маршрут
-            </h2>
             <p class="inner-lead">
               Можно заказать только аудит. Если причины проблем уже известны, сразу обсудим внедрение.
             </p>
@@ -84,7 +107,8 @@
     <div data-include="../sections/footer/footer.html"></div>
     <script src="../js/app.js?v=1806b961b352"></script><script src="../js/decor-parallax.js?v=1806b961b352"></script>
     <script src="../js/interior.js?v=1806b961b352"></script>
-    <script src="../js/scroll-reveal.js?v=1806b961b352"></script><script src="../js/unified-motion.js?v=1806b961b352"></script><script src="../js/include-sections.js?v=1806b961b352"></script>
+    <script src="../js/window-hero.js?v=cc20261216f2"></script>
+    <script src="../js/scroll-reveal.js?v=1806b961b352"></script><script src="../js/unified-motion.js?v=cc20261216c2"></script><script src="../js/include-sections.js?v=1806b961b352"></script>
   <script src="../js/button-variants.js?v=1806b961b352"></script>
   </body>
 </html>

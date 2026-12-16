@@ -113,18 +113,28 @@
   }
 }
 @media(max-width:740px) {
+  .founders[data-view="chess"] .partners__header { padding-top:2rem; }
   #people[data-view="chess"] .founders__profile,
   #people[data-view="chess"] #expert-elena {
-    --overhang:5rem;
-    grid-template-columns:1fr;
-    grid-template-areas:"photo" "name" "content";
-    grid-template-rows:auto auto auto;
+    --overhang:clamp(3rem,12vw,5rem);
+    grid-template-columns:minmax(0,55fr) minmax(0,45fr);
+    grid-template-areas:"name photo" "content content";
+    grid-template-rows:auto auto;
   }
   #people[data-view="chess"] .founders__portrait {
-    height:clamp(17rem,74vw,23rem);
-    border-bottom:1px solid var(--detail-rule);
+    height:clamp(13rem,57vw,19rem);
   }
-  #people[data-view="chess"] .founders__heading { color:white; padding:1.5rem var(--inset) 0; }
-  #people[data-view="chess"] .experts__role { color:inherit; font-size:1.05rem; }
-  #people[data-view="chess"] .founders__body { padding-top:.75rem; }
+  #people[data-view="chess"] .founders__portrait img {
+    object-fit:cover;
+    object-position:center top;
+    scale:1;
+  }
+  #people[data-view="chess"] .founders__name {
+    font-size:clamp(1.55rem,7.3cqw,3rem);
+  }
+  #people[data-view="chess"] .founders__heading { color:white; padding:calc(var(--overhang) + 1rem) 0 1.25rem var(--inset); }
+  #people[data-view="chess"] :is(.experts__bio, .experts__role),
+  #people[data-view="band"] .experts__role { color:#d9d5d6; }
+  #people[data-view="chess"] .experts__role { font-size:clamp(.95rem,3.8cqw,1.15rem); }
+  #people[data-view="chess"] .founders__body { border-top:1px solid var(--detail-rule); padding-top:.35rem; }
 }

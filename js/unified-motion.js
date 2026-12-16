@@ -36,7 +36,8 @@ document.addEventListener('sections:loaded', () => {
   // Keep accordions, testimonials and forms in the normal flow.
   const main = document.querySelector('main');
   const candidates = [...main.children].filter(el=>el.matches('section.section:not(.experts):not(.request):not(.inner-scenario):not(.inner-engagement):not(#compare)'));
-  const pair = candidates.find((el,i)=>candidates[i+1] && el.nextElementSibling===candidates[i+1]);
+  const pair = candidates.find((el,i)=>candidates[i+1] && el.nextElementSibling===candidates[i+1] &&
+   ![el,candidates[i+1]].some(panel=>panel.matches('[data-page="formats"] #process')));
   if (pair) makeDeck([pair,pair.nextElementSibling]);
  }
  let frame = 0;
@@ -100,14 +101,14 @@ document.addEventListener('sections:loaded', () => {
 
 // A small shared motion vocabulary: slide entrances, staged forms and the team conclusion.
 document.addEventListener('sections:loaded',()=>{
- const section=document.querySelector('#compare');
- const content=section?.querySelector(':scope > .container');
+ const content=document.querySelector('#compare > .container');
  if(!content)return;
+ const rows=content.querySelectorAll('.inner-comparison tr');
+ if(!rows.length)return;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const track=document.createElement('div');track.className='comparison-scroll';
  const stage=document.createElement('div');stage.className='comparison-scroll__stage';
  content.before(track);track.append(stage);stage.append(content);
- const rows=[...content.querySelectorAll('tr')];
  let frame=0;
  const smooth=value=>{const x=Math.max(0,Math.min(1,value));return x*x*(3-2*x);};
  const update=()=>{
@@ -126,7 +127,7 @@ document.addEventListener('sections:loaded',()=>{
   const header=document.querySelector('.header')?.offsetHeight||82;
   track.style.setProperty('--comparison-height',`${stage.offsetHeight}px`);
   track.style.setProperty('--comparison-top',`${Math.min(header,innerHeight-stage.offsetHeight-20)}px`);
-  content.querySelectorAll('tr').forEach(row=>[0,1,2].forEach(index=>{
+  rows.forEach(row=>[0,1,2].forEach(index=>{
    const cell=row.children[index];if(!cell)return;
    // Each cell starts outside the viewport, rather than at its column gutter.
    const left=cell.offsetLeft+(cell.offsetParent?.getBoundingClientRect().left||0);
@@ -190,10 +191,7 @@ document.addEventListener('sections:loaded',()=>{
  const alternatives={
   home:['Два эксперта — одна команда','Вместе работаем над вашими продажами'],
   practice:['Разбираем задачи отдела продаж','От разбора ситуации к изменениям'],
-  reviews:['Опыт сотрудничества с proДАВАТЬ','Что ценят в совместной работе'],
-  knowledge:['Продажи: вопросы и решения','Практика управления отделом'],
-  contacts:['Обсудим вашу задачу','Начнём со знакомства'],
-  formats:location.pathname.includes('audit-prodazh')?['Найдём причины потерь в продажах','Определим приоритеты для роста']:location.pathname.includes('otdel-prodazh')?['Соберём команду и процессы','Поможем внедрить изменения']:['Найдём ограничения роста','Выстроим работу отдела продаж']
+  knowledge:['Продажи: вопросы и решения','Практика управления отделом']
  };
  document.querySelectorAll('.page-hero').forEach(hero=>{
   if(hero.dataset.heroMotionReady)return;
@@ -201,6 +199,13 @@ document.addEventListener('sections:loaded',()=>{
   const heading=hero.querySelector('h1'),photo=hero.querySelector('.page-hero__photo');
   if(!heading||!photo)return;
   const useSlides=hero.dataset.heroPhotos==='slides';
+  const captions=alternatives[document.body.dataset.page] || [];
+  const sizePhoto=()=>photo.style.setProperty('--hero-viewport',`${document.documentElement.clientWidth}px`);
+  if(!useSlides && !captions.length){
+   sizePhoto();
+   addEventListener('resize',sizePhoto);
+   return;
+  }
   const images=[photo.querySelector('img')].filter(Boolean);
   if(useSlides){
    photo.classList.add('format-slideshow');
@@ -215,14 +220,14 @@ document.addEventListener('sections:loaded',()=>{
   }
   const original=heading.innerHTML;
   const semantic=document.createElement('span');semantic.className='hero-title__accessible';semantic.innerHTML=original;
-  const titles=[original,...(alternatives[document.body.dataset.page]||[])].map((text,i)=>{
+  const titles=[original,...captions].map((text,i)=>{
    const span=document.createElement('span');span.className='hero-title__frame';span.setAttribute('aria-hidden','true');
    if(i===0)span.innerHTML=text;else span.textContent=text;
    return span;
   });
   heading.replaceChildren(semantic,...titles);heading.classList.add('hero-title-rotation');titles[0].classList.add('is-current');
   const measure=()=>{
-   photo.style.setProperty('--hero-viewport',`${document.documentElement.clientWidth}px`);
+   sizePhoto();
    let height=0;titles.forEach(el=>{el.style.position='relative';height=Math.max(height,el.offsetHeight);el.style.removeProperty('position');});
    heading.style.height=`${height}px`;
   };

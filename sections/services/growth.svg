@@ -15,7 +15,8 @@
   <use href="#block" x="112" y="161"/>
   <use href="#block" x="112" y="131"/>
   <use href="#block" x="50" y="191"/>
+  <path d="M46 98 186 30m-27-4 27 4-13 22" stroke="#f5f5f7" stroke-width="5" stroke-linecap="round"/>
   <path d="M46 98 186 30m-27-4 27 4-13 22" stroke="#8d1223" stroke-width="2.5"/>
-  <path d="M112 92l35-17 35 17v30l-35 17-35-17Z" fill="#8d1223" stroke="#8d1223"/>
+  <path d="M112 92l35-17 35 17v30l-35 17-35-17Z" fill="#8d1223" stroke="#f5f5f7"/>
   <path d="M112 92l35 17 35-17m-35 17v30" stroke="white"/>
 </svg>

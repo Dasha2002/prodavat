@@ -12,6 +12,7 @@ for(const file of files.filter(p=>['.html','.css'].includes(extname(p)))){
 for(const [file,expected] of [
  ['index.html',['header','tasks','order','services','cases','faq','request','footer']],
  ['o-nas/index.html',['header','hero','outcomes','cases','reviews','faq','request','footer']],
+ ['kontakty/index.html',['header','contact-details','faq','request','footer']],
  ['formaty-raboty/index.html',['header','services','process','request','footer']]
 ]){
  const html=(await readFile(file,'utf8')).replace(/<!--[\s\S]*?-->/g,'');

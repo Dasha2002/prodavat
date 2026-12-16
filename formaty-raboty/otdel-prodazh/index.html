@@ -22,82 +22,57 @@
     <link rel="stylesheet" href="../../css/styles.css?v=cc20261214a4" />
     <link rel="stylesheet" href="../../css/interior.css?v=1806b961b352" />
     <script src="../../js/design.js?v=1806b961b352"></script>
-  <link rel="stylesheet" href="../../css/unified.css?v=cc20261214a4">
+  <link rel="stylesheet" href="../../css/unified.css?v=cc20261216i1">
   <link rel="stylesheet" href="../../css/buttons.css?v=1806b961b352">
+  <link rel="stylesheet" href="../service-hero.css?v=cc20261216m5">
   </head>
-  <body data-header-overlay="light" class="interior-page" data-root="../../" data-page="formats">
+  <body data-header-overlay="light" class="interior-page service-page" data-root="../../" data-page="formats">
     <a class="skip-link" href="#main">Перейти к содержимому</a>
     <div data-include="../../sections/header/header.html"></div>
-    
+
     <main id="main">
-      <section class="page-hero page-hero--formats" data-hero-photos="slides">
-        <nav class="site-breadcrumbs" aria-label="Хлебные крошки">
-          <a href="../../index.html">Главная</a><span aria-hidden="true">/</span
-          ><a href="../">Форматы работы</a><span aria-hidden="true">/</span
-          ><span aria-current="page">Построение и развитие отдела продаж</span>
-        </nav>
-        <div class="container page-hero__grid"><div class="page-hero__copy"><p class="eyebrow">Развитие отдела продаж</p><h1>
-              От отдельных действий<br />
-              к <em>системе продаж</em>
-            </h1><p class="page-hero__lead">
-              Собираем команду и работающую систему продаж: роли, подбор, обучение, CRM и регулярное управление. Помогаем собственнику передавать операционные задачи.
-            </p><a class="button" href="../../kontakty/#request">Обсудить задачу</a></div><figure class="page-hero__photo"><img src="../../img/team/DSC_6588.jpg" width="1669" height="2500" alt="Анастасия и Елена — команда proДАВАТЬ" fetchpriority="high"></figure></div></section>
-      
+      <section class="page-hero page-hero--formats" aria-labelledby="service-title">
+        <div class="container page-hero__grid">
+          <div class="page-hero__copy">
+            <nav class="site-breadcrumbs" aria-label="Хлебные крошки">
+              <a href="../../index.html">Главная</a><span aria-hidden="true">/</span
+              ><a href="../">Форматы работы</a><span aria-hidden="true">/</span
+              ><span aria-current="page">Построение и развитие отдела продаж</span>
+            </nav>
+            <h1 id="service-title">Построение и развитие <em>отдела продаж</em></h1>
+            <p class="page-hero__lead">Поможем нанять и обучить менеджеров, распределить задачи и настроить CRM. Вместе с руководителем внедрим регулярные разборы сделок.</p>
+            <a class="button" href="../../kontakty/?service=development#request">Обсудить задачу</a>
+          </div>
+          <figure class="service-diagram"><img src="../../sections/services/growth.svg" width="360" height="264" alt="" fetchpriority="high"></figure>
+        </div>
+      </section>
 
 
-      <section class="section">
-        <div class="container inner-story">
-          <aside class="inner-aside">
-            <p class="eyebrow">Когда подходит</p>
-            <figure class="inner-aside__photo">
-              <img
-                src="../../img/team/experts.webp"
-                width="650"
-                height="850"
-                alt="Команда proДАВАТЬ"
-                loading="lazy"
-              />
-            </figure>
-          </aside>
-          <div data-sticky-copy>
-            <h2>
+
+      <section class="tasks section service-fit"><div class="container"><div class="section-heading"><p class="eyebrow">Когда подходит</p><h2>
               Когда пора менять<br />
               саму организацию работы
-            </h2>
-            <div class="inner-lines">
-              <article>
+            </h2></div><div class="tasks__rows"><article>
                 <span>01</span>
-                <div>
-                  <h3>Отдел растёт без общих правил</h3>
+                <h3>Отдел растёт без общих правил</h3>
                   <p>
                     Нужно договориться о ролях, ответственности и
                     взаимодействии.
                   </p>
-                </div>
-              </article>
-              <article>
+              </article><article>
                 <span>02</span>
-                <div>
-                  <h3>Всё держится на собственнике</h3>
+                <h3>Всё держится на собственнике</h3>
                   <p>
                     Важные решения и контроль нужно переводить в регулярное
                     управление.
                   </p>
-                </div>
-              </article>
-              <article>
+              </article><article>
                 <span>03</span>
-                <div>
-                  <h3>Инструменты работают отдельно</h3>
+                <h3>Инструменты работают отдельно</h3>
                   <p>
                     Нужно связать CRM, показатели, мотивацию и действия команды.
                   </p>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
+              </article></div></div></section>
       <section
         class="inner-dark inner-photo-section inner-photo-section--otdel-prodazh section"
       >
@@ -113,18 +88,13 @@
             Двигаемся по этапам: обсуждаем решения, проверяем их с командой и
             корректируем по результатам работы.
           </p>
-          <ol class="inner-roadmap" data-interactive-roadmap>
+          <ol class="inner-roadmap">
             <li>
               <span class="inner-roadmap__number">01</span>
               <h3>
-                <button
-                  type="button"
-                  data-roadmap-trigger
-                  aria-expanded="true"
-                  aria-controls="roadmap-description-1"
-                >
+
                   Согласуем цель
-                </button>
+
               </h3>
               <p id="roadmap-description-1">
                 Определяем результат, участников и границы проекта.
@@ -133,14 +103,9 @@
             <li>
               <span class="inner-roadmap__number">02</span>
               <h3>
-                <button
-                  type="button"
-                  data-roadmap-trigger
-                  aria-expanded="false"
-                  aria-controls="roadmap-description-2"
-                >
+
                   Проектируем
-                </button>
+
               </h3>
               <p id="roadmap-description-2">
                 Описываем роли, процессы и необходимые инструменты.
@@ -149,14 +114,9 @@
             <li>
               <span class="inner-roadmap__number">03</span>
               <h3>
-                <button
-                  type="button"
-                  data-roadmap-trigger
-                  aria-expanded="false"
-                  aria-controls="roadmap-description-3"
-                >
+
                   Настраиваем
-                </button>
+
               </h3>
               <p id="roadmap-description-3">
                 Связываем правила работы, CRM и управленческие показатели.
@@ -165,14 +125,9 @@
             <li>
               <span class="inner-roadmap__number">04</span>
               <h3>
-                <button
-                  type="button"
-                  data-roadmap-trigger
-                  aria-expanded="false"
-                  aria-controls="roadmap-description-4"
-                >
+
                   Внедряем
-                </button>
+
               </h3>
               <p id="roadmap-description-4">
                 Разбираем изменения с командой и проверяем их в работе.
@@ -181,14 +136,9 @@
             <li>
               <span class="inner-roadmap__number">05</span>
               <h3>
-                <button
-                  type="button"
-                  data-roadmap-trigger
-                  aria-expanded="false"
-                  aria-controls="roadmap-description-5"
-                >
+
                   Закрепляем
-                </button>
+
               </h3>
               <p id="roadmap-description-5">
                 Оцениваем практику, корректируем решения и передаём рабочие
@@ -199,36 +149,31 @@
           <p class="inner-roadmap__note">
             Сроки и состав этапов согласуем до начала проекта.
           </p>
+<a class="button service-route-cta" href="../../kontakty/?service=development#request">Обсудить проект</a>
         </div>
       </section>
-      <section class="section inner-deliverables-section"><figure class="inner-deliverables__visual">
-              <img
-                src="../../img/team/DSC_6745.jpg"
-                width="650"
-                height="850"
-                alt="Рабочий портрет команды proДАВАТЬ"
-                loading="lazy"
-              />
-            </figure><div class="container inner-deliverables"><div class="inner-deliverables__copy" data-sticky-copy>
-            <div class="section-heading">
+      <section class="section inner-deliverables-section"><div class="container inner-deliverables"><div class="service-deliverables__intro"><div class="section-heading">
               <p class="eyebrow">На выходе</p>
               <h2>
                 Что останется<br />
                 у вашей команды
               </h2>
-            </div>
+            </div><div class="service-deliverables__collage inner-choice__collage"><figure class="inner-choice__main-photo"><img src="../../img/team/DSC_6687.jpg" width="960" height="1440" alt="" loading="lazy"></figure><figure class="inner-choice__detail-photo"><img src="../../img/team/modal-background.webp" width="650" height="850" alt="" loading="lazy"></figure></div></div><div class="inner-deliverables__copy">
+
             <p class="inner-lead">
-              Система, которую команда понимает и может поддерживать в
-              ежедневной работе.
+              У команды останутся согласованные правила работы, инструменты
+              для ведения сделок и понятный порядок управления отделом.
             </p>
-            
+
           <div class="inner-lines">
             <article>
               <span>01</span>
               <div>
                 <h3>Команда и ответственность</h3>
                 <p>
-                  Команда понимает, кто за что отвечает и как передаются задачи.
+                  У сотрудников есть понятные зоны ответственности. Они знают,
+                  кому передать задачу, к кому обратиться при возникновении
+                  проблемы и кто принимает решение по спорному вопросу.
                 </p>
               </div>
             </article>
@@ -237,7 +182,9 @@
               <div>
                 <h3>Рабочие процессы и инструменты</h3>
                 <p>
-                  Правила, CRM и отчётность связаны с повседневными действиями.
+                  Правила работы, этапы в CRM и отчётность опираются на общий
+                  процесс. Менеджеры понимают, что фиксировать по сделке,
+                  а руководитель видит её состояние и следующий шаг.
                 </p>
               </div>
             </article>
@@ -246,8 +193,9 @@
               <div>
                 <h3>Регулярное управление</h3>
                 <p>
-                  Руководитель видит показатели, обсуждает отклонения и
-                  принимает решения.
+                  У руководителя есть показатели и порядок их регулярного
+                  разбора. На встречах можно сверять результаты с планом,
+                  обсуждать причины отклонений и договариваться о действиях.
                 </p>
               </div>
             </article>
@@ -256,8 +204,9 @@
               <div>
                 <h3>Развитие команды</h3>
                 <p>
-                  Согласованные документы и инструменты для дальнейшей
-                  самостоятельной работы.
+                  Команда сможет использовать согласованные документы и
+                  инструменты, чтобы вводить новых сотрудников в работу,
+                  разбирать сложные ситуации и обновлять правила по мере роста.
                 </p>
               </div>
             </article>
@@ -315,20 +264,7 @@
             >Подробнее об аудите</a
           >
         </div>
-        <div class="audit-ticker" aria-hidden="true"><div class="audit-ticker__track">
-          <div class="audit-ticker__group">
-            <img class="audit-ticker__logo" src="../../img/brand/logo.svg" width="340" height="56" alt=""><span class="audit-ticker__dot"></span>
-            <img class="audit-ticker__logo" src="../../img/brand/logo.svg" width="340" height="56" alt=""><span class="audit-ticker__dot"></span>
-            <img class="audit-ticker__logo" src="../../img/brand/logo.svg" width="340" height="56" alt=""><span class="audit-ticker__dot"></span>
-            <img class="audit-ticker__logo" src="../../img/brand/logo.svg" width="340" height="56" alt=""><span class="audit-ticker__dot"></span>
-          </div>
-          <div class="audit-ticker__group">
-            <img class="audit-ticker__logo" src="../../img/brand/logo.svg" width="340" height="56" alt=""><span class="audit-ticker__dot"></span>
-            <img class="audit-ticker__logo" src="../../img/brand/logo.svg" width="340" height="56" alt=""><span class="audit-ticker__dot"></span>
-            <img class="audit-ticker__logo" src="../../img/brand/logo.svg" width="340" height="56" alt=""><span class="audit-ticker__dot"></span>
-            <img class="audit-ticker__logo" src="../../img/brand/logo.svg" width="340" height="56" alt=""><span class="audit-ticker__dot"></span>
-          </div>
-        </div></div>
+
       </section>
       <div data-include="../../sections/request/request.html"></div>
     </main>

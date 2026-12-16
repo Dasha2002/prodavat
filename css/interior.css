@@ -31,6 +31,7 @@
 .inner-inset-photo { margin-top:2.25rem; max-width:26.25rem; }
 .inner-inset-photo img { width:100%; height:19.375rem; object-fit:cover; object-position:center 25%; }
 .inner-story h2 { margin-bottom:2rem; }
+.inner-story .inner-lead + .inner-lead { margin-top:1.5rem; }
 .inner-story>div>p:not(.inner-lead),.inner-duet p:not(.inner-lead),.inner-engagement p,.inner-next p { font-size:1.0625rem; line-height:1.85; color:var(--muted); margin-top:1.5rem; }
 .inner-story .button { margin-top:2rem; }
 .inner-dark { position:relative; isolation:isolate; background:#171719; color:#fff; --line:#ffffff30; --muted:#cbc5cd; }
@@ -40,13 +41,33 @@
 .inner-photo-section { background-size:cover; background-position:center 19%; }
 .inner-photo-section::after { display:none; }
 .inner-photo-section--o-nas {
-  background-image:linear-gradient(185deg, #11111180, #111111cf), url(../img/team/outcomes-background.webp);
-  background-position:center 13%;
+  background-image:linear-gradient(185deg, #11111180, #111111cf), url(../img/team/bg_added.png);
+  background-size:cover, 172% auto;
+  background-position:center 10%;
+  background-repeat:no-repeat;
+}
+.inner-photo-section--o-nas .section-photo-motion { transform:scale(calc(1 + (var(--photo-scale,1) - 1) * .4)); }
+@media (max-width:1100px) {
+  .inner-photo-section--o-nas { background-position:center top; }
 }
 .inner-photo-section--o-nas .inner-principles article { border-top: 0; }
+.inner-photo-section--o-nas .button[data-button-variant] {
+  margin-top:2rem;
+  --button-bg:var(--accent);
+  --button-ink:white;
+  --button-hover:#650d1b;
+}
+body[data-page="about"] .cases-carousel__stage { padding-top:clamp(3.5rem,6vw,6rem); }
+@media(max-width:900px) {
+  body[data-page="about"] .work-path__intro { position:static; }
+}
 .inner-photo-section--o-nas .inner-principles article::before { display: none; }
 @media (max-width: 600px) {
-  .inner-photo-section--o-nas.section { padding-top: 1.5rem; background-position: center top; }
+  .inner-photo-section--o-nas.section {
+    padding-top:1.5rem;
+    background-image:linear-gradient(185deg, #11111180, #111111cf), url(../img/team/outcomes-background.webp);
+    background-size:cover;
+  }
   .inner-photo-section--o-nas .section-heading { margin-bottom: 5rem; }
   .inner-photo-section--o-nas .inner-principles p { color: var(--paper); }
 }
@@ -188,7 +209,7 @@
 .interior-page[data-page=reviews] .reviews__heading h2 { font-size:2.25rem; }
 .interior-page[data-page=formats] .services { padding-top:4.5rem; }
 @media(min-width:1101px) and (max-width:1280px) {
-  .header__desktop-nav { gap:1.25rem; font-size:0.875rem; }
+  .header__desktop-nav { gap:1.25rem; }
   .header__inner { gap:1.5rem; }
 }
 @media(max-width:1100px) {

@@ -29,8 +29,16 @@ window.initWindowHero = (hero = document.querySelector('.hero-window')) => {
   if (!foreground) return;
   const token = ++maskGeneration;
   hero.classList.remove('is-layered');
+  // Some layouts put the ribbon above the photo and omit the masked layer.
+  if (getComputedStyle(foreground).display === 'none') {
+   hero.classList.add('is-layered');
+   return;
+  }
   const mask = new Image();
-  mask.src = `${root}img/team/hero-window-${mobile.matches ? 'mobile' : 'desktop'}-mask.png`;
+  const customMask = mobile.matches ? foreground.dataset.mobileMask : foreground.dataset.desktopMask;
+  mask.src = customMask || `${root}img/team/hero-window-${mobile.matches ? 'mobile' : 'desktop'}-mask.png`;
+  if (customMask) foreground.style.maskImage = `url("${mask.src}")`;
+  else foreground.style.removeProperty('mask-image');
   try { await mask.decode(); } catch { return; }
   if (cancelled || token !== maskGeneration) return;
   alignForeground();

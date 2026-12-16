@@ -19,9 +19,9 @@
 .home-case__visual img { width:100%; height:100%; object-fit:cover; }
 .home-case__direction { position:absolute; top:0.75rem; right:0.75rem; background:var(--accent); color:white; padding:0.25rem 0.625rem; font-size:var(--case-caption-size); }
 .home-case__body { display:flex; flex-direction:column; flex:1; padding:1.25rem 1.5rem; }
-.home-case h3 { margin:0; font:500 var(--case-title-size)/1.22 var(--display); letter-spacing:-.03em; text-wrap:balance; }
+.home-case h3 { margin:0; font:500 var(--case-title-size)/1.22 var(--body); letter-spacing:-.03em; text-wrap:balance; }
 .home-case__result { display:flex; align-items:center; gap:1rem; margin-top:auto; padding-top:1.5rem; }
-.home-case__result strong { font:500 var(--case-result-size)/1.1 var(--display); letter-spacing:-.04em; color:var(--accent); white-space:nowrap; }
+.home-case__result strong { font:500 var(--case-result-size)/1.1 var(--body); letter-spacing:-.04em; color:var(--accent); white-space:nowrap; }
 .home-case__result>span { font-size:var(--case-caption-size); color:var(--muted); line-height:1.4; text-wrap:pretty; }
 .home-case h3>span { padding-bottom:0.1875rem; background:linear-gradient(var(--accent),var(--accent)) left bottom / 0 1px no-repeat; transition:background-size .35s cubic-bezier(.22,1,.36,1); box-decoration-break:clone; -webkit-box-decoration-break:clone; }
 .home-case__link:is(:hover,:focus-visible) h3>span { background-size:100% 1px; }
@@ -42,7 +42,7 @@
   transform:scaleY(0);
   transition:transform .45s cubic-bezier(.22,1,.36,1);
 }
-.cases-carousel__all strong { font:500 3rem/1.04 var(--display); letter-spacing:-.045em; }
+.cases-carousel__all strong { font:500 3rem/1.04 var(--body); letter-spacing:-.045em; }
 .cases-carousel__all-circle { flex-shrink:0; display:grid; place-items:center; width:3.375rem; height:3.375rem; border-radius:50%; background:#fff; color:var(--accent); transition:color .45s cubic-bezier(.22,1,.36,1); }
 .cases-carousel__all-circle svg { display:block; width:2rem; height:2rem; }
 @media(hover:hover) {

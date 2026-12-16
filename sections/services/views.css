@@ -53,24 +53,22 @@
   font: 500 .825rem/1.3 var(--body);
   letter-spacing: .1em;
   text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: .95rem;
 }
-.format__label { grid-area: label; color: var(--accent); margin-bottom: .95rem; }
 .format h3 {
-  grid-area: title;
   font: 500 clamp(2rem, 3vw, 3.2rem)/1.03 var(--display);
   letter-spacing: -.045em;
   margin: 0;
   text-wrap: balance;
 }
-.format > p {
-  grid-area: intro;
+.format__summary p {
   margin: 1rem 0 0;
   font-size: 1rem;
   line-height: 1.6;
   text-wrap: pretty;
   max-width: 44ch;
 }
-.format__details { grid-area: details; }
 .format ul { margin: 0; padding: 0; list-style: none; }
 .format li {
   font-size: .95rem;
@@ -83,19 +81,52 @@
   width: 100%;
   margin-top: 1.25rem;
 }
-.format__art { display: none; grid-area: art; }
+.format__art { display: none; }
 
 /* Exploded drawings */
 [data-format-view="drawing"] .format {
-  grid-template-columns: 1.1fr .95fr 1fr;
-  grid-template-areas: "label art details" "title art details" "intro art details";
-  grid-template-rows: 1fr auto 1fr;
-  column-gap: var(--space);
-  padding-block: clamp(1.4rem, 2vw, 2.25rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+  align-items: center;
+  gap: var(--space);
+  --panel-color: var(--graphite);
+  --fill: var(--accent);
 }
-[data-format-view="drawing"] .format + .format { border-top: 1px solid var(--line); }
-[data-format-view="drawing"] .format__label { align-self: end; }
-[data-format-view="drawing"] .format__details { align-self: center; }
+[data-format-view="drawing"] .format + .format {
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  margin-top: clamp(2.5rem, 5vw, 5rem);
+  --panel-color: var(--accent);
+  --fill: var(--ink);
+}
+[data-format-view="drawing"] .format h3 { max-width: 17ch; }
+[data-format-view="drawing"] .format__panel {
+  --panel-inset: var(--space);
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: clamp(1rem, 2vw, 2rem);
+  align-items: center;
+  padding: var(--panel-inset);
+  border-radius: 1rem;
+  background: var(--panel-color);
+  color: white;
+  --line: #ffffff50;
+}
+[data-format-view="drawing"] .format + .format .format__panel {
+  grid-area: 1 / 1;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+}
+@media (width > 760px) {
+  [data-format-view="drawing"] .format:first-child .format__details { text-align: right; }
+}
+[data-format-view="drawing"] .format + .format .format__details { grid-area: 1 / 1; }
+[data-format-view="drawing"] .format__link[data-button-variant] {
+  --button-bg: var(--paper);
+  --button-ink: var(--accent);
+  --button-hover: var(--fill);
+  --button-fill: initial;
+  padding-inline: 1rem;
+  outline-color: white;
+}
 [data-format-view="drawing"] .format__art {
   display: block;
   align-self: center;
@@ -118,19 +149,21 @@
   background: url('../../img/team/collaboration.webp') center 32% / cover;
 }
 [data-format-view="spread"] .format {
-  grid-template-areas: "label" "title" "intro" "details";
-  grid-template-rows: auto auto 1fr auto;
+  grid-template-rows: 1fr auto;
   padding-top: 1rem;
+}
+[data-format-view="spread"] .format__link[data-button-variant] {
+  --button-bg: var(--accent);
+  --button-ink: white;
+  --button-hover: var(--ink);
+  --button-fill: initial;
+  outline-color: var(--accent);
 }
 [data-format-view="spread"] .format__details { margin-top: 2rem; }
 
 @media (max-width: 1050px) {
-  [data-format-view="drawing"] .format {
-    grid-template-columns: 1.25fr 1fr;
-    grid-template-areas: "label art" "title art" "intro art" "details art";
-    grid-template-rows: auto;
-  }
-  [data-format-view="drawing"] .format__details { margin-top: 1rem; }
+  [data-format-view="drawing"] .format__panel { --panel-inset: 1.5rem; gap: .75rem; }
+  [data-format-view="drawing"] .format__link[data-button-variant] { font-size: .875rem; padding-inline: .5rem; }
   [data-format-view="spread"] .formats__layout {
     grid-template-columns: 1fr 1fr;
   }
@@ -149,19 +182,43 @@
   }
 }
 @media (max-width: 760px) {
+  .formats__header { margin-bottom:calc(var(--space) + .75rem); }
   .formats__views { gap: 1.5rem; }
   .formats__header h2 { font-size: clamp(1.85rem, 7vw, 2.5rem); }
   .formats__header h2 br { display: none; }
-  [data-format-view="drawing"] .format {
-    grid-template-columns: 1fr;
-    grid-template-areas: "label" "art" "title" "intro" "details";
+  [data-format-view="drawing"] :is(.format, .format + .format) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    position: relative;
+    background: var(--panel-color);
+    color: white;
+    border-radius: 1rem;
+    padding: 0 .25rem .25rem;
+    margin-top: 2.5rem;
   }
-  [data-format-view="drawing"] .format__art { width: min(76%, 18rem); justify-self: center; margin-bottom: 1rem; }
+  [data-format-view="drawing"] .format + .format { margin-top: 4rem; }
+  [data-format-view="drawing"] .format__summary { padding: 1.5rem 1.25rem; }
+  [data-format-view="drawing"] .format__label { position: absolute; bottom: 100%; left: 0; margin-bottom: .5rem; }
+  [data-format-view="drawing"] .format__panel {
+    background: transparent;
+    padding-top: 0;
+    border-radius: 0;
+  }
+  [data-format-view="drawing"] .format + .format .format__panel { grid-area: auto; }
+  .format__summary p { max-width: none; }
   [data-format-view="spread"] .formats__layout { grid-template-columns: 1fr; }
   [data-format-view="spread"] .format + .format { border-top: 1px solid var(--line); }
   [data-format-view="spread"] .formats__layout::before { aspect-ratio: 1.6; }
   [data-format-view="spread"] .format__details { margin-top: .75rem; }
   .format li { font-size: .9rem; }
+}
+@media (max-width: 560px) {
+  [data-format-view="drawing"] :is(.format, .format + .format) .format__panel {
+    grid-template-columns: minmax(0, 1fr);
+    --panel-inset: 1.25rem;
+  }
+  [data-format-view="drawing"] .format + .format .format__details { grid-area: auto; }
+  [data-format-view="drawing"] .format__art { width: min(80%, 16rem); justify-self: center; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .format {

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 560">
+  <defs>
+    <linearGradient id="edge">
+      <stop stop-color="#c4c5cc"/><stop offset=".04" stop-color="#eeeef2"/>
+      <stop offset=".47" stop-color="#d3d4d9"/><stop offset=".5" stop-color="#c2c3cb"/>
+      <stop offset=".54" stop-color="#a1a3af"/><stop offset=".97" stop-color="#9395a0"/><stop offset="1" stop-color="#c4c5cd"/>
+    </linearGradient>
+    <linearGradient id="surface" x2=".62" y2="1">
+      <stop stop-color="#d1d2d7"/><stop offset=".65" stop-color="#fff"/><stop offset="1" stop-color="#e8e8ed"/>
+    </linearGradient>
+    <linearGradient id="red">
+      <stop stop-color="#8d1223"/><stop offset=".05" stop-color="#c42d45"/><stop offset=".45" stop-color="#a2142c"/>
+      <stop offset=".55" stop-color="#690a1c"/><stop offset=".96" stop-color="#530619"/><stop offset="1" stop-color="#8d1223"/>
+    </linearGradient>
+    <linearGradient id="face" x2=".78" y2=".9">
+      <stop stop-color="#801026"/><stop offset=".62" stop-color="#cd3b50"/><stop offset="1" stop-color="#9c172d"/>
+    </linearGradient>
+    <linearGradient id="body">
+      <stop stop-color="#b5b6be"/><stop offset=".22" stop-color="#fff"/><stop offset=".55" stop-color="#ebecf1"/>
+      <stop offset=".9" stop-color="#9fa1ad"/><stop offset="1" stop-color="#c6c7cd"/>
+    </linearGradient>
+    <radialGradient id="pearl" cx=".28" cy=".22" r=".82">
+      <stop stop-color="#fff"/><stop offset=".48" stop-color="#e2e3e9"/><stop offset=".92" stop-color="#a0a1ae"/><stop offset="1" stop-color="#c6c7ce"/>
+    </radialGradient>
+    <radialGradient id="garnet" cx=".28" cy=".22" r=".82">
+      <stop stop-color="#f99aa2"/><stop offset=".25" stop-color="#c83249"/>
+      <stop offset=".92" stop-color="#690a1c"/><stop offset="1" stop-color="#92172b"/>
+    </radialGradient>
+    <radialGradient id="shade">
+      <stop stop-color="#211420" stop-opacity=".36"/><stop offset="1" stop-color="#211420" stop-opacity="0"/>
+    </radialGradient>
+    <path id="side" d="M34 0h452v28q0 8-14 14l-190 85q-22 10-44 0L48 42Q34 36 34 28Z"/>
+    <path id="top" d="M48-14l190-85q22-10 44 0l190 85q28 14 0 28l-190 85q-22 10-44 0L48 14q-28-14 0-28Z"/>
+    <g id="plate">
+      <use href="#side" fill="url(#edge)"/>
+      <use href="#top" fill="url(#surface)" stroke="#fff" stroke-width="1.5"/>
+    </g>
+    <path id="torso" d="M-44 0l7-43c7-41 67-41 74 0l7 43C44 22-44 22-44 0Z"/>
+    <g id="member">
+      <ellipse cx="10" cy="6" rx="74" ry="26" fill="url(#shade)"/>
+      <use href="#torso" fill="url(#body)"/>
+      <circle cy="-85" r="30" fill="url(#pearl)"/>
+    </g>
+  </defs>
+  <ellipse cx="260" cy="485" rx="243" ry="73" fill="url(#shade)"/>
+  <use href="#plate" y="406"/>
+  <ellipse cx="260" cy="420" rx="176" ry="70" fill="url(#shade)"/>
+  <g transform="translate(0 309)">
+    <use href="#side" fill="url(#red)"/>
+    <use href="#top" fill="url(#face)" stroke="#eb7180" stroke-width="1.5"/>
+    <ellipse cx="260" cy="15" rx="176" ry="70" fill="url(#shade)"/>
+  </g>
+  <use href="#plate" y="212"/>
+  <path d="M153 231l107-49 107 49" stroke="#afb0bb" stroke-width="3" fill="none"/>
+  <g transform="translate(260 178) scale(1.24)">
+    <ellipse cx="10" cy="7" rx="74" ry="26" fill="url(#shade)"/>
+    <use href="#torso" fill="url(#red)"/>
+    <circle cy="-85" r="30" fill="url(#garnet)"/>
+  </g>
+  <use href="#member" x="153" y="231"/>
+  <use href="#member" x="367" y="231"/>
+</svg>

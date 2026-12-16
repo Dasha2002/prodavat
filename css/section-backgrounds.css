@@ -35,7 +35,12 @@
     background-position: 58% center;
   }
   .request {
-    background-position: 60% center;
+    background-image:
+      linear-gradient(to bottom, #14141480, #141414a6 55%, #141414),
+      url("../img/team/DSC_6588.jpg");
+    background-position: center top;
+    background-size: 100% 66.76vw, 100% auto;
+    background-repeat: no-repeat;
   }
   .services__item:not(.services__item--accent) {
     background-position: 58% 35%;

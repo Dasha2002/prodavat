@@ -5,18 +5,9 @@ document.addEventListener('sections:loaded', () => {
 
   const header = section.querySelector('.section-heading');
   const grid = section.querySelector('.services__grid');
-  const views = { drawing: 'Чертежи', spread: 'Разворот' };
-  const controls = document.createElement('fieldset');
-  controls.className = 'formats__views';
-  controls.innerHTML = '<legend class="visually-hidden">Оформление форматов работы</legend>' +
-    Object.entries(views).map(([key, title]) =>
-      `<label><input type="radio" name="format-view" value="${key}"><span>${title}</span></label>`
-    ).join('');
-
   header.className = 'formats__header';
   header.querySelector('.eyebrow').remove();
   header.querySelector('br').before(' ');
-  header.append(controls);
   grid.className = 'formats__layout';
 
   grid.querySelectorAll('article').forEach(article => {
@@ -30,19 +21,20 @@ document.addEventListener('sections:loaded', () => {
     heading.textContent = heading.textContent.trim();
     link.className = 'button format__link';
 
-    const details = document.createElement('div');
-    details.className = 'format__details';
-    details.append(article.querySelector('ul'), link);
-    article.append(details);
+    const summary = document.createElement('div');
+    summary.className = 'format__summary';
+    summary.append(label, heading, article.querySelector('p'));
+    const panel = document.createElement('div');
+    panel.className = 'format__panel';
     const art = document.createElement('div');
     art.className = 'format__art';
     art.setAttribute('aria-hidden', 'true');
-    article.append(art);
+    const details = document.createElement('div');
+    details.className = 'format__details';
+    details.append(article.querySelector('ul'), link);
+    panel.append(art, details);
+    article.append(summary, panel);
   });
 
-  controls.addEventListener('change', event => {
-    section.dataset.formatView = event.target.value;
-  });
-  controls.querySelector('input').checked = true;
   section.dataset.formatView = 'drawing';
 });

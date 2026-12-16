@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 560">
+  <defs>
+    <linearGradient id="metal">
+      <stop stop-color="#bcbcc2"/><stop offset=".07" stop-color="#e7e7e9"/>
+      <stop offset=".26" stop-color="#fff"/><stop offset=".46" stop-color="#eeeef1"/>
+      <stop offset=".77" stop-color="#c5c6cc"/><stop offset=".94" stop-color="#999ba5"/>
+      <stop offset="1" stop-color="#c3c4ca"/>
+    </linearGradient>
+    <linearGradient id="inner" x2=".12" y2="1">
+      <stop stop-color="#898b96"/><stop offset=".45" stop-color="#d0d1d6"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="red">
+      <stop stop-color="#700b1c"/><stop offset=".12" stop-color="#aa1b33"/>
+      <stop offset=".28" stop-color="#ca3647"/><stop offset=".53" stop-color="#9a1227"/>
+      <stop offset=".91" stop-color="#5a0617"/><stop offset="1" stop-color="#7d0f22"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".86" y2=".6">
+      <stop stop-color="white"/><stop offset="1" stop-color="#eaebed"/>
+    </linearGradient>
+    <radialGradient id="bead" cx=".28" cy=".2" r=".82">
+      <stop stop-color="#f8979e"/><stop offset=".24" stop-color="#cc3a4f"/>
+      <stop offset=".68" stop-color="#931025"/><stop offset=".94" stop-color="#580819"/><stop offset="1" stop-color="#771a2a"/>
+    </radialGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#251722" stop-opacity=".28"/><stop offset="1" stop-color="#251722" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="260" cy="535" rx="128" ry="19" fill="url(#shadow)"/>
+  <circle cx="260" cy="500" r="23" fill="url(#bead)"/>
+  <path fill="url(#metal)" d="M193 410h134l-29 44a38 13 0 0 1-76 0Z"/>
+  <ellipse cx="260" cy="410" rx="67" ry="23" fill="url(#rim)" stroke="#fff"/>
+  <ellipse cx="260" cy="410" rx="48" ry="14" fill="url(#inner)"/>
+  <ellipse cx="260" cy="402" rx="60" ry="20" fill="url(#shadow)"/>
+  <path fill="url(#metal)" d="M146 309h228l-35 54a79 26 0 0 1-158 0Z"/>
+  <ellipse cx="260" cy="309" rx="114" ry="38" fill="url(#rim)" stroke="#fff"/>
+  <ellipse cx="260" cy="309" rx="91" ry="27" fill="url(#inner)"/>
+  <ellipse cx="260" cy="298" rx="108" ry="36" fill="url(#shadow)"/>
+  <path fill="url(#red)" d="M95 202h330l-38 58a127 42 0 0 1-254 0Z"/>
+  <ellipse cx="260" cy="202" rx="165" ry="55" fill="#b6233a" stroke="#dc6978"/>
+  <ellipse cx="260" cy="202" rx="139" ry="42" fill="#690c20" stroke="#eb7886"/>
+  <ellipse cx="260" cy="194" rx="163" ry="58" fill="url(#shadow)"/>
+  <path fill="url(#metal)" d="M39 88h442l-42 64a179 60 0 0 1-358 0Z"/>
+  <ellipse cx="260" cy="88" rx="221" ry="74" fill="url(#rim)" stroke="#fff" stroke-width="2"/>
+  <ellipse cx="260" cy="88" rx="191" ry="57" fill="url(#inner)" stroke="#c6c7cb"/>
+  <ellipse cx="260" cy="102" rx="158" ry="40" fill="url(#shadow)"/>
+  <circle cx="209" cy="92" r="21" fill="url(#bead)"/>
+  <circle cx="304" cy="69" r="17" fill="url(#bead)"/>
+  <circle cx="278" cy="117" r="23" fill="url(#bead)"/>
+</svg>

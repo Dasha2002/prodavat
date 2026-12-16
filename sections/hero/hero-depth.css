@@ -4,7 +4,7 @@
 [data-header-overlay="photo"] #stage > .hero-window--full {
   height: 100svh;
 }
-[data-header-overlay="photo"] #stage > .hero-window--full::before {
+[data-header-overlay="photo"] .hero-window--full::before {
   content: "";
   position: absolute;
   z-index: 1;
@@ -14,6 +14,8 @@
   pointer-events: none;
 }
 .hero-window--full .hero-window__end { bottom:calc(var(--hero-ribbon-height) + 2rem); }
+.hero-window__end .site-breadcrumbs { color:inherit; text-shadow:0 1px 4px #000b; }
+.hero-window__end .site-breadcrumbs a:is(:hover,:focus-visible) { color:inherit; }
 .hero-window--full .hero-window__frame { isolation:isolate; }
 .hero-window--full .hero-window__frame > picture { position:absolute; inset:0; z-index:0; }
 .hero-window--full .hero-window__frame::after { z-index:1; pointer-events:none; }
